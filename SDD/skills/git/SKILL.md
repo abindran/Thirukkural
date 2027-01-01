@@ -49,7 +49,7 @@ Examples: `feature__daily_kural`, `bugfix__window_not_restored`, `docs__centrali
 ## Pull request
 
 1. Confirm the branch is pushed.
-2. Run `pnpm lint`, `pnpm check:types`, `pnpm test`, and `pnpm build`. If Kotlin or Gradle files changed, also run `./gradlew :androidApp:assembleDebug :desktopApp:assemble`, because the other commands do not build those apps. If `iosApp/` or `sharedUI/` changed, also run `pnpm check:swift`. All MUST pass before the pull request opens. CI does not run the Kotlin tests or build the Android, iOS, and desktop apps, so NEVER rely on it for them.
+2. Run `pnpm lint`, `pnpm check:types`, `pnpm test`, and `pnpm build`. If Kotlin or Gradle files changed, also run `./gradlew :androidApp:assembleDebug :desktopApp:assemble`, because the other commands do not build those apps. If `iosApp/` or `sharedUI/` changed, also run `pnpm check:swift`. All MUST pass before the pull request opens. CI does not build the Android and desktop apps, so NEVER rely on it for them.
 3. Pick the template by branch prefix:
    - `bugfix`: `.github/PULL_REQUEST_TEMPLATE/bugfix.md`
    - Any other: `.github/pull_request_template.md`

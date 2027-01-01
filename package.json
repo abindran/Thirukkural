@@ -24,7 +24,9 @@
     "check:i18n-app": "node scripts/check-i18n-app.ts",
     "check:sdd": "node scripts/check-sdd.ts",
     "test": "pnpm test:scripts && pnpm test:kotlin",
-    "test:kotlin": "./gradlew :sharedLogic:testAndroidHostTest :sharedUI:testAndroidHostTest :sharedLogic:jvmTest :sharedUI:jvmTest :sharedLogic:jsTest :sharedLogic:iosSimulatorArm64Test :sharedUI:iosSimulatorArm64Test",
+    "test:kotlin": "pnpm test:kotlin:jvm-js && pnpm test:kotlin:ios",
+    "test:kotlin:ios": "./gradlew :sharedLogic:iosSimulatorArm64Test :sharedUI:iosSimulatorArm64Test",
+    "test:kotlin:jvm-js": "./gradlew :sharedLogic:testAndroidHostTest :sharedUI:testAndroidHostTest :sharedLogic:jvmTest :sharedUI:jvmTest :sharedLogic:jsTest",
     "test:scripts": "node --test \"SDD/scripts/*.test.ts\" \"scripts/tests/*.test.ts\"",
     "prepare": "git config core.hooksPath .githooks || true"
   },

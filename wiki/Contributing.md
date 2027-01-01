@@ -19,7 +19,7 @@ Changes reach `main` through a pull request. The owner reviews it and squash-mer
 3. Run `pnpm lint`, `pnpm check:types`, `pnpm test`, and `pnpm build`.
 4. If you changed Kotlin or Gradle files, also run `./gradlew :androidApp:assembleDebug :desktopApp:assemble`.
 5. Push the branch and open a pull request titled like `[FEATURE] Add a daily kural`.
-6. Wait for the checks on the pull request to pass. They do not run the Kotlin tests or build the Android and desktop apps, so steps 3 and 4 are the only test of those.
+6. Wait for the checks on the pull request to pass. They do not build the Android and desktop apps, so check those yourself in the steps above.
 
 ## Pull request templates
 
