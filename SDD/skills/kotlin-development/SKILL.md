@@ -7,7 +7,7 @@ description: Defines how to write Kotlin and Compose code and Android resources 
 
 1. Make the change.
 2. Run `pnpm lint:fix`, which formats the Kotlin code too, then `pnpm check:types`, then `pnpm test:kotlin`. Fix what they report and rerun until all pass.
-3. After changing the name or parameters of something that `iosApp/` uses from `sharedUI/`, change the Swift code too, and build the iOS app. No other check compiles Swift.
+3. After changing the name or parameters of something that `iosApp/` uses from `sharedUI/`, change the Swift code too, and run `pnpm check:swift`. The pre-commit hook does not compile Swift.
 
 `pnpm lint:kotlin` runs only detekt and Android Lint. Reports are in the `build/reports/` folder of each module.
 

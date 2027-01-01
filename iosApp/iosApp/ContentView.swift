@@ -1,14 +1,4 @@
-import UIKit
 import SwiftUI
-import SharedUI
-
-struct ComposeView: UIViewControllerRepresentable {
-    func makeUIViewController(context: Self.Context) -> UIViewController {
-        MainViewControllerKt.mainViewController()
-    }
-
-    func updateUIViewController(_ uiViewController: UIViewController, context: Self.Context) {}
-}
 
 struct ContentView: View {
     var body: some View {
