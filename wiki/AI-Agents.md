@@ -31,7 +31,18 @@ A skill is a set of instructions that an agent loads only for the tasks that nee
 | `jetpack-compose-performance`             | Ask "why does this screen stutter?" to find and fix slow Compose screens                                                        |
 | `kotlin-tooling-native-build-performance` | Ask "why is the iOS build slow?" to find and fix slow iOS builds                                                                |
 
-The two Gradle skills come from [Gradle](https://github.com/gradle/gradle-skills). `SDD/skills/thirdparty/SOURCES.md` records their versions.
+The last four come from [Gradle](https://github.com/gradle/gradle-skills), [Google](https://github.com/android/skills), and the [Kotlin team](https://github.com/Kotlin/kotlin-agent-skills). `SDD/skills/thirdparty/SOURCES.md` records their versions.
+
+## MCP servers
+
+MCP servers give an agent extra tools. This repository sets up two, for Claude Code in `.mcp.json` and for Cursor in `.cursor/mcp.json`:
+
+| Server               | Use                                                                                       |
+| -------------------- | ----------------------------------------------------------------------------------------- |
+| `kotlin-docs`        | Searches and reads the official Kotlin documentation                                      |
+| `compose-hot-reload` | Takes screenshots of the running desktop app, clicks in it, and reloads it after a change |
+
+The agent may ask you to approve them the first time. Other tools can find `.mcp.json` too, such as GitHub Copilot in Android Studio. To let an agent see the desktop app, start it with `./gradlew :desktopApp:hotRun`.
 
 ## Add a skill
 

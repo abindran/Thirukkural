@@ -42,3 +42,13 @@ Every rule here follows the official Compose documentation. `sharedUI/` shows th
 ## Performance
 
 Measure first, in a release build. For a slowness that you saw, load `SDD/skills/thirdparty/jetpack-compose-performance/SKILL.md`. Its advice on recomposition and state works on every platform, but R8 and baseline profiles are only for Android.
+
+## Check a screen
+
+With the `compose-hot-reload` MCP server, look at a changed screen in the desktop app instead of guessing. It shows only the desktop version, so check Android and iOS separately when a change affects them.
+
+1. Call `status`. If an app that you did not start is connected, ask the user before you click, reload, or restart it.
+2. If none is connected, run `./gradlew :desktopApp:hotRunAsync`, and call `status` until it is.
+3. Call `reload` once before you change any code. The first reload after a start reports success but does not show changes.
+4. Change the code, call `reload`, then check the result with `take_screenshot` and `get_ui_error`. NEVER trust `reloaded: true` alone.
+5. Stop the app when the task is done, but only if you started it.

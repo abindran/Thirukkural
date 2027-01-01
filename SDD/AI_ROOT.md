@@ -20,7 +20,7 @@ A task is not done until `SDD/` is in sync, without exception.
 - NEVER wrap lines for readability, in code or Markdown. Break a line only where the syntax needs it. The only exception is Kotlin, where a call with several arguments or a chain of calls may have one per line, as in the official Kotlin style.
 - NEVER silence a compiler, type, or lint problem with `@Suppress`, `any`, a disable comment, a lint baseline, or a looser TypeScript, ESLint, Prettier, Stylelint, Kotlin compiler, detekt, Android Lint, Swift compiler, `swift format`, or SwiftLint config. Fix the cause.
 - NEVER hardcode text that users see, in any app. Take it from the dictionaries in `sharedLogic/`, as the `translations` skill describes.
-- NEVER rely on memory for the APIs or settings of Kotlin Multiplatform, Compose, Gradle, or another library. Look them up in the official documentation for the version in use.
+- NEVER rely on memory for the APIs or settings of Kotlin Multiplatform, Compose, Gradle, or another library. Look them up in the official documentation for the version in use. For Kotlin, use the `kotlin-docs` MCP server if you have it.
 - ALWAYS write TypeScript in `webApp/`, `scripts/`, and `SDD/scripts/`. NEVER add JavaScript files.
 - ALWAYS write SCSS. NEVER add `.css` files or a `<style>` block.
 - ALWAYS use `pnpm`. NEVER use `npm`, `npx`, or `yarn` directly, or commit their lockfiles. The only exception is `kotlin-js-store/yarn.lock`, which the Kotlin Gradle plugin manages.
@@ -41,6 +41,13 @@ A task is not done until `SDD/` is in sync, without exception.
 To add a skill, create `SDD/skills/<skill-name>/SKILL.md` in the [Agent Skills format](https://agentskills.io/specification) and list it above with a one-line trigger. Then run `node SDD/scripts/link-skills.ts`, which links every skill from `.claude/skills/`, so that Claude Code finds it. Run it again after renaming or deleting a skill, and commit the links. NEVER edit that folder by hand or put a copy there.
 
 A skill from another project goes in `SDD/skills/thirdparty/<skill-name>/` instead, with its license. NEVER edit it, and record its origin in `SDD/skills/thirdparty/SOURCES.md`. `scripts/check-sdd.ts` skips the commands and paths it mentions, but still checks its header. If any other file in `SDD/` mentions a path that is only an example, add it to `examplePaths` in that script.
+
+## MCP servers
+
+`.mcp.json` configures the servers for Claude Code, and `.cursor/mcp.json` for Cursor. ALWAYS change both together, and NEVER put a key or token in them.
+
+- `kotlin-docs`: searches and reads the official Kotlin documentation.
+- `compose-hot-reload`: shows and controls the running desktop app. [Check a screen](skills/kotlin-development/references/compose.md#check-a-screen) says how to use it.
 
 ## Verify
 
