@@ -19,15 +19,17 @@ Agents do not write code comments, apart from documentation comments such as KDo
 
 A skill is a set of instructions that an agent loads only for the tasks that need it. Skills use the [Agent Skills format](https://agentskills.io/specification).
 
-| Skill                    | Use                                                                                                                             |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
-| `web-development`        | Loads by itself when the agent works on the web app or the scripts                                                              |
-| `kotlin-development`     | Loads by itself when the agent works on Kotlin code, the Android app, or the Gradle build                                       |
-| `swift-development`      | Loads by itself when the agent works on the iOS app                                                                             |
-| `translations`           | Loads by itself when the agent adds or translates text in any app                                                               |
-| `git`                    | Loads by itself when the agent works with branches, commits, or pull requests. The [Contributing](Contributing) page sums it up |
-| `gradle-best-practices`  | Ask "check my build" to compare the Gradle build with the official best practices                                               |
-| `gradle-wrapper-upgrade` | Ask "upgrade the Gradle wrapper" to move to a newer Gradle version                                                              |
+| Skill                                     | Use                                                                                                                             |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `web-development`                         | Loads by itself when the agent works on the web app or the scripts                                                              |
+| `kotlin-development`                      | Loads by itself when the agent works on Kotlin code, the Android app, or the Gradle build                                       |
+| `swift-development`                       | Loads by itself when the agent works on the iOS app                                                                             |
+| `translations`                            | Loads by itself when the agent adds or translates text in any app                                                               |
+| `git`                                     | Loads by itself when the agent works with branches, commits, or pull requests. The [Contributing](Contributing) page sums it up |
+| `gradle-best-practices`                   | Ask "check my build" to compare the Gradle build with the official best practices                                               |
+| `gradle-wrapper-upgrade`                  | Ask "upgrade the Gradle wrapper" to move to a newer Gradle version                                                              |
+| `jetpack-compose-performance`             | Ask "why does this screen stutter?" to find and fix slow Compose screens                                                        |
+| `kotlin-tooling-native-build-performance` | Ask "why is the iOS build slow?" to find and fix slow iOS builds                                                                |
 
 The two Gradle skills come from [Gradle](https://github.com/gradle/gradle-skills). `SDD/skills/thirdparty/SOURCES.md` records their versions.
 

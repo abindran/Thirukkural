@@ -1,0 +1,44 @@
+# Compose Multiplatform
+
+Every rule here follows the official Compose documentation. `sharedUI/` shows the same screens on Android, iOS, and desktop. Before using an API from the Android documentation, check that Compose Multiplatform has it in `commonMain` in the version in `gradle/libs.versions.toml`.
+
+## Composables
+
+- Give a composable one purpose, and split it when it gains a second.
+- NEVER add `Boolean` parameters that switch a composable between modes. Write one for each variant, and share their parts.
+- Pass only the values that a composable shows, and functions for its events. NEVER pass a `ViewModel` down to another composable.
+- Accept content as a `@Composable` function parameter when the caller decides what to show.
+- Take colors, text styles, and shapes from `MaterialTheme`.
+- Give an image or icon that has a meaning a `contentDescription` from the dictionaries, and a decorative one `null`.
+
+## State
+
+- Keep state in the composable that uses it. Move it up to the closest shared parent only when a second one needs it.
+- Use `rememberSaveable` for state that must survive when Android recreates the activity, such as text that the user typed.
+- Calculate what you can from existing state. NEVER keep a second copy of it in state.
+- Use a `ViewModel` when a screen loads or changes data, not for state that only the UI needs. Expose one `StateFlow` with the state of the screen, and change it only in functions of the `ViewModel`.
+- Create it with `viewModel { MyViewModel() }`. Without the function, it fails on iOS.
+- Collect a flow with `collectAsStateWithLifecycle()`.
+- Keep `kotlinx-coroutines-swing` in `desktopApp/`. Nothing in the code mentions it, but the coroutines of a `ViewModel` need it on desktop.
+
+## Effects
+
+- NEVER change state or start work directly in the body of a composable. It can run at any time, and more than once.
+- Put the response to a click in its event handler, never in state that an effect watches.
+- Use `LaunchedEffect` for work that starts when something appears, `DisposableEffect` for what needs cleaning up, and `rememberCoroutineScope` for UI work that an event starts, such as scrolling.
+- Give an effect every value that must restart it as a key. Wrap a value that must not restart it in `rememberUpdatedState`.
+
+## Lists
+
+- Use `LazyColumn` or `LazyRow` for a list that can grow long, and `Column` or `Row` for a few items.
+- Give each item a unique `key` from its data, such as an id, never its position.
+
+## Screens
+
+- Show what the user needs to know while data loads, when there is none, and when loading fails.
+- Check that a screen works in a narrow phone window and a wide desktop window, with a mouse and keyboard too.
+- Keep content clear of system bars with inset modifiers such as `safeContentPadding`.
+
+## Performance
+
+Measure first, in a release build. For a slowness that you saw, load `SDD/skills/thirdparty/jetpack-compose-performance/SKILL.md`. Its advice on recomposition and state works on every platform, but R8 and baseline profiles are only for Android.

@@ -3,6 +3,11 @@ name: kotlin-development
 description: Defines how to write Kotlin and Compose code and Android resources that pass the strict compiler, detekt, ktlint, and Android Lint checks of this repository. ALWAYS load before creating, editing, reviewing, or debugging files under androidApp/, desktopApp/, sharedLogic/, sharedUI/, or gradle/, before fixing a Kotlin compiler, detekt, ktlint, or Android Lint problem, and before changing their config.
 ---
 
+## References
+
+- [references/multiplatform.md](references/multiplatform.md): read before adding or changing shared code, a dependency, or a platform API.
+- [references/compose.md](references/compose.md): read before adding or changing a composable, its state, or a `ViewModel`.
+
 ## Workflow
 
 1. Make the change.

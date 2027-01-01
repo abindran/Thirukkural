@@ -35,6 +35,8 @@ A task is not done until `SDD/` is in sync, without exception.
 - `SDD/skills/git/SKILL.md`: any branch, commit, rebase, push, pull request, or tag work.
 - `SDD/skills/thirdparty/gradle-best-practices/SKILL.md`: auditing the Gradle build, or fixing it to follow the official best practices.
 - `SDD/skills/thirdparty/gradle-wrapper-upgrade/SKILL.md`: upgrading the Gradle wrapper or the Gradle version of the build.
+- `SDD/skills/thirdparty/jetpack-compose-performance/SKILL.md`: finding or fixing slow or stuttering Compose screens.
+- `SDD/skills/thirdparty/kotlin-tooling-native-build-performance/SKILL.md`: finding or fixing slow iOS or Kotlin/Native builds, on a Mac or in CI.
 
 To add a skill, create `SDD/skills/<skill-name>/SKILL.md` in the [Agent Skills format](https://agentskills.io/specification) and list it above with a one-line trigger. Then run `node SDD/scripts/link-skills.ts`, which links every skill from `.claude/skills/`, so that Claude Code finds it. Run it again after renaming or deleting a skill, and commit the links. NEVER edit that folder by hand or put a copy there.
 
