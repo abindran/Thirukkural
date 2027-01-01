@@ -1,0 +1,5 @@
+packages:
+  - webApp
+
+allowBuilds:
+  esbuild: false

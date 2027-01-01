@@ -19,6 +19,16 @@ This is a Kotlin Multiplatform project targeting Android, iOS, Web, Desktop (JVM
 * [/webApp](./webApp) contains a React web application. It uses the Kotlin/JS library produced
   by the [sharedLogic](./sharedLogic) module.
 
+### Documentation
+
+The [project wiki](https://github.com/abindran/Thirukkural/wiki) has the developer guides:
+
+- [Getting Started](https://github.com/abindran/Thirukkural/wiki/Getting-Started): install the tools and run each app
+- [Architecture](https://github.com/abindran/Thirukkural/wiki/Architecture): how the modules, apps, and checks fit together
+- [Development Guide](https://github.com/abindran/Thirukkural/wiki/Development-Guide): add shared code, screens, and dependencies, and run the tests
+- [Contributing](https://github.com/abindran/Thirukkural/wiki/Contributing): branches, commits, and pull requests
+- [AI Agents](https://github.com/abindran/Thirukkural/wiki/AI-Agents): the rules AI coding agents follow
+
 ### Running the apps
 
 Use the run configurations provided by the run widget in your IDE's toolbar. You can also use these commands and options:
@@ -28,12 +38,11 @@ Use the run configurations provided by the run widget in your IDE's toolbar. You
   - Hot reload: `./gradlew :desktopApp:hotRun --auto`
   - Standard run: `./gradlew :desktopApp:run`
 - Web app:
-  1. Install [Node.js](https://nodejs.org/en/download) (which includes `npm`)
+  1. Install [Node.js](https://nodejs.org/en/download) and [pnpm](https://pnpm.io/installation)
   2. Build and run the web application:
      ```shell
-     npm run build:shared
-     npm install
-     npm run start
+     pnpm install
+     pnpm start
      ```
 - iOS app: open the [/iosApp](./iosApp) directory in Xcode and run it from there.
 
