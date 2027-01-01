@@ -57,7 +57,7 @@ Code in `commonMain` runs everywhere. When it needs something from the platform,
 | When                                          | What runs                                                                     | Configuration                        |
 | --------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------ |
 | Before each commit                            | `pnpm lint`, `pnpm check:types`, and `pnpm test:scripts`                      | `.githooks/pre-commit`               |
-| On each pull request, and each push to `main` | The same commands, `pnpm build`, the Kotlin tests, and a build of the iOS app | `.github/workflows/ci.yml`           |
+| When you start it, and on each push to `main` | The same commands, `pnpm build`, the Kotlin tests, and a build of the iOS app | `.github/workflows/ci.yml`           |
 | On each pull request                          | The **Testing** box in its description is ticked                              | `.github/workflows/pull-request.yml` |
 | When `wiki/` changes on `main`                | This wiki is published                                                        | `.github/workflows/publish-wiki.yml` |
 

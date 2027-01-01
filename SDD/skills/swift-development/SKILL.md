@@ -9,7 +9,7 @@ description: Defines how to write Swift code for the iOS app that passes the str
 2. Run `pnpm lint:fix`, which formats the Swift code too, then `pnpm check:swift`. Fix what they report and rerun until both pass.
 3. For a visible change, check the app in the iOS Simulator.
 
-These commands need macOS with Xcode. On other systems, `pnpm lint` says that it skipped the Swift checks, and CI runs them.
+These commands need macOS with Xcode. On other systems, `pnpm lint` says that it skipped the Swift checks. Ask the user to run them on a Mac, or to start CI.
 
 ## What checks what
 
