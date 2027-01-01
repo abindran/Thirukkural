@@ -1,6 +1,7 @@
 rootProject.name = "Thirukkural"
 
 pluginManagement {
+    includeBuild("gradle/build-logic")
     repositories {
         google {
             mavenContent {

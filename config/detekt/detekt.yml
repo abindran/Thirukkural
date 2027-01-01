@@ -1,0 +1,66 @@
+config:
+  validation: true
+  warningsAsErrors: true
+
+comments:
+  UndocumentedPublicClass:
+    excludes: ['**/androidApp/**', '**/desktopApp/**', '**/*Test/**']
+  UndocumentedPublicFunction:
+    excludes: ['**/androidApp/**', '**/desktopApp/**', '**/*Test/**', '**/*.android.kt', '**/*.ios.kt', '**/*.js.kt', '**/*.jvm.kt']
+  UndocumentedPublicProperty:
+    excludes: ['**/androidApp/**', '**/desktopApp/**', '**/*Test/**']
+    ignoreEnumEntries: true
+
+naming:
+  FunctionNaming:
+    ignoreAnnotated: ['Composable']
+
+potential-bugs:
+  UnnamedParameterUse:
+    excludes: ['**/*Test/**']
+
+style:
+  MaxLineLength:
+    active: false
+  RedundantVisibilityModifier:
+    excludes: ['**/sharedLogic/**', '**/sharedUI/**']
+  UnusedPrivateFunction:
+    ignoreAnnotated: ['Preview']
+
+ktlint:
+  ArgumentListWrapping:
+    maxLineLength: 2147483647
+  BinaryExpressionWrapping:
+    maxLineLength: 2147483647
+  ChainMethodContinuation:
+    active: false
+  ClassSignature:
+    maxLineLength: 2147483647
+  ContextParameterListWrapping:
+    maxLineLength: 2147483647
+  ContextReceiverMapping:
+    maxLineLength: 2147483647
+  FunctionExpressionBody:
+    maxLineLength: 2147483647
+  FunctionLiteral:
+    maxLineLength: 2147483647
+  FunctionName:
+    active: false
+  FunctionReturnTypeSpacing:
+    maxLineLength: 2147483647
+  FunctionSignature:
+    maxLineLength: 2147483647
+  MaximumLineLength:
+    active: false
+  MultilineExpressionWrapping:
+    active: false
+  ParameterListSpacing:
+    maxLineLength: 2147483647
+  ParameterListWrapping:
+    maxLineLength: 2147483647
+  ParameterWrapping:
+    maxLineLength: 2147483647
+  PropertyWrapping:
+    maxLineLength: 2147483647
+  Wrapping:
+    maxLineLength: 2147483647

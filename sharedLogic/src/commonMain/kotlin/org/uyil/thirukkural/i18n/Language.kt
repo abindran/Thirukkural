@@ -4,6 +4,6 @@ import kotlin.js.JsExport
 
 /** A language the apps are available in. [code] is its BCP 47 tag, such as `en`. */
 @JsExport
-enum class Language(val code: String) {
+public enum class Language(public val code: String) {
     English("en"),
 }

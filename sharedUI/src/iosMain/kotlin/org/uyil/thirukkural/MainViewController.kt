@@ -1,5 +1,7 @@
 package org.uyil.thirukkural
 
 import androidx.compose.ui.window.ComposeUIViewController
+import platform.UIKit.UIViewController
 
-fun MainViewController() = ComposeUIViewController { App() }
+/** Creates the view controller that shows [App] in the iOS app. */
+public fun mainViewController(): UIViewController = ComposeUIViewController { App() }
