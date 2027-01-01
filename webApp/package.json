@@ -8,14 +8,14 @@
     "start": "vite"
   },
   "dependencies": {
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "sharedLogic": "link:../sharedLogic/build/dist/js/developmentLibrary"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
-    "@types/react": "^18.2.0",
-    "@types/react-dom": "^18.2.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^4.0.0",
     "sass": "^1.109.0",
     "typescript": "~6.0.3",

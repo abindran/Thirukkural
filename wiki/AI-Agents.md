@@ -22,6 +22,7 @@ A skill is a set of instructions that an agent loads only for the tasks that nee
 | Skill                    | Use                                                                                                                             |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
 | `web-development`        | Loads by itself when the agent works on the web app or the scripts                                                              |
+| `translations`           | Loads by itself when the agent adds or translates text in any app                                                               |
 | `git`                    | Loads by itself when the agent works with branches, commits, or pull requests. The [Contributing](Contributing) page sums it up |
 | `gradle-best-practices`  | Ask "check my build" to compare the Gradle build with the official best practices                                               |
 | `gradle-wrapper-upgrade` | Ask "upgrade the Gradle wrapper" to move to a newer Gradle version                                                              |

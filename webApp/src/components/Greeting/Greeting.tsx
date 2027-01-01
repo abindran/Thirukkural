@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import type { AnimationEvent, ReactElement } from 'react';
-import { Greeting as KotlinGreeting } from 'sharedLogic';
+import { getDictionary, Greeting as KotlinGreeting } from 'sharedLogic';
 import { JSLogo } from '../JSLogo/JSLogo.tsx';
 import './Greeting.scss';
 
 /** A button that shows and hides the greeting from the shared Kotlin code. */
 export const Greeting = (): ReactElement => {
+  const dictionary = getDictionary();
   const greeting = new KotlinGreeting();
   const [isVisible, setIsVisible] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
@@ -28,13 +29,13 @@ export const Greeting = (): ReactElement => {
   return (
     <div className="greeting-container">
       <button type="button" onClick={handleClick} className="greeting-button">
-        Click me!
+        {dictionary.greetingButton}
       </button>
 
       {isVisible && (
         <div className={isAnimating ? 'greeting-content fade-out' : 'greeting-content'} onAnimationEnd={handleAnimationEnd}>
           <JSLogo />
-          <div>React: {greeting.greet()}</div>
+          <div>{dictionary.greetingFromReact(greeting.greet())}</div>
         </div>
       )}
     </div>

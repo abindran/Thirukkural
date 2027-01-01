@@ -1,6 +1,6 @@
 ---
 name: web-development
-description: Defines how to write TypeScript, React, and SCSS that pass the strict type and lint checks of this repository, and how to use the shared Kotlin code in the web app. ALWAYS load before creating, editing, or debugging files under webApp/, scripts/, or SDD/scripts/, before fixing a type or lint error, and before changing the TypeScript, ESLint, Prettier, or Stylelint config or an npm dependency.
+description: Defines how to write TypeScript, React, and SCSS that stay simple and pass the strict type and lint checks of this repository, and how to use the shared Kotlin code in the web app. ALWAYS load before creating, editing, reviewing, or debugging files under webApp/, scripts/, or SDD/scripts/, before fixing a type or lint error, and before changing the TypeScript, ESLint, Prettier, or Stylelint config or an npm dependency.
 ---
 
 ## Workflow
@@ -19,6 +19,12 @@ The strict checks that most often need different code:
 - Conditions must be explicit: write `title !== undefined`, not `title`, for an optional string.
 - Every function except an inline callback needs an explicit return type. A component returns `ReactElement`.
 - `enum`, `namespace`, and constructor parameter properties are errors. Use an `as const` object or a union type instead of an `enum`.
+
+Put the tests of `scripts/` in `scripts/tests/`, and those of `SDD/scripts/` beside the script. `pnpm test:scripts` runs no others.
+
+## React
+
+Before writing, changing, or reviewing a component or hook, read [references/react.md](references/react.md). It keeps the code simple as the app grows.
 
 ## Shared Kotlin code
 
