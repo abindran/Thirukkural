@@ -18,7 +18,7 @@ A task is not done until `SDD/` is in sync, without exception.
 - ALWAYS deliver every implementation with its tests, in the same change. Cover all new or changed logic. Start a bug fix with a test that fails because of the bug. Before a change that keeps behavior the same, make sure that tests cover the behavior. If something cannot be tested automatically, tell the user why and how you checked it. NEVER report the work as done without this. Documentation-only changes need no tests.
 - NEVER write code comments. Only people add them, by hand. NEVER remove or reword a comment that is already there, unless the user asks or your change makes it wrong; then tell the user. The only comments you write are documentation comments on what you add or change: KDoc on public declarations in `sharedLogic/` and `sharedUI/`, except tests, overrides, and `actual` declarations, and TSDoc on TypeScript exports. Gradle scripts are code too, but configuration files such as `gradle.properties` are not. Tool directives such as `// @ts-check` are not comments. The only other exception is the `No I18N` comment, which may silence only the `i18n-check` rule and the `i18n-app-check` script.
 - NEVER wrap lines for readability, in code or Markdown. Break a line only where the syntax needs it. The only exception is Kotlin, where a call with several arguments or a chain of calls may have one per line, as in the official Kotlin style.
-- NEVER silence a compiler, type, or lint problem with `@Suppress`, `any`, a disable comment, or a looser TypeScript, ESLint, Prettier, or Stylelint config. Fix the cause.
+- NEVER silence a compiler, type, or lint problem with `@Suppress`, `any`, a disable comment, a lint baseline, or a looser TypeScript, ESLint, Prettier, Stylelint, Kotlin compiler, detekt, or Android Lint config. Fix the cause.
 - NEVER hardcode text that users see, in any app. Take it from the dictionaries in `sharedLogic/`, as the `translations` skill describes.
 - NEVER rely on memory for the APIs or settings of Kotlin Multiplatform, Compose, Gradle, or another library. Look them up in the official documentation for the version in use.
 - ALWAYS write TypeScript in `webApp/`, `scripts/`, and `SDD/scripts/`. NEVER add JavaScript files.
@@ -29,6 +29,7 @@ A task is not done until `SDD/` is in sync, without exception.
 ## Skills
 
 - `SDD/skills/web-development/SKILL.md`: any work in `webApp/`, `scripts/`, or `SDD/scripts/`, or on the TypeScript, ESLint, Prettier, or Stylelint config.
+- `SDD/skills/kotlin-development/SKILL.md`: any work in `androidApp/`, `desktopApp/`, `sharedLogic/`, `sharedUI/`, or `gradle/`, or on the Kotlin compiler, detekt, or Android Lint config.
 - `SDD/skills/translations/SKILL.md`: adding, changing, or translating text that users see in any app, or adding a language.
 - `SDD/skills/git/SKILL.md`: any branch, commit, rebase, push, pull request, or tag work.
 - `SDD/skills/thirdparty/gradle-best-practices/SKILL.md`: auditing the Gradle build, or fixing it to follow the official best practices.
@@ -40,8 +41,8 @@ A skill from another project goes in `SDD/skills/thirdparty/<skill-name>/` inste
 
 ## Verify
 
-- Run `pnpm lint` after every change. It checks the formatting, the code, the styles, hardcoded text in the apps, and `SDD/`: invalid commands, paths, and skill headers, and skills that are not listed above or not linked. Problems in `wiki/` are only warnings. `pnpm lint:fix` fixes what it can first, and `pnpm check:sdd` runs only the checks of `SDD/` and `wiki/`.
-- After changing TypeScript, also run `pnpm check:types`. After changing `webApp/`, also run `pnpm build`.
+- Run `pnpm lint` after every change. It checks the formatting, the TypeScript and Kotlin code, the Android resources, the styles, hardcoded text in the apps, and `SDD/`: invalid commands, paths, and skill headers, and skills that are not listed above or not linked. Problems in `wiki/` are only warnings. `pnpm lint:fix` fixes what it can first, and `pnpm check:sdd` runs only the checks of `SDD/` and `wiki/`.
+- After changing TypeScript or Kotlin, also run `pnpm check:types`. After changing `webApp/`, also run `pnpm build`.
 - After changing `SDD/scripts/` or `scripts/`, also run `pnpm test:scripts`.
 - After changing Kotlin or Gradle files, also run `pnpm test:kotlin`. `pnpm test` runs both sets of tests.
 

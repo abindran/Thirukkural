@@ -3,9 +3,14 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidMultiplatformLibrary)
+    id("strict-kotlin")
 }
 
 kotlin {
+    explicitApi()
+    compilerOptions {
+        optIn.add("kotlin.js.ExperimentalJsExport")
+    }
     iosArm64()
     iosSimulatorArm64()
     jvm()
@@ -16,7 +21,6 @@ kotlin {
         generateTypeScriptDefinitions()
         compilerOptions {
             target = "es2015"
-            optIn.add("kotlin.js.ExperimentalJsExport")
         }
     }
     android {

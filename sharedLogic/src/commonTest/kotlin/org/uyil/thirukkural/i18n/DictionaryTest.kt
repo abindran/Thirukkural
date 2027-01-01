@@ -6,7 +6,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 class DictionaryTest {
-
     @Test
     fun everyLanguageHasItsOwnCode() {
         val codes = Language.entries.map { it.code }

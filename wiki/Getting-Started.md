@@ -58,24 +58,24 @@ To run the iOS app on a real device, set `TEAM_ID` in `iosApp/Configuration/Conf
 
 ## Commands
 
-| Command             | What it does                                                                    |
-| ------------------- | ------------------------------------------------------------------------------- |
-| `pnpm start`        | Builds the shared Kotlin code for the web, then starts the web app              |
-| `pnpm build`        | Builds the shared Kotlin code for the web, then the web app                     |
-| `pnpm build:shared` | Builds only the shared Kotlin code for the web                                  |
-| `pnpm lint`         | Checks formatting, code, styles, hardcoded text, the agent rules, and this wiki |
-| `pnpm lint:fix`     | Fixes what it can, then reports the rest                                        |
-| `pnpm check:types`  | Checks the TypeScript types                                                     |
-| `pnpm check:sdd`    | Checks only the agent rules, the skills, and this wiki                          |
-| `pnpm test`         | Runs all the tests                                                              |
-| `pnpm test:scripts` | Tests only the project scripts                                                  |
-| `pnpm test:kotlin`  | Tests only the Kotlin code, on every platform                                   |
+| Command             | What it does                                                                                       |
+| ------------------- | -------------------------------------------------------------------------------------------------- |
+| `pnpm start`        | Builds the shared Kotlin code for the web, then starts the web app                                 |
+| `pnpm build`        | Builds the shared Kotlin code for the web, then the web app                                        |
+| `pnpm build:shared` | Builds only the shared Kotlin code for the web                                                     |
+| `pnpm lint`         | Checks formatting, code, styles, Android resources, hardcoded text, the agent rules, and this wiki |
+| `pnpm lint:fix`     | Fixes what it can, then reports the rest                                                           |
+| `pnpm check:types`  | Checks the TypeScript types, and compiles the Kotlin code of every app with warnings as errors     |
+| `pnpm check:sdd`    | Checks only the agent rules, the skills, and this wiki                                             |
+| `pnpm test`         | Runs all the tests                                                                                 |
+| `pnpm test:scripts` | Tests only the project scripts                                                                     |
+| `pnpm test:kotlin`  | Tests only the Kotlin code, on every platform                                                      |
 
 The [Development Guide](Development-Guide#run-the-tests) lists the commands that test one platform.
 
 ## Set up your editor
 
-For the web app and the scripts, install the **ESLint**, **Prettier**, and **Stylelint** extensions or plugins to see problems as you type.
+For the web app and the scripts, install the **ESLint**, **Prettier**, and **Stylelint** extensions or plugins to see problems as you type. For Kotlin, Android Studio shows compiler and Android Lint problems by itself.
 
 ## Common problems
 

@@ -10,33 +10,36 @@ import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import org.jetbrains.compose.resources.painterResource
 import org.uyil.thirukkural.i18n.getDictionary
-
 import thirukkural.sharedui.generated.resources.Res
 import thirukkural.sharedui.generated.resources.compose_multiplatform
 
+/** The screen that the Android, iOS, and desktop apps show. */
 @Composable
-@Preview
-fun App() {
+public fun App(modifier: Modifier = Modifier) {
     MaterialTheme {
         val dictionary = getDictionary()
-        var showContent by remember { mutableStateOf(false) }
+        var isGreetingShown by remember { mutableStateOf(false) }
         Column(
-            modifier = Modifier
+            modifier = modifier
                 .background(MaterialTheme.colorScheme.primaryContainer)
                 .safeContentPadding()
                 .fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Button(onClick = { showContent = !showContent }) {
+            Button(onClick = { isGreetingShown = !isGreetingShown }) {
                 Text(dictionary.greetingButton)
             }
-            AnimatedVisibility(showContent) {
+            AnimatedVisibility(isGreetingShown) {
                 val greeting = remember { Greeting().greet() }
                 Column(
                     modifier = Modifier.fillMaxWidth(),
@@ -48,4 +51,10 @@ fun App() {
             }
         }
     }
+}
+
+@Preview
+@Composable
+private fun AppPreview() {
+    App()
 }

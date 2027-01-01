@@ -3,6 +3,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.composeCompiler)
+    id("strict-kotlin")
 }
 
 kotlin {
@@ -44,7 +45,7 @@ android {
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
+                "proguard-rules.pro",
             )
         }
     }
@@ -54,5 +55,11 @@ android {
     }
     buildFeatures {
         compose = true
+    }
+    lint {
+        checkAllWarnings = true
+        checkDependencies = true
+        disable += setOf("AndroidGradlePluginVersion", "GradleDependency", "NewerVersionAvailable", "Registered")
+        warningsAsErrors = true
     }
 }
