@@ -1,16 +1,16 @@
-import './Greeting.css';
-
 import { useState } from 'react';
-import { JSLogo } from '../JSLogo/JSLogo.tsx';
+import type { AnimationEvent, ReactElement } from 'react';
 import { Greeting as KotlinGreeting } from 'sharedLogic';
-import type { AnimationEvent } from 'react';
+import { JSLogo } from '../JSLogo/JSLogo.tsx';
+import './Greeting.scss';
 
-export function Greeting() {
+/** A button that shows and hides the greeting from the shared Kotlin code. */
+export const Greeting = (): ReactElement => {
   const greeting = new KotlinGreeting();
-  const [isVisible, setIsVisible] = useState<boolean>(false);
-  const [isAnimating, setIsAnimating] = useState<boolean>(false);
+  const [isVisible, setIsVisible] = useState(false);
+  const [isAnimating, setIsAnimating] = useState(false);
 
-  const handleClick = () => {
+  const handleClick = (): void => {
     if (isVisible) {
       setIsAnimating(true);
     } else {
@@ -18,8 +18,8 @@ export function Greeting() {
     }
   };
 
-  const handleAnimationEnd = (event: AnimationEvent<HTMLDivElement>) => {
-    if (event.animationName === 'fadeOut') {
+  const handleAnimationEnd = (event: AnimationEvent<HTMLDivElement>): void => {
+    if (event.animationName === 'fade-out') {
       setIsVisible(false);
       setIsAnimating(false);
     }
@@ -27,7 +27,7 @@ export function Greeting() {
 
   return (
     <div className="greeting-container">
-      <button onClick={handleClick} className="greeting-button">
+      <button type="button" onClick={handleClick} className="greeting-button">
         Click me!
       </button>
 
@@ -39,4 +39,4 @@ export function Greeting() {
       )}
     </div>
   );
-}
+};

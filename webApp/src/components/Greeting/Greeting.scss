@@ -1,49 +1,51 @@
 .greeting-container {
-  text-align: center;
   padding: 20px 0;
+  text-align: center;
 }
 
 .greeting-button {
   padding: 10px 20px;
-  background-color: #007AFF;
-  color: white;
+  font-size: 1rem;
+  color: #fff;
+  cursor: pointer;
+  background-color: #007aff;
   border: none;
   border-radius: 8px;
-  cursor: pointer;
-  font-size: 16px;
   transition: background-color 0.3s;
-}
 
-.greeting-button:hover {
-  background-color: #0056b3;
+  &:hover {
+    background-color: #0056b3;
+  }
 }
 
 .greeting-content {
   margin-top: 20px;
-  animation: fadeInFromTop 0.5s forwards;
   pointer-events: none;
+  animation: fade-in-from-top 0.5s forwards;
+
+  &.fade-out {
+    animation: fade-out 0.5s forwards;
+  }
 }
 
-.greeting-content.fade-out {
-  animation: fadeOut 0.5s forwards;
-}
-
-@keyframes fadeInFromTop {
+@keyframes fade-in-from-top {
   from {
     opacity: 0;
     transform: translateY(-100%);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-@keyframes fadeOut {
+@keyframes fade-out {
   from {
     opacity: 1;
     transform: translateY(0);
   }
+
   to {
     opacity: 0;
     transform: translateY(-100%);

@@ -13,10 +13,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  sdd:
-    name: Check SDD and skills
+  check:
+    name: Lint and build
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -24,6 +24,13 @@ jobs:
         with:
           node-version-file: .node-version
           cache: pnpm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: zulu
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v6
       - run: pnpm install --frozen-lockfile
-      - run: pnpm check:sdd
+      - run: pnpm lint
+      - run: pnpm check:types
       - run: pnpm test:scripts
+      - run: pnpm build

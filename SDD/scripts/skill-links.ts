@@ -1,7 +1,10 @@
 import { existsSync, globSync, lstatSync, mkdirSync, readdirSync, readlinkSync, symlinkSync, unlinkSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 
-type Skill = { name: string; folder: string };
+interface Skill {
+  name: string;
+  folder: string;
+}
 
 type LinkState = 'blocked' | 'correct' | 'missing' | 'wrong';
 

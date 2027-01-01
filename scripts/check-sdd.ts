@@ -8,7 +8,7 @@ const examplePaths = new Set(['SKILL.md']);
 const thirdPartyFolder = 'SDD/skills/thirdparty';
 const pnpmCommands = new Set(['add', 'dlx', 'exec', 'import', 'install', 'remove', 'update', 'view', 'why']);
 const skillFields = new Set(['name', 'description', 'license', 'compatibility', 'metadata', 'allowed-tools']);
-const rootFilePattern = /^\.?[\w-]+(?:\.[\w-]+)*\.(?:json|kts|md|properties|toml|ts|yaml|yml)$/;
+const rootFilePattern = /^\.?[\w-]+(?:\.[\w-]+)*\.(?:json|kts|md|properties|scss|toml|ts|yaml|yml)$/;
 const pathPattern = /^[\w.-][\w.@*-]*\/[\w./@*-]*$/;
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);

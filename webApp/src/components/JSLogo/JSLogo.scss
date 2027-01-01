@@ -1,0 +1,20 @@
+.js-logo {
+  position: relative;
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-bottom: 20px;
+  font-size: 12.5rem;
+  background-color: #f7df1e;
+
+  &::before {
+    position: absolute;
+    right: 0.1em;
+    bottom: 0.1em;
+    display: block;
+    font-size: 0.6em;
+    font-weight: 700;
+    color: #000;
+    content: 'JS';
+  }
+}

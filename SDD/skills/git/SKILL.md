@@ -36,20 +36,20 @@ Examples: `feature__daily_kural`, `bugfix__window_not_restored`, `docs__centrali
 1. Confirm the current branch is a working branch whose pull request is not already merged. Otherwise, create a new branch.
 2. Compare the diff with `SDD/`, and include any update it needs in the same commit.
 3. Write a clear message that names the change.
-4. Commit. The pre-commit hook runs `pnpm check:sdd` and `pnpm test:scripts` and blocks the commit if either fails. If the hook does not run, activate it with `pnpm run prepare`.
+4. Commit. The pre-commit hook runs `pnpm lint`, `pnpm check:types`, and `pnpm test:scripts`, and blocks the commit if one fails. If the hook does not run, activate it with `pnpm run prepare`.
 5. Push the working branch to the remote.
 
 ## Refresh from main
 
 1. Fetch the latest `main` and rebase the working branch onto it.
 2. Resolve conflicts on the working branch.
-3. Run `pnpm install`, `pnpm check:sdd`, `pnpm test`, and `pnpm build`, because `main` may have changed what the branch depends on.
+3. Run `pnpm install`, `pnpm lint`, `pnpm test`, and `pnpm build`, because `main` may have changed what the branch depends on.
 4. Force-push only that branch, with `--force-with-lease`.
 
 ## Pull request
 
 1. Confirm the branch is pushed.
-2. Run `pnpm check:sdd`, `pnpm test`, and `pnpm build`. If Kotlin or Gradle files changed, also run `./gradlew :androidApp:assembleDebug :desktopApp:assemble`, because the other commands do not build those apps. All MUST pass before the pull request opens. CI does not run the Kotlin tests or build the apps, so NEVER rely on it for them.
+2. Run `pnpm lint`, `pnpm check:types`, `pnpm test`, and `pnpm build`. If Kotlin or Gradle files changed, also run `./gradlew :androidApp:assembleDebug :desktopApp:assemble`, because the other commands do not build those apps. All MUST pass before the pull request opens. CI does not run the Kotlin tests or build the Android, iOS, and desktop apps, so NEVER rely on it for them.
 3. Pick the template by branch prefix:
    - `bugfix`: `.github/PULL_REQUEST_TEMPLATE/bugfix.md`
    - Any other: `.github/pull_request_template.md`
