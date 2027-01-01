@@ -5,6 +5,7 @@ import jsxA11y from 'eslint-plugin-jsx-a11y-x';
 import reactHooks from 'eslint-plugin-react-hooks';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import tseslint from 'typescript-eslint';
+import { i18nPlugin } from './scripts/i18n-check.ts';
 
 /** ESLint configuration for the whole project. Formatting is left to Prettier. */
 export default defineConfig(
@@ -52,5 +53,6 @@ export default defineConfig(
     },
   },
   { files: ['webApp/src/**/*.{ts,tsx}'], extends: [react.configs['strict-type-checked'], reactHooks.configs.flat['recommended-latest'], jsxA11y.configs.strict, react.configs['disable-conflict-eslint-plugin-react-hooks']] },
+  { files: ['webApp/src/**/*.{ts,tsx}'], plugins: { i18n: i18nPlugin }, rules: { 'i18n/i18n-check': 'error' } },
   prettier,
 );

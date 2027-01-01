@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { hasConfirmedTests } from './pr-check.ts';
+import { hasConfirmedTests } from '../pr-check.ts';
 
 for (const file of ['.github/pull_request_template.md', '.github/PULL_REQUEST_TEMPLATE/bugfix.md']) {
   const template = readFileSync(file, 'utf8');

@@ -28,6 +28,18 @@ Run `pnpm build:shared` again after each change to the Kotlin code.
 
 If `sharedLogic` ever needs an npm package, add that package to `webApp/package.json` too. pnpm links to the generated library, but does not install what it depends on.
 
+## Add or translate text
+
+The text of every app is in `sharedLogic/src/commonMain/kotlin/org/uyil/thirukkural/i18n/`, so each text is translated only once.
+
+1. Add the text to `Dictionary.kt`, then to each language, such as `EnglishDictionary.kt`. The build fails if a language misses one.
+2. Add it to `DictionaryTest.kt`.
+3. Read it with `getDictionary()`, in Kotlin or in TypeScript. For the web app, run `pnpm build:shared` first.
+
+`pnpm lint` reports text written directly in any app. In Kotlin and Swift, it reports every string that has a letter. If users never see the string, or it must not be translated, end the line with `// No I18N`.
+
+The name under the app icon is the exception. Android, iOS, and the browser tab read it from their own files.
+
 ## Style the web app
 
 Write SCSS only, in a file beside the component, such as `webApp/src/components/Greeting/Greeting.scss`. Styles for the whole page go in `webApp/src/styles/global.scss`. Use `rem` or `em` for font sizes, hex values for colors, and kebab-case for classes and animations. `pnpm lint` reports the rest.

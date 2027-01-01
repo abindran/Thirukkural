@@ -15,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import org.jetbrains.compose.resources.painterResource
+import org.uyil.thirukkural.i18n.getDictionary
 
 import thirukkural.sharedui.generated.resources.Res
 import thirukkural.sharedui.generated.resources.compose_multiplatform
@@ -23,6 +24,7 @@ import thirukkural.sharedui.generated.resources.compose_multiplatform
 @Preview
 fun App() {
     MaterialTheme {
+        val dictionary = getDictionary()
         var showContent by remember { mutableStateOf(false) }
         Column(
             modifier = Modifier
@@ -32,7 +34,7 @@ fun App() {
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Button(onClick = { showContent = !showContent }) {
-                Text("Click me!")
+                Text(dictionary.greetingButton)
             }
             AnimatedVisibility(showContent) {
                 val greeting = remember { Greeting().greet() }
@@ -41,7 +43,7 @@ fun App() {
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Image(painterResource(Res.drawable.compose_multiplatform), null)
-                    Text("Compose: $greeting")
+                    Text(dictionary.greetingFromCompose(greeting))
                 }
             }
         }
