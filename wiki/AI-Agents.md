@@ -2,12 +2,26 @@
 
 AI coding agents working in this repository follow the rules in `SDD/`. `CLAUDE.md` and `AGENTS.md` send each agent to `SDD/AI_ROOT.md`, which has the main rules and the list of skills.
 
+## SDD-anchored development
+
+`SDD/` is the source of truth for how this repository is developed, and the code must always match it. For every task, an agent:
+
+1. **Reads** the main rules and the skills that match the task.
+2. **Changes** the code by following them. If your request conflicts with a rule, the agent asks you to decide.
+3. **Syncs** `SDD/` in the same change when something in it is no longer true.
+4. **Verifies** the result with the checks and tests.
+
+The same applies when you change the code yourself: update `SDD/` in the same pull request. The checks cannot tell when a rule is out of date, so look for that when you review.
+
+Agents do not write code comments, apart from documentation comments such as KDoc, and they leave existing comments alone. You can add comments yourself wherever they help.
+
 ## Skills
 
 A skill is a set of instructions that an agent loads only for the tasks that need it. Skills use the [Agent Skills format](https://agentskills.io/specification).
 
 | Skill                    | Use                                                                                                                             |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| `web-development`        | Loads by itself when the agent works on the web app or the scripts                                                              |
 | `git`                    | Loads by itself when the agent works with branches, commits, or pull requests. The [Contributing](Contributing) page sums it up |
 | `gradle-best-practices`  | Ask "check my build" to compare the Gradle build with the official best practices                                               |
 | `gradle-wrapper-upgrade` | Ask "upgrade the Gradle wrapper" to move to a newer Gradle version                                                              |

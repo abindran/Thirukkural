@@ -16,10 +16,10 @@ Changes reach `main` through a pull request. The owner reviews it and squash-mer
 
 1. Update `main` and create a branch named `<prefix>__<short_description>`, such as `feature__daily_kural`.
 2. Commit your work. Do not skip the pre-commit hook.
-3. Run `pnpm check:sdd`, `pnpm test`, and `pnpm build`.
+3. Run `pnpm lint`, `pnpm check:types`, `pnpm test`, and `pnpm build`.
 4. If you changed Kotlin or Gradle files, also run `./gradlew :androidApp:assembleDebug :desktopApp:assemble`.
 5. Push the branch and open a pull request titled like `[FEATURE] Add a daily kural`.
-6. Wait for the checks on the pull request to pass. They do not run the Kotlin tests or build the apps, so step 3 is the only test of those.
+6. Wait for the checks on the pull request to pass. They do not run the Kotlin tests or build the Android, iOS, and desktop apps, so steps 3 and 4 are the only test of those.
 
 ## Pull request templates
 

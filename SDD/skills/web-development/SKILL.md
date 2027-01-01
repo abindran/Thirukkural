@@ -1,0 +1,40 @@
+---
+name: web-development
+description: Defines how to write TypeScript, React, and SCSS that pass the strict type and lint checks of this repository, and how to use the shared Kotlin code in the web app. ALWAYS load before creating, editing, or debugging files under webApp/, scripts/, or SDD/scripts/, before fixing a type or lint error, and before changing the TypeScript, ESLint, Prettier, or Stylelint config or an npm dependency.
+---
+
+## Workflow
+
+1. Make the change.
+2. Run `pnpm lint:fix`, which formats and lints, then `pnpm check:types`, then `pnpm build`. Fix what they report and rerun until all pass.
+3. For a visible change, check the page on the dev server. `pnpm start` runs it at port 8080. Run it in the background, and stop it when the task is done, but only if you started it.
+
+## TypeScript
+
+`tsconfig.base.json` holds the compiler options that every project shares. `tsconfig.json` covers the scripts and the root config files, `webApp/tsconfig.json` the code that runs in the browser, and `webApp/tsconfig.node.json` the Vite config. NEVER add Node.js types to the browser code.
+
+The strict checks that most often need different code:
+
+- Indexed access such as `list[0]` can be `undefined`. Handle that case.
+- Conditions must be explicit: write `title !== undefined`, not `title`, for an optional string.
+- Every function except an inline callback needs an explicit return type. A component returns `ReactElement`.
+- `enum`, `namespace`, and constructor parameter properties are errors. Use an `as const` object or a union type instead of an `enum`.
+
+## Shared Kotlin code
+
+The types of `sharedLogic` exist only after Gradle generates them, so `pnpm lint` and `pnpm check:types` run `pnpm build:shared` first. Keep that step, or both fail in CI and in fresh clones. After changing the Kotlin code, run `pnpm build:shared` again.
+
+## SCSS
+
+- Put the styles of a component in an `.scss` file beside it, and import that file in the component. Global styles go in `webApp/src/styles/global.scss`, which `webApp/index.html` loads, so that they apply before the scripts run.
+- Load shared variables and mixins with `@use`, never `@import`.
+- Use `rem` or `em` for font sizes, kebab-case for classes and animations, and numbers for font weights. Write colors as hex values, never names.
+- Write class names in full instead of `&-suffix`, and nest at most 3 levels.
+- An animation name that TypeScript compares, such as `fade-out` in `webApp/src/components/Greeting/Greeting.tsx`, must match the SCSS file. No check catches a difference, so change both together.
+
+## Dependencies
+
+- Pin the pnpm version in `devEngines` in `package.json`, never in `packageManager`. Gradle runs Yarn for the Kotlin code, and Yarn refuses to run under a `packageManager` field that names pnpm. Cached Gradle output hides that failure, so test such a change in a fresh clone.
+- Keep `typescript` on 6.0 until `typescript-eslint` lists a newer version in its peer dependencies. Keep it the same in both `package.json` and `webApp/package.json`.
+- Keep `sass` on 1.x until the installed Vite lists 2.x in its peer dependencies.
+- If pnpm reports ignored build scripts, allow or refuse the package in `pnpm-workspace.yaml`. Until then, installs fail, including in CI.

@@ -54,11 +54,19 @@ Code in `commonMain` runs everywhere. When it needs something from the platform,
 
 ## Checks
 
-| When                                          | What runs                                        | Configuration                        |
-| --------------------------------------------- | ------------------------------------------------ | ------------------------------------ |
-| Before each commit                            | `pnpm check:sdd` and `pnpm test:scripts`         | `.githooks/pre-commit`               |
-| On each pull request, and each push to `main` | The same two commands                            | `.github/workflows/ci.yml`           |
-| On each pull request                          | The **Testing** box in its description is ticked | `.github/workflows/pull-request.yml` |
-| When `wiki/` changes on `main`                | This wiki is published                           | `.github/workflows/publish-wiki.yml` |
+| When                                          | What runs                                                | Configuration                        |
+| --------------------------------------------- | -------------------------------------------------------- | ------------------------------------ |
+| Before each commit                            | `pnpm lint`, `pnpm check:types`, and `pnpm test:scripts` | `.githooks/pre-commit`               |
+| On each pull request, and each push to `main` | The same commands, then `pnpm build`                     | `.github/workflows/ci.yml`           |
+| On each pull request                          | The **Testing** box in its description is ticked         | `.github/workflows/pull-request.yml` |
+| When `wiki/` changes on `main`                | This wiki is published                                   | `.github/workflows/publish-wiki.yml` |
 
-No check builds the apps or runs the Kotlin tests yet, so [run them yourself](Development-Guide#run-the-tests).
+| Tool       | Checks                                 | Configuration          |
+| ---------- | -------------------------------------- | ---------------------- |
+| TypeScript | Types, with the strictest options      | `tsconfig.base.json`   |
+| ESLint     | TypeScript, React, and accessibility   | `eslint.config.ts`     |
+| Prettier   | Formatting                             | `.prettierrc.json`     |
+| Stylelint  | SCSS                                   | `.stylelintrc.json`    |
+| SDD check  | The agent rules, skills, and this wiki | `scripts/check-sdd.ts` |
+
+No check builds the Android, iOS, and desktop apps or runs the Kotlin tests yet, so [run them yourself](Development-Guide#run-the-tests).

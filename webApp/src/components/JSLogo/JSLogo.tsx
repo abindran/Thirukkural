@@ -1,7 +1,5 @@
-import './JSLogo.css';
+import type { ReactElement } from 'react';
+import './JSLogo.scss';
 
-export function JSLogo() {
-  return (
-    <div className="js-logo"></div>
-  );
-}
+/** The JavaScript logo, drawn with styles only. */
+export const JSLogo = (): ReactElement => <div className="js-logo" />;

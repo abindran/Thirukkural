@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
+/** Vite configuration of the web app. */
 export default defineConfig({
   root: '.',
   plugins: [react()],

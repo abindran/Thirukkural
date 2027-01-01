@@ -1,0 +1,7 @@
+pnpm-lock.yaml
+kotlin-js-store/
+iosApp/
+SDD/**/*.md
+.github/
+SDD/skills/thirdparty/
+.vscode/

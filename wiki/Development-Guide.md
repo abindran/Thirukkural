@@ -21,12 +21,16 @@
 Mark the Kotlin class or function with `@JsExport`, as `Greeting.kt` does. Then run `pnpm build:shared`, which also generates its TypeScript types, and import it:
 
 ```ts
-import { Greeting } from "sharedLogic";
+import { Greeting } from 'sharedLogic';
 ```
 
 Run `pnpm build:shared` again after each change to the Kotlin code.
 
 If `sharedLogic` ever needs an npm package, add that package to `webApp/package.json` too. pnpm links to the generated library, but does not install what it depends on.
+
+## Style the web app
+
+Write SCSS only, in a file beside the component, such as `webApp/src/components/Greeting/Greeting.scss`. Styles for the whole page go in `webApp/src/styles/global.scss`. Use `rem` or `em` for font sizes, hex values for colors, and kebab-case for classes and animations. `pnpm lint` reports the rest.
 
 ## Add a dependency
 
@@ -73,6 +77,6 @@ Do not edit the files in `gradle/wrapper/` by hand, because Gradle generates the
 1. Edit or add a page in `wiki/`. Edits made on GitHub's wiki pages are overwritten.
 2. List a new page in `wiki/_Sidebar.md` and `wiki/Home.md`.
 3. Link to other pages by file name without `.md`, such as `[Architecture](Architecture)`.
-4. Run `pnpm check:sdd`. It warns about paths, commands, and links that do not exist.
+4. Run `pnpm lint`. It warns about paths, commands, and links that do not exist.
 
 The wiki is published when the change reaches `main`.
