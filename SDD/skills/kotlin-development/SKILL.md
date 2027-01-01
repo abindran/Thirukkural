@@ -3,11 +3,16 @@ name: kotlin-development
 description: Defines how to write Kotlin and Compose code and Android resources that pass the strict compiler, detekt, ktlint, and Android Lint checks of this repository. ALWAYS load before creating, editing, reviewing, or debugging files under androidApp/, desktopApp/, sharedLogic/, sharedUI/, or gradle/, before fixing a Kotlin compiler, detekt, ktlint, or Android Lint problem, and before changing their config.
 ---
 
+## References
+
+- [references/multiplatform.md](references/multiplatform.md): read before adding or changing shared code, a dependency, or a platform API.
+- [references/compose.md](references/compose.md): read before adding or changing a composable, its state, or a `ViewModel`.
+
 ## Workflow
 
 1. Make the change.
 2. Run `pnpm lint:fix`, which formats the Kotlin code too, then `pnpm check:types`, then `pnpm test:kotlin`. Fix what they report and rerun until all pass.
-3. After changing the name or parameters of something that `iosApp/` uses from `sharedUI/`, change the Swift code too, and build the iOS app. No other check compiles Swift.
+3. After changing the name or parameters of something that `iosApp/` uses from `sharedUI/`, change the Swift code too, and run `pnpm check:swift`. The pre-commit hook does not compile Swift.
 
 `pnpm lint:kotlin` runs only detekt and Android Lint. Reports are in the `build/reports/` folder of each module.
 

@@ -66,6 +66,7 @@ To run the iOS app on a real device, set `TEAM_ID` in `iosApp/Configuration/Conf
 | `pnpm lint`         | Checks formatting, code, styles, Android resources, hardcoded text, the agent rules, and this wiki |
 | `pnpm lint:fix`     | Fixes what it can, then reports the rest                                                           |
 | `pnpm check:types`  | Checks the TypeScript types, and compiles the Kotlin code of every app with warnings as errors     |
+| `pnpm check:swift`  | Builds the iOS app with warnings as errors, and finds unused Swift code. Needs Xcode               |
 | `pnpm check:sdd`    | Checks only the agent rules, the skills, and this wiki                                             |
 | `pnpm test`         | Runs all the tests                                                                                 |
 | `pnpm test:scripts` | Tests only the project scripts                                                                     |

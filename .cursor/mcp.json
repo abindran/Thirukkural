@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "kotlin-docs": {
+      "url": "https://mcp.kotlinlang.org/mcp"
+    },
+    "compose-hot-reload": {
+      "type": "stdio",
+      "command": "${workspaceFolder}/gradlew",
+      "args": ["--project-dir", "${workspaceFolder}", "--no-daemon", "--quiet", "--console=plain", ":desktopApp:hotMcpServer"]
+    }
+  }
+}

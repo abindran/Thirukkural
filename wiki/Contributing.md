@@ -19,7 +19,17 @@ Changes reach `main` through a pull request. The owner reviews it and squash-mer
 3. Run `pnpm lint`, `pnpm check:types`, `pnpm test`, and `pnpm build`.
 4. If you changed Kotlin or Gradle files, also run `./gradlew :androidApp:assembleDebug :desktopApp:assemble`.
 5. Push the branch and open a pull request titled like `[FEATURE] Add a daily kural`.
-6. Wait for the checks on the pull request to pass. They do not run the Kotlin tests or build the Android, iOS, and desktop apps, so steps 3 and 4 are the only test of those.
+6. Wait for the check on the pull request to pass. It only confirms that the **Testing** box is ticked, so steps 3 and 4 are the real test. To run all the checks on GitHub too, [start CI yourself](#start-ci).
+
+## Start CI
+
+CI takes more than 10 minutes, so it does not run on pull requests. It runs after each merge to `main`, and you can start it for any branch that is on GitHub:
+
+```shell
+gh workflow run ci.yml --ref <branch>
+```
+
+Or open **Actions**, then **CI**, then **Run workflow**, and choose the branch. The result also shows on the pull request of that branch.
 
 ## Pull request templates
 

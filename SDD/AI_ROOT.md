@@ -18,9 +18,9 @@ A task is not done until `SDD/` is in sync, without exception.
 - ALWAYS deliver every implementation with its tests, in the same change. Cover all new or changed logic. Start a bug fix with a test that fails because of the bug. Before a change that keeps behavior the same, make sure that tests cover the behavior. If something cannot be tested automatically, tell the user why and how you checked it. NEVER report the work as done without this. Documentation-only changes need no tests.
 - NEVER write code comments. Only people add them, by hand. NEVER remove or reword a comment that is already there, unless the user asks or your change makes it wrong; then tell the user. The only comments you write are documentation comments on what you add or change: KDoc on public declarations in `sharedLogic/` and `sharedUI/`, except tests, overrides, and `actual` declarations, and TSDoc on TypeScript exports. Gradle scripts are code too, but configuration files such as `gradle.properties` are not. Tool directives such as `// @ts-check` are not comments. The only other exception is the `No I18N` comment, which may silence only the `i18n-check` rule and the `i18n-app-check` script.
 - NEVER wrap lines for readability, in code or Markdown. Break a line only where the syntax needs it. The only exception is Kotlin, where a call with several arguments or a chain of calls may have one per line, as in the official Kotlin style.
-- NEVER silence a compiler, type, or lint problem with `@Suppress`, `any`, a disable comment, a lint baseline, or a looser TypeScript, ESLint, Prettier, Stylelint, Kotlin compiler, detekt, or Android Lint config. Fix the cause.
+- NEVER silence a compiler, type, or lint problem with `@Suppress`, `any`, a disable comment, a lint baseline, or a looser TypeScript, ESLint, Prettier, Stylelint, Kotlin compiler, detekt, Android Lint, Swift compiler, `swift format`, or SwiftLint config. Fix the cause.
 - NEVER hardcode text that users see, in any app. Take it from the dictionaries in `sharedLogic/`, as the `translations` skill describes.
-- NEVER rely on memory for the APIs or settings of Kotlin Multiplatform, Compose, Gradle, or another library. Look them up in the official documentation for the version in use.
+- NEVER rely on memory for the APIs or settings of Kotlin Multiplatform, Compose, Gradle, or another library. Look them up in the official documentation for the version in use. For Kotlin, use the `kotlin-docs` MCP server if you have it.
 - ALWAYS write TypeScript in `webApp/`, `scripts/`, and `SDD/scripts/`. NEVER add JavaScript files.
 - ALWAYS write SCSS. NEVER add `.css` files or a `<style>` block.
 - ALWAYS use `pnpm`. NEVER use `npm`, `npx`, or `yarn` directly, or commit their lockfiles. The only exception is `kotlin-js-store/yarn.lock`, which the Kotlin Gradle plugin manages.
@@ -30,20 +30,31 @@ A task is not done until `SDD/` is in sync, without exception.
 
 - `SDD/skills/web-development/SKILL.md`: any work in `webApp/`, `scripts/`, or `SDD/scripts/`, or on the TypeScript, ESLint, Prettier, or Stylelint config.
 - `SDD/skills/kotlin-development/SKILL.md`: any work in `androidApp/`, `desktopApp/`, `sharedLogic/`, `sharedUI/`, or `gradle/`, or on the Kotlin compiler, detekt, or Android Lint config.
+- `SDD/skills/swift-development/SKILL.md`: any work in `iosApp/`, or on the Swift compiler, `swift format`, or SwiftLint config.
 - `SDD/skills/translations/SKILL.md`: adding, changing, or translating text that users see in any app, or adding a language.
 - `SDD/skills/git/SKILL.md`: any branch, commit, rebase, push, pull request, or tag work.
 - `SDD/skills/thirdparty/gradle-best-practices/SKILL.md`: auditing the Gradle build, or fixing it to follow the official best practices.
 - `SDD/skills/thirdparty/gradle-wrapper-upgrade/SKILL.md`: upgrading the Gradle wrapper or the Gradle version of the build.
+- `SDD/skills/thirdparty/jetpack-compose-performance/SKILL.md`: finding or fixing slow or stuttering Compose screens.
+- `SDD/skills/thirdparty/kotlin-tooling-native-build-performance/SKILL.md`: finding or fixing slow iOS or Kotlin/Native builds, on a Mac or in CI.
 
 To add a skill, create `SDD/skills/<skill-name>/SKILL.md` in the [Agent Skills format](https://agentskills.io/specification) and list it above with a one-line trigger. Then run `node SDD/scripts/link-skills.ts`, which links every skill from `.claude/skills/`, so that Claude Code finds it. Run it again after renaming or deleting a skill, and commit the links. NEVER edit that folder by hand or put a copy there.
 
 A skill from another project goes in `SDD/skills/thirdparty/<skill-name>/` instead, with its license. NEVER edit it, and record its origin in `SDD/skills/thirdparty/SOURCES.md`. `scripts/check-sdd.ts` skips the commands and paths it mentions, but still checks its header. If any other file in `SDD/` mentions a path that is only an example, add it to `examplePaths` in that script.
 
+## MCP servers
+
+`.mcp.json` configures the servers for Claude Code, and `.cursor/mcp.json` for Cursor. ALWAYS change both together, and NEVER put a key or token in them.
+
+- `kotlin-docs`: searches and reads the official Kotlin documentation.
+- `compose-hot-reload`: shows and controls the running desktop app. [Check a screen](skills/kotlin-development/references/compose.md#check-a-screen) says how to use it.
+
 ## Verify
 
-- Run `pnpm lint` after every change. It checks the formatting, the TypeScript and Kotlin code, the Android resources, the styles, hardcoded text in the apps, and `SDD/`: invalid commands, paths, and skill headers, and skills that are not listed above or not linked. Problems in `wiki/` are only warnings. `pnpm lint:fix` fixes what it can first, and `pnpm check:sdd` runs only the checks of `SDD/` and `wiki/`.
+- Run `pnpm lint` after every change. It checks the formatting, the TypeScript, Kotlin, and Swift code, the Android resources, the styles, hardcoded text in the apps, and `SDD/`: invalid commands, paths, and skill headers, and skills that are not listed above or not linked. Problems in `wiki/` are only warnings. `pnpm lint:fix` fixes what it can first, and `pnpm check:sdd` runs only the checks of `SDD/` and `wiki/`.
 - After changing TypeScript or Kotlin, also run `pnpm check:types`. After changing `webApp/`, also run `pnpm build`.
+- After changing `iosApp/`, or something that it uses from `sharedUI/`, also run `pnpm check:swift` on macOS.
 - After changing `SDD/scripts/` or `scripts/`, also run `pnpm test:scripts`.
 - After changing Kotlin or Gradle files, also run `pnpm test:kotlin`. `pnpm test` runs both sets of tests.
 
-The `.githooks/pre-commit` hook runs the lint, the type check, and the script tests. The CI workflow in `.github/workflows/ci.yml` also runs `pnpm build`. Neither runs the Kotlin tests.
+The `.githooks/pre-commit` hook runs the lint, the type check, and the script tests. The CI workflow in `.github/workflows/ci.yml` also runs `pnpm build` and the Kotlin tests, and `pnpm check:swift` on macOS. The hook does not run the Kotlin tests. CI runs after a merge to `main`, or when someone starts it, but not on pull requests, so the checks that you run yourself are the only ones before a merge.

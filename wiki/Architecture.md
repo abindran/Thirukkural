@@ -54,22 +54,25 @@ Code in `commonMain` runs everywhere. When it needs something from the platform,
 
 ## Checks
 
-| When                                          | What runs                                                | Configuration                        |
-| --------------------------------------------- | -------------------------------------------------------- | ------------------------------------ |
-| Before each commit                            | `pnpm lint`, `pnpm check:types`, and `pnpm test:scripts` | `.githooks/pre-commit`               |
-| On each pull request, and each push to `main` | The same commands, then `pnpm build`                     | `.github/workflows/ci.yml`           |
-| On each pull request                          | The **Testing** box in its description is ticked         | `.github/workflows/pull-request.yml` |
-| When `wiki/` changes on `main`                | This wiki is published                                   | `.github/workflows/publish-wiki.yml` |
+| When                                          | What runs                                                                     | Configuration                        |
+| --------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------ |
+| Before each commit                            | `pnpm lint`, `pnpm check:types`, and `pnpm test:scripts`                      | `.githooks/pre-commit`               |
+| When you start it, and on each push to `main` | The same commands, `pnpm build`, the Kotlin tests, and a build of the iOS app | `.github/workflows/ci.yml`           |
+| On each pull request                          | The **Testing** box in its description is ticked                              | `.github/workflows/pull-request.yml` |
+| When `wiki/` changes on `main`                | This wiki is published                                                        | `.github/workflows/publish-wiki.yml` |
 
-| Tool              | Checks                                               | Configuration                 |
-| ----------------- | ---------------------------------------------------- | ----------------------------- |
-| TypeScript        | Types, with the strictest options                    | `tsconfig.base.json`          |
-| ESLint            | TypeScript, React, and accessibility                 | `eslint.config.ts`            |
-| Prettier          | Formatting                                           | `.prettierrc.json`            |
-| Stylelint         | SCSS                                                 | `.stylelintrc.json`           |
-| detekt and ktlint | Kotlin and Compose, and the format of Kotlin         | `config/detekt/detekt.yml`    |
-| Android Lint      | The manifest, resources, and code of the Android app | `androidApp/build.gradle.kts` |
-| Kotlin compiler   | Warnings, which are errors                           | `gradle/build-logic/`         |
-| SDD check         | The agent rules, skills, and this wiki               | `scripts/check-sdd.ts`        |
+| Tool              | Checks                                               | Configuration                          |
+| ----------------- | ---------------------------------------------------- | -------------------------------------- |
+| TypeScript        | Types, with the strictest options                    | `tsconfig.base.json`                   |
+| ESLint            | TypeScript, React, and accessibility                 | `eslint.config.ts`                     |
+| Prettier          | Formatting                                           | `.prettierrc.json`                     |
+| Stylelint         | SCSS                                                 | `.stylelintrc.json`                    |
+| detekt and ktlint | Kotlin and Compose, and the format of Kotlin         | `config/detekt/detekt.yml`             |
+| Android Lint      | The manifest, resources, and code of the Android app | `androidApp/build.gradle.kts`          |
+| Kotlin compiler   | Warnings, which are errors                           | `gradle/build-logic/`                  |
+| swift format      | The format of Swift                                  | `.swift-format`                        |
+| SwiftLint         | Swift, and unused code in it                         | `.swiftlint.yml`                       |
+| Swift compiler    | Warnings, which are errors                           | `iosApp/Configuration/Config.xcconfig` |
+| SDD check         | The agent rules, skills, and this wiki               | `scripts/check-sdd.ts`                 |
 
-No check builds the Android, iOS, and desktop apps or runs the Kotlin tests yet, so [run them yourself](Development-Guide#run-the-tests).
+No check builds the Android and desktop apps yet, and the check before each commit does not run the Kotlin tests, so [run them yourself](Development-Guide#run-the-tests) before you open a pull request.

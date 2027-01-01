@@ -1,0 +1,29 @@
+---
+name: swift-development
+description: Defines how to write Swift code for the iOS app that passes the strict compiler, swift format, and SwiftLint checks of this repository. ALWAYS load before creating, editing, reviewing, or debugging files under iosApp/, before fixing a Swift compiler, swift format, or SwiftLint problem, and before changing their config.
+---
+
+## Workflow
+
+1. Make the change. Keep it small: screens belong in `sharedUI/`, and `iosApp/` only starts them and uses what only iOS has.
+2. Run `pnpm lint:fix`, which formats the Swift code too, then `pnpm check:swift`. Fix what they report and rerun until both pass.
+3. For a visible change, check the app in the iOS Simulator.
+
+These commands need macOS with Xcode. On other systems, `pnpm lint` says that it skipped the Swift checks. Ask the user to run them on a Mac, or to start CI.
+
+## What checks what
+
+- **Compiler:** Swift 6 mode, every warning is an error, and the upcoming language features are on. The settings are in `iosApp/Configuration/Config.xcconfig`. NEVER set them in the Xcode project too, because it overrides that file.
+- **swift format:** every rule is on, in `.swift-format`. It comes with Xcode.
+- **SwiftLint:** every rule is on, except those that `.swiftlint.yml` turns off because they contradict another rule, `swift format`, or the usual Swift style, or force line breaks. `explicit_self` is left out of its `analyzer_rules` for the same reason.
+- **Unused code:** `pnpm check:swift` builds the app, then runs the SwiftLint rules that need a build, such as `unused_import`.
+
+`scripts/swiftlint.ts` downloads SwiftLint when it is first needed. To upgrade it, change the version and the checksum there together. The checksum is in the release on GitHub.
+
+## Swift
+
+- Declare one type per file, and name the file after it.
+- Import what a file uses, and nothing else. An import is internal unless it says otherwise.
+- Replace the name of an unused parameter with `_`, as in `context _: Context`.
+- NEVER force unwrap, and NEVER use `try!`.
+- Call Kotlin through the `SharedUI` framework. A top-level Kotlin function is in a class named after its file, such as `MainViewControllerKt`.
