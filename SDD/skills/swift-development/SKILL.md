@@ -26,4 +26,5 @@ These commands need macOS with Xcode. On other systems, `pnpm lint` says that it
 - Import what a file uses, and nothing else. An import is internal unless it says otherwise.
 - Replace the name of an unused parameter with `_`, as in `context _: Context`.
 - NEVER force unwrap, and NEVER use `try!`.
+- `swiftui-pro` assumes the newest iOS, Xcode, and Swift. Before using an API it suggests, check that the deployment target of the app and the installed Xcode have it.
 - Call Kotlin through the `SharedUI` framework. A top-level Kotlin function is in a class named after its file, such as `MainViewControllerKt`.

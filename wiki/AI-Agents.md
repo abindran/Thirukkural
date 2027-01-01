@@ -30,8 +30,15 @@ A skill is a set of instructions that an agent loads only for the tasks that nee
 | `gradle-wrapper-upgrade`                  | Ask "upgrade the Gradle wrapper" to move to a newer Gradle version                                                              |
 | `jetpack-compose-performance`             | Ask "why does this screen stutter?" to find and fix slow Compose screens                                                        |
 | `kotlin-tooling-native-build-performance` | Ask "why is the iOS build slow?" to find and fix slow iOS builds                                                                |
+| `navigation-3`                            | Loads by itself when the agent adds a screen or changes the navigation                                                          |
+| `adaptive`                                | Loads by itself when the agent designs for tablets and large windows                                                            |
+| `testing-setup`                           | Ask "set up tests for the screens" to plan and add them                                                                         |
+| `r8-analyzer`                             | Ask "turn on code shrinking" to make the Android release smaller                                                                |
+| `play-policy-insights`                    | Ask "check the Play policies" before you publish the Android app                                                                |
+| `swift-concurrency`                       | Loads by itself when the agent works on Swift code that runs in parallel                                                        |
+| `swiftui-pro`                             | Loads by itself when the agent works on SwiftUI views                                                                           |
 
-The last four come from [Gradle](https://github.com/gradle/gradle-skills), [Google](https://github.com/android/skills), and the [Kotlin team](https://github.com/Kotlin/kotlin-agent-skills). `SDD/skills/thirdparty/SOURCES.md` records their versions.
+The ones after `git` come from [Gradle](https://github.com/gradle/gradle-skills), [Google](https://github.com/android/skills), the [Kotlin team](https://github.com/Kotlin/kotlin-agent-skills), [Antoine van der Lee](https://github.com/AvdLee/Swift-Concurrency-Agent-Skill), and [Paul Hudson](https://github.com/twostraws/SwiftUI-Agent-Skill). If one of them disagrees with the rules of this repository, these rules win. `SDD/skills/thirdparty/SOURCES.md` records their versions.
 
 ## MCP servers
 
