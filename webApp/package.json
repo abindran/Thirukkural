@@ -10,7 +10,7 @@
   "dependencies": {
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "sharedLogic": "0.0.0-unspecified"
+    "sharedLogic": "link:../sharedLogic/build/dist/js/developmentLibrary"
   },
   "devDependencies": {
     "@types/react": "^18.2.0",

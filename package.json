@@ -2,13 +2,19 @@
   "name": "Thirukkural",
   "version": "1.0.0",
   "private": true,
-  "workspaces": [
-    "webApp",
-    "sharedLogic/build/dist/js/developmentLibrary"
-  ],
+  "type": "module",
+  "packageManager": "pnpm@12.26.0",
   "scripts": {
     "build:shared": "./gradlew :sharedLogic:jsBrowserDevelopmentLibraryDistribution",
-    "build": "npm run build:shared && npm run build -w webApp",
-    "start": "npm run build:shared && npm run start -w webApp"
+    "build": "pnpm build:shared && pnpm --filter webApp build",
+    "start": "pnpm build:shared && pnpm --filter webApp start",
+    "check:sdd": "node scripts/check-sdd.ts",
+    "test": "pnpm test:scripts && pnpm test:kotlin",
+    "test:kotlin": "./gradlew :sharedLogic:testAndroidHostTest :sharedUI:testAndroidHostTest :sharedLogic:jvmTest :sharedUI:jvmTest :sharedLogic:jsTest :sharedLogic:iosSimulatorArm64Test :sharedUI:iosSimulatorArm64Test",
+    "test:scripts": "node --test \"SDD/scripts/*.test.ts\" \"scripts/*.test.ts\"",
+    "prepare": "git config core.hooksPath .githooks || true"
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
   }
 }
