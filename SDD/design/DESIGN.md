@@ -305,7 +305,7 @@ These rules hold for vibration and sharing:
 | Default | Any other action, with an outline. Use it when unsure |
 | Text | A minor action, with no outline or fill |
 
-- Start the label with a verb that says what will happen, such as "Share couplet".
+- Start the label with a verb that says what will happen, such as "Share couplet". The only exceptions are "Next" and "Previous", which everyone knows.
 - Place buttons in the order of importance, with `sm` between them.
 - Use at most one icon in a button. A button with only an icon also needs a name for screen readers, and a tooltip where there is a mouse.
 - On the web, use a link to open a page and a button to do something, even when they look the same.

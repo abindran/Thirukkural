@@ -1,0 +1,143 @@
+package org.uyil.thirukkural.kurals
+
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNotEquals
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+private const val KURALS = 1330
+private const val KURALS_IN_CHAPTER = 10
+private val brokenTamil = Regex("[\u0BBE-\u0BCD\u0BD7]{2}|(^|[^\u0B95-\u0BB9])[\u0BBE-\u0BCD\u0BD7]|[^\u0B82-\u0B83\u0B85-\u0B8A\u0B8E-\u0B90\u0B92-\u0B95\u0B99\u0B9A\u0B9C\u0B9E\u0B9F\u0BA3\u0BA4\u0BA8-\u0BAA\u0BAE-\u0BB9\u0BBE-\u0BC2\u0BC6-\u0BC8\u0BCA-\u0BCD ]")
+private val dotInWord = Regex("[\u0B80-\u0BFF]\\.[\u0B80-\u0BFF]")
+
+class KuralsTest {
+    private val kurals = (1..KURALS).map { number -> checkNotNull(getKural(number)) }
+
+    @Test
+    fun kural1KnowsNumberAndChapter() {
+        assertEquals((1..KURALS).toList(), kurals.map { it.number })
+        assertEquals(Kural(number = 1, chapter = "கடவுள் வாழ்த்து", firstLine = "அகர முதல எழுத்தெல்லாம் ஆதி", secondLine = "பகவன் முதற்றே உலகு"), kurals.first())
+        assertEquals(Kural(number = KURALS, chapter = "ஊடலுவகை", firstLine = "ஊடுதல் காமத்திற்கு இன்பம் அதற்கின்பம்", secondLine = "கூடி முயங்கப் பெறின்"), kurals.last())
+    }
+
+    @Test
+    fun kural1KeepsChaptersTogether() {
+        val chapters = kurals.chunked(KURALS_IN_CHAPTER).map { chapter -> chapter.map { it.chapter }.distinct().single() }
+
+        chapters.zipWithNext().forEach { (chapter, next) -> assertNotEquals(chapter, next) }
+    }
+
+    @Test
+    fun hasNoDamagedLetters() {
+        kurals.forEach { kural ->
+            listOf(kural.chapter, kural.firstLine, kural.secondLine).forEach { text -> assertFalse(brokenTamil.containsMatchIn(text), "${kural.number}: $text") }
+        }
+    }
+
+    @Test
+    fun followsThePrintedCouplets() {
+        mapOf(51 to "மனைத்தக்க மாண்புடையள் ஆகித்தற் கொண்டான்", 86 to "நல்விருந்து வானத் தவர்க்கு", 1147 to "ஊரவர் கௌவை எருவாக அன்னைசொல்", 1267 to "கண்அன்ன கேளிர் வரின்").forEach { (number, line) ->
+            val kural = kurals[number - 1]
+
+            assertTrue(line == kural.firstLine || line == kural.secondLine, "$number: $line")
+        }
+    }
+
+    @Test
+    fun followsThePrintedMeanings() {
+        assertTrue("fear" in kurals[500].getMeaning(Meaning.DrewAndLazarus))
+        assertTrue("களவு" in kurals[288].getMeaning(Meaning.Karunanidhi))
+        assertTrue("செல்லாத" in kurals[1254].getMeaning(Meaning.Karunanidhi))
+        assertTrue("சொல்லார்" in kurals[197].getMeaning(Meaning.Pappaiah))
+    }
+
+    @Test
+    fun hasNoDotInsideAWord() {
+        kurals.forEach { kural ->
+            val text = kural.getMeaning(Meaning.Karunanidhi)
+
+            assertFalse(dotInWord.containsMatchIn(text), "${kural.number}: $text")
+        }
+    }
+
+    @Test
+    fun hasNoCoupletTwice() {
+        assertEquals(KURALS, kurals.distinctBy { it.firstLine + it.secondLine }.size)
+    }
+
+    @Test
+    fun kural5FindsOneInTheNextChapter() {
+        assertEquals("வான்சிறப்பு", getKural(KURALS_IN_CHAPTER + 1)?.chapter)
+    }
+
+    @Test
+    fun kural6FindsTheOneBefore() {
+        assertEquals("கடவுள் வாழ்த்து", getKural(KURALS_IN_CHAPTER)?.chapter)
+    }
+
+    @Test
+    fun kural7HasNoneBeforeTheFirst() {
+        assertNull(getKural(0))
+    }
+
+    @Test
+    fun kural8HasNoneAfterTheLast() {
+        assertNull(getKural(KURALS + 1))
+    }
+
+    @Test
+    fun kural9BeginsWithTheFirst() {
+        assertEquals(kurals.first(), getFirstKural())
+    }
+
+    @Test
+    fun kural12IsTheSameForADate() {
+        assertEquals(getKuralOfTheDay(epochDay = 20_820), getKuralOfTheDay(epochDay = 20_820))
+        assertEquals(listOf(1, 618, 1235, 522), (0..3).map { getKuralOfTheDay(epochDay = it).number })
+    }
+
+    @Test
+    fun kural13ChangesEveryDay() {
+        (-KURALS..KURALS).zipWithNext().forEach { (day, next) -> assertNotEquals(getKuralOfTheDay(day), getKuralOfTheDay(next)) }
+    }
+
+    @Test
+    fun kural14RepeatsAfterAll() {
+        listOf(-KURALS / 2, 20_820).forEach { start ->
+            assertEquals(KURALS, List(KURALS) { getKuralOfTheDay(start + it) }.distinct().size)
+        }
+    }
+
+    @Test
+    fun kural3HasEveryMeaning() {
+        kurals.forEach { kural ->
+            Meaning.entries.forEach { meaning -> assertTrue(kural.getMeaning(meaning).endsWithMark(), "${kural.number} $meaning") }
+        }
+    }
+
+    @Test
+    fun kural3KeepsMeaningsInLine() {
+        val last = kurals.last()
+
+        assertTrue(kurals.first().getMeaning(Meaning.DrewAndLazarus).startsWith("As the letter A"))
+        assertTrue(last.getMeaning(Meaning.DrewAndLazarus).startsWith("Dislike adds delight to love"))
+        assertTrue("ஊட" in last.getMeaning(Meaning.Karunanidhi))
+        assertTrue("ஊட" in last.getMeaning(Meaning.Pappaiah))
+    }
+
+    @Test
+    fun hasNoMeaningTwice() {
+        listOf(Meaning.DrewAndLazarus, Meaning.Karunanidhi).forEach { meaning ->
+            assertEquals(KURALS, kurals.distinctBy { it.getMeaning(meaning) }.size, meaning.name)
+        }
+    }
+
+    @Test
+    fun kural19OffersEnglishFirst() {
+        assertEquals(listOf(Meaning.DrewAndLazarus, Meaning.Karunanidhi, Meaning.Pappaiah), Meaning.entries.toList())
+    }
+}
+
+private fun String.endsWithMark(): Boolean = trimEnd('"', '\'', '”', '’', ')').lastOrNull() in listOf('.', '?', '!')
