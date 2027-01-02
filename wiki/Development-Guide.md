@@ -31,9 +31,9 @@ If `sharedLogic` ever needs an npm package, add that package to `webApp/package.
 
 ## Add or translate text
 
-The text of every app is in `sharedLogic/src/commonMain/kotlin/org/uyil/thirukkural/i18n/`, so each text is translated only once.
+The text of every app is in `sharedLogic/src/commonMain/i18n/`, with one JSON file for each language, so each text is translated only once.
 
-1. Add the text to `Dictionary.kt`, then to each language, such as `EnglishDictionary.kt`. The build fails if a language misses one.
+1. Add the text to the JSON file of each language, such as `sharedLogic/src/commonMain/i18n/en.json`, and then under the same name to `Dictionary.kt` and `TextDictionary.kt`. To change a text, only edit the JSON files. The build fails if a language misses one.
 2. Add it to `DictionaryTest.kt`.
 3. Read it with `getDictionary()`, in Kotlin or in TypeScript. For the web app, run `pnpm build:shared` first.
 
@@ -100,12 +100,12 @@ If pnpm reports an ignored build script, allow or refuse it in `pnpm-workspace.y
 
 `pnpm test` runs all the tests, and `pnpm test:kotlin` only the Kotlin ones. To test one platform:
 
-| Platform           | Command                                                                        |
-| ------------------ | ------------------------------------------------------------------------------ |
-| Android            | `./gradlew :sharedUI:testAndroidHostTest :sharedLogic:testAndroidHostTest`     |
-| Desktop            | `./gradlew :sharedUI:jvmTest :sharedLogic:jvmTest`                             |
-| Kotlin for the web | `./gradlew :sharedLogic:jsTest`                                                |
-| iOS                | `./gradlew :sharedUI:iosSimulatorArm64Test :sharedLogic:iosSimulatorArm64Test` |
+| Platform           | Command                                                                                                                |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| Android            | `./gradlew :sharedUI:testAndroidHostTest :sharedLogic:testAndroidHostTest :sharedViewModels:testAndroidHostTest`       |
+| Desktop            | `./gradlew :sharedUI:jvmTest :sharedLogic:jvmTest :sharedViewModels:jvmTest`                                           |
+| Kotlin for the web | `./gradlew :sharedLogic:jsTest`                                                                                        |
+| iOS                | `./gradlew :sharedUI:iosSimulatorArm64Test :sharedLogic:iosSimulatorArm64Test :sharedViewModels:iosSimulatorArm64Test` |
 
 Tests in `commonTest` run on every platform. Put a test for one platform in its own folder, such as `iosTest`. The tests of the Compose screens are in `sharedUI/src/jvmTest/`. They draw a screen without opening a window, and run only on desktop.
 

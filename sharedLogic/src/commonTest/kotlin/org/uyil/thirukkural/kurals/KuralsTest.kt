@@ -51,14 +51,15 @@ class KuralsTest {
         assertTrue("களவு" in kurals[288].getMeaning(Meaning.Karunanidhi))
         assertTrue("செல்லாத" in kurals[1254].getMeaning(Meaning.Karunanidhi))
         assertTrue("சொல்லார்" in kurals[197].getMeaning(Meaning.Pappaiah))
+        assertTrue("பொருளைப் போற்றி வாழும் வழியாகும்" in kurals[476].getMeaning(Meaning.Varadarajan))
+        assertTrue("சுற்றத்தாரால் சுற்றப்படும்படியாக" in kurals[523].getMeaning(Meaning.Varadarajan))
+        assertTrue("சுட வல்லதாகுமோ" in kurals[1158].getMeaning(Meaning.Varadarajan))
     }
 
     @Test
     fun hasNoDotInsideAWord() {
         kurals.forEach { kural ->
-            val text = kural.getMeaning(Meaning.Karunanidhi)
-
-            assertFalse(dotInWord.containsMatchIn(text), "${kural.number}: $text")
+            listOf(Meaning.Karunanidhi, Meaning.Varadarajan).map { kural.getMeaning(it) }.forEach { text -> assertFalse(dotInWord.containsMatchIn(text), "${kural.number}: $text") }
         }
     }
 
@@ -125,18 +126,19 @@ class KuralsTest {
         assertTrue(last.getMeaning(Meaning.DrewAndLazarus).startsWith("Dislike adds delight to love"))
         assertTrue("ஊட" in last.getMeaning(Meaning.Karunanidhi))
         assertTrue("ஊட" in last.getMeaning(Meaning.Pappaiah))
+        assertTrue("ஊட" in last.getMeaning(Meaning.Varadarajan))
     }
 
     @Test
     fun hasNoMeaningTwice() {
-        listOf(Meaning.DrewAndLazarus, Meaning.Karunanidhi).forEach { meaning ->
+        listOf(Meaning.DrewAndLazarus, Meaning.Karunanidhi, Meaning.Varadarajan).forEach { meaning ->
             assertEquals(KURALS, kurals.distinctBy { it.getMeaning(meaning) }.size, meaning.name)
         }
     }
 
     @Test
     fun kural19OffersEnglishFirst() {
-        assertEquals(listOf(Meaning.DrewAndLazarus, Meaning.Karunanidhi, Meaning.Pappaiah), Meaning.entries.toList())
+        assertEquals(listOf(Meaning.DrewAndLazarus, Meaning.Karunanidhi, Meaning.Pappaiah, Meaning.Varadarajan), Meaning.entries.toList())
     }
 }
 

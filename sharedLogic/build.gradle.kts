@@ -1,9 +1,21 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.uyil.thirukkural.texts.GenerateTexts
+import org.uyil.thirukkural.texts.GenerateTranslations
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidMultiplatformLibrary)
     id("strict-kotlin")
+}
+
+val generateTexts = tasks.register<GenerateTexts>("generateTexts") {
+    texts.from(fileTree("src/commonMain/texts"))
+    output = layout.buildDirectory.dir("generated/texts")
+}
+
+val generateTranslations = tasks.register<GenerateTranslations>("generateTranslations") {
+    translations.from(fileTree("src/commonMain/i18n"))
+    output = layout.buildDirectory.dir("generated/i18n")
 }
 
 kotlin {
@@ -42,6 +54,10 @@ kotlin {
         }
     }
     sourceSets {
+        commonMain {
+            generatedKotlin.srcDir(generateTexts)
+            generatedKotlin.srcDir(generateTranslations)
+        }
         commonMain.dependencies {
             // put your Multiplatform dependencies here
         }

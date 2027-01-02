@@ -1,0 +1,40 @@
+{
+  "appName": "Thirukkural",
+  "greetingButton": "Click me!",
+  "browserUnknown": "Unknown",
+  "greetingHello": "Hello, {name}!",
+  "greetingFromReact": "React: {greeting}",
+  "kuralNext": "Next",
+  "kuralPrevious": "Previous",
+  "kuralMenu": "Couplet",
+  "kuralNumber": "Couplet {number} of {count}",
+  "kuralOfTheDayButton": "Read today's couplet",
+  "kuralOfTheDayBack": "Go back to reading",
+  "kuralOfTheDayTitle": "Couplet of the day, {day} {month}",
+  "meaningName": {
+    "DrewAndLazarus": "English",
+    "Karunanidhi": "Mu. Karunanidhi",
+    "Pappaiah": "Solomon Pappaiah",
+    "Varadarajan": "Mu. Varadarajan"
+  },
+  "meaningAuthors": {
+    "DrewAndLazarus": "W. H. Drew and John Lazarus",
+    "Karunanidhi": "Mu. Karunanidhi",
+    "Pappaiah": "Solomon Pappaiah",
+    "Varadarajan": "Mu. Varadarajan"
+  },
+  "month": {
+    "1": "January",
+    "2": "February",
+    "3": "March",
+    "4": "April",
+    "5": "May",
+    "6": "June",
+    "7": "July",
+    "8": "August",
+    "9": "September",
+    "10": "October",
+    "11": "November",
+    "12": "December"
+  }
+}

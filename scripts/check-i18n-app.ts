@@ -1,13 +1,12 @@
 import { globSync, readFileSync } from 'node:fs';
 import { checkI18nApp, type AppLanguage } from './i18n-app-check.ts';
 
-const dictionaryFolder = '/commonMain/kotlin/org/uyil/thirukkural/i18n/';
 const sources: { language: AppLanguage; pattern: string }[] = [
   { language: 'kotlin', pattern: '*/src/**/*.kt' },
   { language: 'swift', pattern: 'iosApp/iosApp/**/*.swift' },
 ];
 
-const isChecked = (file: string): boolean => !file.includes(dictionaryFolder) && !/\/src\/(?:test|\w*Test)\//.test(file);
+const isChecked = (file: string): boolean => !/\/src\/(?:test|\w*Test)\//.test(file);
 
 const problems = sources.flatMap(({ language, pattern }) => {
   const files = globSync(pattern).filter(isChecked).sort();

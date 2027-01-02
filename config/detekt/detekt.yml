@@ -23,7 +23,7 @@ style:
   MaxLineLength:
     active: false
   RedundantVisibilityModifier:
-    excludes: ['**/sharedLogic/**', '**/sharedUI/**']
+    excludes: ['**/sharedLogic/**', '**/sharedUI/**', '**/sharedViewModels/**']
   UnusedPrivateFunction:
     ignoreAnnotated: ['Preview']
 

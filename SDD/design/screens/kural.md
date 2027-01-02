@@ -22,6 +22,9 @@ Reading, narrow:
 |  (4) [first line, 4 words]                 |
 |      [second line, 3 words]                |
 |                                            |
+|  (11) [first line in English letters]      |
+|       [second line in English letters]     |
+|                                            |
 |  (5) [*English*] [ Author A ]              |
 |      [ Author B ]                          |
 |                                            |
@@ -45,6 +48,9 @@ Reading, wide:
 |                                                                                      |
 |          (4) [first line, 4 words]                                                   |
 |              [second line, 3 words]                                                  |
+|                                                                                      |
+|          (11) [first line in English letters]                                        |
+|               [second line in English letters]                                       |
 |                                                                                      |
 |          (5) [*English*] [ Author A ] [ Author B ]                                   |
 |                                                                                      |
@@ -70,6 +76,9 @@ Couplet of the day, narrow:
 |  (4) [first line, 4 words]                 |
 |      [second line, 3 words]                |
 |                                            |
+|  (11) [first line in English letters]      |
+|       [second line in English letters]     |
+|                                            |
 |  (5) [*English*] [ Author A ]              |
 |      [ Author B ]                          |
 |                                            |
@@ -94,6 +103,9 @@ Couplet of the day, wide:
 |          (4) [first line, 4 words]                                                   |
 |              [second line, 3 words]                                                  |
 |                                                                                      |
+|          (11) [first line in English letters]                                        |
+|               [second line in English letters]                                       |
+|                                                                                      |
 |          (5) [*English*] [ Author A ] [ Author B ]                                   |
 |                                                                                      |
 |          (6) [The chosen meaning, two to four lines of text that wrap]               |
@@ -110,6 +122,7 @@ Couplet of the day, wide:
 | 2 | Chapter name, the title of the screen | - | Wraps | KURAL-1 |
 | 3 | Number of the couplet | - | Always there | KURAL-1 |
 | 4 | The couplet | - | Shrinks to fit | KURAL-1, KURAL-2, KURAL-9, KURAL-10, KURAL-11 |
+| 11 | The couplet in English letters | - | Shrinks to fit, so it keeps its two lines | KURAL-2, KURAL-20, KURAL-21 |
 | 5 | Switch with the English translation and the author of each Tamil explanation | The chosen meaning, in place | Continues on a second line | KURAL-3, KURAL-4, KURAL-16, KURAL-19 |
 | 6 | The chosen meaning and its author | - | Wraps, and the screen scrolls | KURAL-2, KURAL-3, KURAL-4, KURAL-17, KURAL-18 |
 | 7 | Previous couplet | The couplet before | Not there at the first couplet | KURAL-6, KURAL-7 |
@@ -130,6 +143,7 @@ KURAL-14 cannot be seen on the screen, so a test of the shared logic proves it.
 
 - **All authors are visible in the switch:** people see that there are more explanations.
 - **Switching changes only the text below the switch:** the couplet stays where it is.
+- **The English letters are right below the couplet:** people can match each word to the one above, and the letters stay when they switch to another meaning. They are smaller and quieter, because the Tamil matters most.
 - **Next and previous stay at the bottom of the window:** a thumb reaches them, and they do not move when a meaning is longer.
 - **The couplet of the day has no next or previous:** it is apart from the reading, so nobody loses their place.
 - **There is no navigation bar and no `shared` screen file yet:** there are only two places to go. Design both when a feature adds more, and then look at the bottom of the narrow window again.

@@ -30,7 +30,7 @@ A bug fix that restores the approved behavior starts at stage 3. A change that a
 - ALWAYS keep the code simple. Before writing something new, look for existing code that does it, and use or extend that. NEVER leave two that do the same, or add an abstraction, layer, or option for a need that does not exist yet. Delete code that your change leaves unused.
 - NEVER add a dependency for something that the language, the platform, or a few lines of code can do. Ask the user before adding one, even if a skill suggests it.
 - NEVER write code comments, in Gradle scripts either. Only people add them, by hand. Configuration files such as `gradle.properties` are not code, and tool directives such as `// @ts-check` are not comments. The only exceptions are:
-  - Documentation comments on what you add or change: KDoc on public declarations in `sharedLogic/` and `sharedUI/`, except tests, overrides, and `actual` declarations, and TSDoc on TypeScript exports.
+  - Documentation comments on what you add or change: KDoc on public declarations in `sharedLogic/`, `sharedViewModels/`, `sharedUI/`, and `gradle/build-logic/`, except tests, overrides, and `actual` declarations, and TSDoc on TypeScript exports.
   - The `No I18N` comment, which may silence only the `i18n-check` rule and the `i18n-app-check` script.
 - NEVER remove or reword a comment that is already there, unless the user asks or your change makes it wrong; then tell the user.
 - NEVER wrap lines for readability, in code or Markdown. Break a line only where the syntax needs it. The only exception is Kotlin, where a call with several arguments or a chain of calls may have one per line, as in the official Kotlin style.
@@ -47,9 +47,9 @@ A bug fix that restores the approved behavior starts at stage 3. A change that a
 - `SDD/skills/sdd-feature-spec/SKILL.md`: planning or building a new feature or screen, changing how one behaves, or any change to a use case or acceptance criterion. The user can also start it with `/sdd-feature-spec <feature>`.
 - `SDD/skills/sdd-screen-design/SKILL.md`: designing, redesigning, or planning the layout of a screen or a shared part, such as the navigation, or building a screen that has no screen file. The user can also start it with `/sdd-screen-design <screen>`.
 - `SDD/skills/web-development/SKILL.md`: any work in `webApp/`, `scripts/`, or `SDD/scripts/`, or on the TypeScript, ESLint, Prettier, or Stylelint config.
-- `SDD/skills/kotlin-development/SKILL.md`: any work in `androidApp/`, `desktopApp/`, `sharedLogic/`, `sharedUI/`, or `gradle/`, or on the Kotlin compiler, detekt, or Android Lint config.
+- `SDD/skills/kotlin-development/SKILL.md`: any work in `androidApp/`, `desktopApp/`, `sharedLogic/`, `sharedViewModels/`, `sharedUI/`, or `gradle/`, or on the Kotlin compiler, detekt, or Android Lint config.
 - `SDD/skills/swift-development/SKILL.md`: any work in `iosApp/`, or on the Swift compiler, `swift format`, or SwiftLint config.
-- `SDD/skills/translations/SKILL.md`: adding, changing, or translating text that users see in any app, or adding a language.
+- `SDD/skills/translations/SKILL.md`: adding, changing, or translating text that users see in any app, including the couplets and their meanings, or adding a language.
 - `SDD/skills/git/SKILL.md`: any branch, commit, rebase, push, pull request, or tag work.
 - `SDD/skills/thirdparty/adaptive/SKILL.md`: designing or fixing a screen for tablets, foldables, or large windows.
 - `SDD/skills/thirdparty/gradle-best-practices/SKILL.md`: auditing the Gradle build, or fixing it to follow the official best practices.
@@ -79,7 +79,7 @@ A skill from another project goes in `SDD/skills/thirdparty/<skill-name>/` inste
 
 `SDD/specs/<feature>.yml` owns the use cases of one feature and their acceptance criteria: how it must behave in every app, in ways that a reader or the owner would notice. Read it before changing the feature. Change it only through the `sdd-feature-spec` skill.
 
-The screen from before this flow has no spec or screen file yet. Write them when it is next changed or replaced.
+The web app still shows the greeting of the project template, which has no spec or screen file. Replace it with the Kural screen, and delete the greeting everywhere then.
 
 ## MCP servers
 
@@ -96,4 +96,4 @@ The screen from before this flow has no spec or screen file yet. Write them when
 - After changing `SDD/scripts/`, `scripts/`, or an MCP config, also run `pnpm test:scripts`.
 - After changing Kotlin or Gradle files, also run `pnpm test:kotlin`. `pnpm test` runs all the tests.
 
-The `.githooks/pre-commit` hook runs only `pnpm lint`, `pnpm check:types`, `pnpm test:scripts`, the web unit tests, and the desktop Kotlin tests. Keep it fast, and leave slower checks out. The CI workflow in `.github/workflows/ci.yml` also runs `pnpm build`, all web and Kotlin tests, and `pnpm check:swift`, but only after a merge to `main` or when someone starts it. So before a merge, only the hook and the checks that you run yourself can find a problem.
+The `.githooks/pre-commit` hook runs only `pnpm lint`, `pnpm check:types`, `pnpm test:scripts`, the web unit tests, the tests of `gradle/build-logic/`, and the desktop Kotlin tests. Keep it fast, and leave slower checks out. The CI workflow in `.github/workflows/ci.yml` also runs `pnpm build`, all web and Kotlin tests, and `pnpm check:swift`, but only after a merge to `main` or when someone starts it. So before a merge, only the hook and the checks that you run yourself can find a problem.

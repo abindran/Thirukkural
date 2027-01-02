@@ -25,8 +25,8 @@
     "check:sdd": "pnpm build:shared -q && node scripts/check-sdd.ts",
     "test": "pnpm test:scripts && pnpm test:web && pnpm test:kotlin",
     "test:kotlin": "pnpm test:kotlin:jvm-js && pnpm test:kotlin:ios",
-    "test:kotlin:ios": "./gradlew :sharedLogic:iosSimulatorArm64Test :sharedUI:iosSimulatorArm64Test",
-    "test:kotlin:jvm-js": "./gradlew :sharedLogic:testAndroidHostTest :sharedUI:testAndroidHostTest :sharedLogic:jvmTest :sharedUI:jvmTest :sharedLogic:jsTest",
+    "test:kotlin:ios": "./gradlew :sharedLogic:iosSimulatorArm64Test :sharedUI:iosSimulatorArm64Test :sharedViewModels:iosSimulatorArm64Test",
+    "test:kotlin:jvm-js": "./gradlew :build-logic:test :sharedLogic:testAndroidHostTest :sharedUI:testAndroidHostTest :sharedViewModels:testAndroidHostTest :sharedLogic:jvmTest :sharedUI:jvmTest :sharedViewModels:jvmTest :sharedLogic:jsTest",
     "test:web": "pnpm build:shared -q && pnpm --filter webApp test",
     "test:scripts": "node --test \"SDD/scripts/*.test.ts\" \"scripts/tests/*.test.ts\"",
     "prepare": "git config core.hooksPath .githooks || true"

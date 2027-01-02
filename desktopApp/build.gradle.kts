@@ -10,10 +10,10 @@ plugins {
 dependencies {
     implementation(project(":sharedUI"))
 
+    implementation(libs.androidx.lifecycle.runtimeCompose)
+    implementation(libs.androidx.lifecycle.viewmodelCompose)
     implementation(libs.compose.ui)
     implementation(libs.kotlinx.coroutinesSwing)
-
-    implementation(libs.compose.uiToolingPreview)
 }
 
 compose.desktop {
