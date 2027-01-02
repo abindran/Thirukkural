@@ -101,12 +101,12 @@ To see what the web app can import, run `pnpm build:shared` and read `sharedLogi
 
 ## Checks
 
-| When                                          | What runs                                                                             | Configuration                        |
-| --------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------ |
-| Before each commit                            | `pnpm lint`, `pnpm check:types`, and `pnpm test:scripts`                              | `.githooks/pre-commit`               |
-| When you start it, and on each push to `main` | The same commands, `pnpm build`, the web and Kotlin tests, and a build of the iOS app | `.github/workflows/ci.yml`           |
-| On each pull request                          | The **Testing** box in its description is ticked                                      | `.github/workflows/pull-request.yml` |
-| When `wiki/` changes on `main`                | This wiki is published                                                                | `.github/workflows/publish-wiki.yml` |
+| When                                          | What runs                                                                                              | Configuration                        |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------ |
+| Before each commit                            | `pnpm lint`, `pnpm check:types`, `pnpm test:scripts`, the web unit tests, and the desktop Kotlin tests | `.githooks/pre-commit`               |
+| When you start it, and on each push to `main` | The same commands, `pnpm build`, the web and Kotlin tests, and a build of the iOS app                  | `.github/workflows/ci.yml`           |
+| On each pull request                          | The **Testing** box in its description is ticked                                                       | `.github/workflows/pull-request.yml` |
+| When `wiki/` changes on `main`                | This wiki is published                                                                                 | `.github/workflows/publish-wiki.yml` |
 
 | Tool              | Checks                                                    | Configuration                          |
 | ----------------- | --------------------------------------------------------- | -------------------------------------- |
@@ -124,7 +124,7 @@ To see what the web app can import, run `pnpm build:shared` and read `sharedLogi
 | Swift compiler    | Warnings, which are errors                                | `iosApp/Configuration/Config.xcconfig` |
 | SDD check         | The agent rules, skills, and this wiki                    | `scripts/check-sdd.ts`                 |
 
-No check builds the Android and desktop apps yet, and the check before each commit does not run the web or Kotlin tests, so [run them yourself](Development-Guide#run-the-tests) before you open a pull request.
+No check builds the Android and desktop apps yet, and the check before each commit runs only the web unit tests and the desktop Kotlin tests, so [run them yourself](Development-Guide#run-the-tests) before you open a pull request.
 
 ## Kotlin checks
 

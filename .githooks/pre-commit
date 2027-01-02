@@ -1,2 +1,2 @@
 #!/bin/sh
-pnpm lint && pnpm check:types && pnpm test:scripts
+pnpm lint && pnpm check:types && pnpm test:scripts && pnpm --filter webApp test:unit && ./gradlew :sharedLogic:jvmTest :sharedUI:jvmTest -q

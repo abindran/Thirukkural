@@ -75,4 +75,4 @@ A skill from another project goes in `SDD/skills/thirdparty/<skill-name>/` inste
 - After changing `SDD/scripts/`, `scripts/`, or an MCP config, also run `pnpm test:scripts`.
 - After changing Kotlin or Gradle files, also run `pnpm test:kotlin`. `pnpm test` runs all the tests.
 
-The `.githooks/pre-commit` hook runs only `pnpm lint`, `pnpm check:types`, and `pnpm test:scripts`. The CI workflow in `.github/workflows/ci.yml` also runs `pnpm build`, the web and Kotlin tests, and `pnpm check:swift`, but only after a merge to `main` or when someone starts it, not on pull requests. So the checks that you run yourself are the only ones before a merge.
+The `.githooks/pre-commit` hook runs only `pnpm lint`, `pnpm check:types`, `pnpm test:scripts`, the web unit tests, and the desktop Kotlin tests. Keep it fast, and leave slower checks out. The CI workflow in `.github/workflows/ci.yml` also runs `pnpm build`, all web and Kotlin tests, and `pnpm check:swift`, but only after a merge to `main` or when someone starts it, not on pull requests. So the checks that you run yourself are the only ones before a merge.
