@@ -50,6 +50,14 @@ The types of `sharedLogic` exist only after Gradle generates them, so `pnpm lint
 - Put styles that react to a mouse with movement inside `@media (hover: hover) and (pointer: fine)`.
 - `webApp/src/styles/global.scss` draws the focus outline of every element. NEVER draw another one.
 
+## Icons
+
+[Icons](../../design/DESIGN.md#icons) says which ones to use. The app has none yet, so create the `Icon` component in `webApp/src/components/` with the first one, and show every icon with it:
+
+- It draws an `svg` with the `viewBox` of Google's web file, `0 -960 960 960`, and takes the `d` of its `path` as a prop. NEVER add a plugin or a package for icons.
+- It is `1em` wide and high with `fill: currentcolor`, so that it gets the size and color of the text around it. Set `flex-shrink: 0`, so that a narrow row does not squash it.
+- It has `aria-hidden="true"`, so that screen readers skip it. Give a button or link with only an icon an `aria-label` from the dictionaries, and find it by that name in a browser test.
+
 ## Older browsers
 
 The app supports the browsers in `build.target` in `webApp/vite.config.ts`, from late 2020 on. Vite converts newer syntax for them and adds the vendor prefixes they need, so write none yourself, but it does not replace newer functions or CSS. Before using one, check that every browser there has it. `.stylelintrc.json` forbids the CSS color functions that they lack. Safari 14 has `gap` only in a grid, not in a flex layout, and lacks shorthands such as `margin-inline` and `padding-block`, which no check catches. Ask the user before raising the versions.

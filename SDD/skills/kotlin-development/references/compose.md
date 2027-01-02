@@ -15,7 +15,9 @@ Every rule here follows the official Compose documentation. `sharedUI/` holds th
 - Space the children of a `Column` or `Row` with `Arrangement.spacedBy`. It also leaves a space for a child that is hidden while it animates, so group such a child with the element that shows it.
 - Give `AnimatedVisibility` `enterTransition` and `exitTransition`, and every other animation `Motion.toSpec()`, as in `animateColorAsState(color, Motion.StateChange.toSpec())`. Without them, Compose uses its own timing.
 - Put the content of a screen in a `Surface`. It gives text the right color in the dark mode, which a background modifier does not.
-- Give an image or icon that has a meaning a `contentDescription` from the dictionaries, and a decorative one `null`.
+- Give an image or icon that has a meaning a `contentDescription` from the dictionaries, and a decorative one `null`. An icon beside its text is decorative.
+- To add an [icon](../../../design/DESIGN.md#icons), download its Android file from Google, and put it in `sharedUI/src/commonMain/composeResources/drawable/` under the name that it has there. Set `android:fillColor` to `#000000` and remove `android:tint`, because a reference to an Android color crashes the app.
+- Show it with `Icon(painterResource(Res.drawable.share_24px), …)`, which gives it the color of the text around it. NEVER add the `material-icons` libraries.
 
 ## State
 
