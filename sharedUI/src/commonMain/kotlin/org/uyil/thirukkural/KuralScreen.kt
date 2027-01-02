@@ -42,17 +42,17 @@ internal fun KuralScreen(state: KuralState, onMeaningChange: (Meaning) -> Unit, 
         val lineStyle = if (maxWidth >= Space.WideWindow.dp) MaterialTheme.typography.coupletLarge else MaterialTheme.typography.couplet
         val scrollState = key(state.kural.number) { rememberScrollState() }
 
-        Scaffold(bottomBar = bottomBar, contentWindowInsets = WindowInsets.safeDrawing) { barPadding ->
+        Scaffold(topBar = { if (hasFixedTopBar()) FixedTopBar(topBar) }, bottomBar = bottomBar, contentWindowInsets = WindowInsets.safeDrawing) { barPadding ->
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .verticalScroll(scrollState)
                     .padding(barPadding)
-                    .padding(start = Space.Lg.dp, top = Space.Sm.dp, end = Space.Lg.dp, bottom = Space.Xl.dp),
+                    .padding(start = Space.Lg.dp, top = if (hasFixedTopBar()) Space.Lg.dp else Space.Sm.dp, end = Space.Lg.dp, bottom = Space.Xl.dp),
                 verticalArrangement = Arrangement.spacedBy(Space.Lg.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                topBar()
+                if (!hasFixedTopBar()) topBar()
                 KuralContent(state, lineStyle, onMeaningChange)
             }
             StatusBarFade()
@@ -63,7 +63,8 @@ internal fun KuralScreen(state: KuralState, onMeaningChange: (Meaning) -> Unit, 
 @Composable
 private fun KuralContent(state: KuralState, lineStyle: TextStyle, onMeaningChange: (Meaning) -> Unit, modifier: Modifier = Modifier) {
     Column(modifier = modifier.widthIn(max = Space.ContentWidth.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.Xl.dp)) {
-        state.epochDay?.let { Text(getDictionary().kuralOfTheDayTitle(it), style = MaterialTheme.typography.bodyLarge) }
+        state.epochDay?.let { Text(getDictionary().kuralOfTheDayTitle(it).inLanguage(TAMIL), style = MaterialTheme.typography.bodyLarge) }
+        KuralPlace(state.kural)
         Couplet(state.kural, lineStyle)
         Meanings(state.kural, state.meaning, onMeaningChange)
     }

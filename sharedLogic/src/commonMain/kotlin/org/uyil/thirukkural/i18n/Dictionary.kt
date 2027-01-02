@@ -4,7 +4,9 @@ import kotlin.js.JsExport
 
 /** Every text that users see, which each language has in its JSON file. */
 @JsExport
-public interface Dictionary : KuralDictionary {
+public interface Dictionary :
+    KuralDictionary,
+    MeaningDictionary {
     /** The name of the app. */
     public val appName: String
 

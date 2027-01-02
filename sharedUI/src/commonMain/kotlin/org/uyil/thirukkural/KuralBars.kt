@@ -2,6 +2,7 @@ package org.uyil.thirukkural
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -36,7 +37,7 @@ import thirukkural.sharedui.generated.resources.chevron_right_24px
 @Composable
 internal fun OpenKuralOfTheDay(onClick: () -> Unit, modifier: Modifier = Modifier) {
     Box(modifier = modifier.fillMaxWidth(), contentAlignment = Alignment.TopEnd) {
-        TextButton(onClick = onClick) { Text(getDictionary().kuralOfTheDayButton) }
+        TextButton(onClick = onClick) { Text(getDictionary().kuralOfTheDayButton.inLanguage(TAMIL)) }
     }
 }
 
@@ -46,6 +47,20 @@ internal fun CloseKuralOfTheDay(onClick: () -> Unit, modifier: Modifier = Modifi
         TextButton(onClick = onClick) {
             ButtonIcon(Res.drawable.chevron_left_24px)
             Text(getDictionary().kuralOfTheDayBack, modifier = Modifier.padding(start = Space.Sm.dp))
+        }
+    }
+}
+
+/** Says whether the actions at the top stay in place while the screen scrolls. On a phone they scroll too, because the couplet needs the space. */
+internal expect fun hasFixedTopBar(): Boolean
+
+/** Keeps [actions] at the top of the window while the content below scrolls. */
+@Composable
+internal fun FixedTopBar(actions: @Composable () -> Unit, modifier: Modifier = Modifier) {
+    Surface(modifier = modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.background) {
+        Column {
+            Box(Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)).padding(horizontal = Space.Lg.dp, vertical = Space.Sm.dp)) { actions() }
+            HorizontalDivider()
         }
     }
 }

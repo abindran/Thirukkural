@@ -10,7 +10,9 @@ Every rule here follows the official Compose documentation. `sharedUI/` holds th
 - NEVER add `Boolean` parameters that switch a composable between modes. Write one for each variant, and share their parts.
 - Pass only the values that a composable shows, and functions for its events. NEVER pass a `ViewModel` down to another composable.
 - Accept content as a `@Composable` function parameter when the caller decides what to show.
-- Take colors, text styles, and shapes from `MaterialTheme`. `ThirukkuralTheme` fills its colors from `sharedLogic/`, and `MaterialTheme.colorScheme.getStatusColor` returns the status colors that Material does not have. For the text styles in `SDD/design/DESIGN.md`, use `couplet`, or `coupletLarge` in a wide window, for each line of a couplet, `headlineSmall` for a title, `bodyLarge` for body, and `bodyMedium` for a caption, all from `MaterialTheme.typography`. Mark the language of a couplet, its English letters, its chapter, and a meaning with `inLanguage`, so that screen readers pick the right voice. ALWAYS show a couplet with the `Couplet` composable. It is one `Text` with `autoSize` and without `softWrap`, which keeps the [two lines](../../../design/DESIGN.md#the-couplet) that every couplet must have.
+- Take colors, text styles, and shapes from `MaterialTheme`. `ThirukkuralTheme` fills its colors from `sharedLogic/`, and `MaterialTheme.colorScheme.getStatusColor` returns the status colors that Material does not have. For the text styles in `SDD/design/DESIGN.md`, use `couplet`, or `coupletLarge` in a wide window, for each line of a couplet, `headlineSmall` for a title, `bodyLarge` for body, and `bodyMedium` for a caption, all from `MaterialTheme.typography`. Mark the language of every Tamil text, such as a couplet, a meaning, or a label, and of the English letters with `inLanguage`, so that screen readers pick the right voice.
+- ALWAYS show a couplet with the `Couplet` composable. It shows the Tamil, the English letters, and the number in the chapter. The first two are each one `Text` with `autoSize` and without `softWrap`, which keeps the [two lines](../../../design/DESIGN.md#the-couplet) that every couplet must have.
+- For a choice of one among a few, use `FilterChip` in a `FlowRow` with `selectableGroup`, with a check mark on the chosen one and the role `RadioButton`, as `Meanings.kt` does.
 - Take every space and size from `Space`, such as `Space.Md.dp`. Material already makes its controls large enough to touch. Its shapes are `extraSmall` for `sm`, `small` for `md`, and the larger ones for `lg`.
 - Space the children of a `Column` or `Row` with `Arrangement.spacedBy`. It also leaves a space for a child that is hidden while it animates, so group such a child with the element that shows it.
 - Give `AnimatedVisibility` `enterTransition` and `exitTransition`, and every other animation `Motion.toSpec()`, as in `animateColorAsState(color, Motion.StateChange.toSpec())`. Without them, Compose uses its own timing.
@@ -25,7 +27,7 @@ Every rule here follows the official Compose documentation. `sharedUI/` holds th
 - Use `rememberSaveable` for state that must survive when Android recreates the activity, such as text that the user typed.
 - Calculate what you can from existing state. NEVER keep a second copy of it in state.
 - Use a `ViewModel` when a screen loads or changes data, not for state that only the UI needs. Expose one `StateFlow` with the state of the screen, and change it only in functions of the `ViewModel`.
-- Create it where the app starts, with `viewModel { MyViewModel() }`. Without the function, it fails on iOS.
+- Create it where the app starts, with `viewModel { KuralViewModel(createStorage()) }`. Without the function, it fails on iOS.
 - Collect a flow with `collectAsStateWithLifecycle()`.
 - Keep `kotlinx-coroutines-swing` in `desktopApp/`. Nothing in the code mentions it, but the coroutines of a `ViewModel` need it on desktop.
 

@@ -1,6 +1,5 @@
 package org.uyil.thirukkural.i18n
 
-import org.uyil.thirukkural.kurals.Meaning
 import kotlin.js.JsExport
 
 /** The texts of the screen that shows a couplet. */
@@ -24,12 +23,9 @@ public interface KuralDictionary {
     /** Says which couplet of the whole work is shown. [number] counts from 1. */
     public fun kuralNumber(number: Int): String
 
+    /** Says which couplet of its chapter is shown, below the couplet. [number] counts from 1. */
+    public fun kuralNumberInChapter(number: Int): String
+
     /** The heading above the couplet of the day, with its date without the year. [epochDay] counts the days from 1 January 1970. */
     public fun kuralOfTheDayTitle(epochDay: Int): String
-
-    /** The short name of [meaning] in the switch between the meanings of a couplet. */
-    public fun meaningName(meaning: Meaning): String
-
-    /** The full names of the people who wrote [meaning], below its text. */
-    public fun meaningAuthors(meaning: Meaning): String
 }

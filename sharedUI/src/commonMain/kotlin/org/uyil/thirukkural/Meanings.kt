@@ -14,8 +14,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import org.jetbrains.compose.resources.painterResource
 import org.uyil.thirukkural.i18n.getDictionary
 import org.uyil.thirukkural.kurals.Kural
@@ -29,6 +31,7 @@ import thirukkural.sharedui.generated.resources.check_24px
 @Composable
 internal fun Meanings(kural: Kural, chosen: Meaning, onMeaningChange: (Meaning) -> Unit, modifier: Modifier = Modifier) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(Space.Md.dp)) {
+        Text(text = getDictionary().meaningsTitle.inLanguage(TAMIL), modifier = Modifier.semantics { heading() }, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyLarge)
         FlowRow(modifier = Modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(Space.Sm.dp)) {
             Meaning.entries.forEach { meaning ->
                 MeaningChip(getDictionary().meaningName(meaning), isChosen = meaning == chosen, onClick = { onMeaningChange(meaning) })

@@ -12,13 +12,15 @@ description: Defines how to write Kotlin and Compose code and Android resources 
 
 1. Make the change.
 2. Run `pnpm lint:fix`, which formats the Kotlin code too, then the checks that `SDD/AI_ROOT.md` lists under Verify. Fix what they report and rerun until all pass.
-3. After changing the name or parameters of something that `iosApp/` uses from `sharedUI/`, change the Swift code too, and run `pnpm check:swift`. Nothing else here compiles Swift.
+3. After changing the name or parameters of something that `iosApp/` uses from `sharedUI/`, change the Swift code too. Only `pnpm check:swift` compiles it.
 
 `pnpm lint:kotlin` runs only detekt and Android Lint. Reports are in the `build/reports/` folder of each module. NEVER run `:sharedLogic:jsBrowserDevelopmentLibraryDistribution`, which `pnpm build:shared` runs, in one Gradle command with `compileAllKotlin`. Gradle then fails, because the tasks use the same files.
 
 ## What checks what
 
-The `strict-kotlin` plugin in `gradle/build-logic/` sets up every module. A new module must apply it. That folder also holds the Gradle tasks of this project, whose tests `:build-logic:test` runs. Keep it on JDK 21, as `gradle/gradle-daemon-jvm.properties` does for Gradle, because an editor may build it with another JDK into the same folder. If a build fails because files in its `build/` folder are missing, an editor was building at the same time. Run the build again.
+The `strict-kotlin` plugin in `gradle/build-logic/` sets up every module. A new module must apply it. That folder also holds the Gradle tasks of this project, whose tests `:build-logic:test` runs. Keep it on JDK 21, as `gradle/gradle-daemon-jvm.properties` does for Gradle, because an editor may build it with another JDK into the same folder.
+
+An editor that builds it at the same time can also break its output. Gradle then misses files there, or says `Could not find implementation class 'StrictKotlinPlugin'`. Run the build again. If that does not help, Gradle has cached the broken output: get the keys of the `:build-logic:` tasks from `./gradlew help --info`, move those entries out of the build cache in the Gradle user home together with the `build/` folder of `gradle/build-logic/`, and run the build twice.
 
 - **Compiler:** every warning is an error, for every target. Extra warnings and the check for unused return values are on. `pnpm check:types` compiles all targets.
 - **detekt:** every rule is on, including ktlint for formatting and compose-rules for Compose. `config/detekt/detekt.yml` holds the only exceptions. Rules that need types run only for Android and desktop code, so review code in `iosMain` and `jsMain` more closely. The compiler errors that it mentions for `sharedLogic` and `sharedUI` come from `expect` and `actual` declarations, which it reads as one module. They are harmless.

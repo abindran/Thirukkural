@@ -79,7 +79,9 @@ A skill from another project goes in `SDD/skills/thirdparty/<skill-name>/` inste
 
 `SDD/specs/<feature>.yml` owns the use cases of one feature and their acceptance criteria: how it must behave in every app, in ways that a reader or the owner would notice. Read it before changing the feature. Change it only through the `sdd-feature-spec` skill.
 
-The web app still shows the greeting of the project template, which has no spec or screen file. Replace it with the Kural screen, and delete the greeting everywhere then.
+Build every feature for Android and desktop first. The user wants the iOS and web apps last, so keep `ios` and `web` as `planned` until they ask for them.
+
+The web app still shows the greeting of the project template, which has no spec or screen file and does not follow the design rules. Replace it with the Kural screen, and delete the greeting everywhere then.
 
 ## MCP servers
 
@@ -90,10 +92,10 @@ The web app still shows the greeting of the project template, which has no spec 
 
 ## Verify
 
-- Run `pnpm lint` after every change. It checks the formatting, the TypeScript, Kotlin, and, on macOS, Swift code, the Android resources, the styles, and hardcoded text in the apps. In `SDD/`, it finds invalid commands, paths, and skill headers, skills that are not listed above or not linked, and mistakes in the format of the design file, and colors, text styles, spaces, corners, and motion in it, or colors of the Android launch screen, that differ from the code. It also finds specs that do not match their schema, skipped tests, and criteria that an app neither tests nor lists as `planned` or `manual`. Problems in `wiki/` are only warnings. `pnpm lint:fix` fixes what it can first, and `pnpm check:sdd` runs only the checks of `SDD/` and `wiki/`.
+- Run `pnpm lint` after every change. It checks the formatting, the TypeScript, Kotlin, and, on macOS, Swift code, the Android resources, the styles, and hardcoded text in the apps. In `SDD/`, it checks the commands, paths, and skills, the values of the design file and the Android launch screen against the code, and the specs against their schema and the tests. Problems in `wiki/` are only warnings. `pnpm lint:fix` fixes what it can first, and `pnpm check:sdd` runs only the checks of `SDD/` and `wiki/`.
 - After changing TypeScript or Kotlin, also run `pnpm check:types`. After changing `webApp/`, or something that it uses from `sharedLogic/`, also run `pnpm build` and `pnpm test:web`.
 - After changing `iosApp/`, or something that it uses from `sharedUI/`, also run `pnpm check:swift` on macOS.
 - After changing `SDD/scripts/`, `scripts/`, or an MCP config, also run `pnpm test:scripts`.
-- After changing Kotlin or Gradle files, also run `pnpm test:kotlin`. `pnpm test` runs all the tests.
+- After changing Kotlin or Gradle files, or a JSON file in `sharedLogic/`, also run `pnpm test:kotlin`. `pnpm test` runs all the tests.
 
 The `.githooks/pre-commit` hook runs only `pnpm lint`, `pnpm check:types`, `pnpm test:scripts`, the web unit tests, the tests of `gradle/build-logic/`, and the desktop Kotlin tests. Keep it fast, and leave slower checks out. The CI workflow in `.github/workflows/ci.yml` also runs `pnpm build`, all web and Kotlin tests, and `pnpm check:swift`, but only after a merge to `main` or when someone starts it. So before a merge, only the hook and the checks that you run yourself can find a problem.

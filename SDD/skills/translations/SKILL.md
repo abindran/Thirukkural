@@ -1,6 +1,6 @@
 ---
 name: translations
-description: Defines where the text that users see lives and how every app reads it, for Android, iOS, desktop, and web. ALWAYS load before adding, changing, or translating visible text in any app, before adding a language, before writing any string in Kotlin or Swift code, before fixing an i18n-check or i18n-app-check error, and before adding a No I18N comment.
+description: Defines where the text that users see lives and how every app reads it, for Android, iOS, desktop, and web. ALWAYS load before adding, changing, or translating visible text in any app, before changing a couplet, its English letters, or its meanings, before adding a language, before writing any string in Kotlin or Swift code, before fixing an i18n-check or i18n-app-check error, and before adding a No I18N comment.
 ---
 
 ## Where text lives
@@ -15,7 +15,7 @@ Every app takes its text from `sharedLogic/`, so that each text is translated on
 
 Only text that the system reads before the app's code runs stays in platform files. That is only the app name: in `androidApp/src/main/res/values/strings.xml`, in `iosApp/Configuration/Config.xcconfig`, and as the title in `webApp/index.html`. Keep all three equal to `appName`. NEVER put other text in Android string resources, Compose string resources, or a TypeScript dictionary.
 
-The kurals and their explanations are content, not interface text. They are JSON files in `sharedLogic/src/commonMain/texts/`. NEVER put them in `Dictionary` or in Kotlin code. Separate the words of a kural with one space, four in the first line and three in the second. `Kural` refuses anything else. Mark a kural in the code with `No I18N`, because it is never translated.
+The couplets, their English letters, and their meanings are content, not interface text. They are JSON files in `sharedLogic/src/commonMain/texts/`, NEVER part of `Dictionary`. Separate the words of a couplet with one space, and follow [its official form](../../design/DESIGN.md#the-couplet).
 
 ## The couplets and their meanings
 
@@ -29,9 +29,10 @@ The user chose these meanings, in the order in which every app offers them:
 
 The couplets follow the edition of R. Seenivasan from 1997, with the corrections from its printed pages and other editions that the user accepted on 2 January 2027.
 
-- Each meaning has its own file, which gives the text of each couplet after its number. `sharedLogic/src/commonMain/texts/couplets.json` lists the chapters, each with its name and its ten couplets, whose two lines are two texts.
+- Each meaning has its own file, which gives the text of each couplet after its number. `sharedLogic/src/commonMain/texts/couplets.json` has the parts, each with its sections, and each of those with its chapters. A chapter has its name and its ten couplets, whose two lines are two texts.
+- The user chose the nine sections of Parimelazhagar, because most editions follow him, and இன்பத்துப்பால் as the name of the third part, as in the edition of the couplets. NEVER mix in sections of other commentators, such as அமைச்சியல்.
 - The `generateTexts` task of `sharedLogic/` turns each file into a Kotlin list, named after the file, so the apps read no files. It runs by itself before the code compiles, and stops if a couplet has no text. `gradle/build-logic/src/main/kotlin/org/uyil/thirukkural/texts/GenerateTexts.kt` holds it. NEVER edit what it writes to `build/`.
-- The order of `Meaning` is the order in the apps. To add a meaning, add its JSON file, and its entry in `Meaning.kt`.
+- The order of `Meaning` is the order in the apps. To add a meaning, add its JSON file, its entries in `Meaning.kt`, and its `meaningName` and `meaningAuthors` in every language.
 - `sharedLogic/src/commonMain/texts/transliterations.json` has the two lines of each couplet in English letters. [Couplets in English letters](#couplets-in-english-letters) says how to spell them.
 - NEVER add another text before its rights are clear and the user agrees. The license of a dataset does not cover the texts of other authors in it.
 - NEVER change the words of a couplet or a meaning by yourself. The texts on the internet, also those on Tamil Wikisource and in the public datasets, mostly copy each other, so their agreement proves nothing. Compare with the scan of a printed book, and show the user each correction.
@@ -60,8 +61,8 @@ They help people who cannot read Tamil letters to say a couplet aloud. The user 
 
 ## Add or change a text
 
-1. Add it to `Dictionary` with KDoc that tells a translator where it appears, and to `TextDictionary`. Name it after the screen or feature first, such as `greetingButton`.
-2. Write a whole sentence. If it has values, make it a function with a parameter for each, such as `greetingHello(name)`, and name the place of each in the text, as in `Hello, {name}!`. NEVER join translated pieces in an app, because the word order differs between languages.
+1. Add it to `Dictionary` with KDoc that tells a translator where it appears, and to `TextDictionary`. Name it after the screen or feature first, such as `kuralNext`.
+2. Write a whole sentence. If it has values, make it a function with a parameter for each, such as `kuralNumber(number)`, and name the place of each in the text, as in `குறள் {number} / {count}`. NEVER join translated pieces in an app, because the word order differs between languages.
 3. Add it to the JSON file of every language, under the same name. Ask the user for a translation that you are not sure of.
 4. Add it to `DictionaryTest`.
 5. Read it with `getDictionary()`, in Kotlin and in TypeScript alike. For TypeScript, run `pnpm build:shared` first.

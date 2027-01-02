@@ -1,6 +1,6 @@
 # Contributing
 
-Changes reach `main` through a pull request. The owner reviews it and squash-merges it.
+Changes reach `main` through a pull request. The owner reviews and merges it.
 
 ## Pick a change type
 
