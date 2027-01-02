@@ -5,16 +5,16 @@ description: Defines how to write Kotlin and Compose code and Android resources 
 
 ## References
 
-- [references/multiplatform.md](references/multiplatform.md): read before adding or changing shared code, a dependency, or a platform API.
-- [references/compose.md](references/compose.md): read before adding or changing a composable, its state, or a `ViewModel`.
+- [references/multiplatform.md](references/multiplatform.md): read before adding or changing shared code, its tests, a dependency, or a platform API.
+- [references/compose.md](references/compose.md): read before adding or changing a composable, its state, a `ViewModel`, or a test of a screen.
 
 ## Workflow
 
 1. Make the change.
-2. Run `pnpm lint:fix`, which formats the Kotlin code too, then `pnpm check:types`, then `pnpm test:kotlin`. Fix what they report and rerun until all pass.
+2. Run `pnpm lint:fix`, which formats the Kotlin code too, then the checks that `SDD/AI_ROOT.md` lists under Verify. Fix what they report and rerun until all pass.
 3. After changing the name or parameters of something that `iosApp/` uses from `sharedUI/`, change the Swift code too, and run `pnpm check:swift`. Nothing else here compiles Swift.
 
-`pnpm lint:kotlin` runs only detekt and Android Lint. Reports are in the `build/reports/` folder of each module.
+`pnpm lint:kotlin` runs only detekt and Android Lint. Reports are in the `build/reports/` folder of each module. NEVER run `:sharedLogic:jsBrowserDevelopmentLibraryDistribution`, which `pnpm build:shared` runs, in one Gradle command with `compileAllKotlin`. Gradle then fails, because the tasks use the same files.
 
 ## What checks what
 

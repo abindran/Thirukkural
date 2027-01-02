@@ -6,7 +6,7 @@ description: Defines how to write TypeScript, React, and SCSS that stay simple a
 ## Workflow
 
 1. Make the change.
-2. Run `pnpm lint:fix`, which formats and lints, then `pnpm check:types`. After changing `webApp/`, also run `pnpm build` and `pnpm test:web`, and after changing scripts, `pnpm test:scripts`. Fix what they report and rerun until all pass.
+2. Run `pnpm lint:fix`, which formats and lints, then the checks that `SDD/AI_ROOT.md` lists under Verify. Fix what they report and rerun until all pass.
 3. For a visible change, check the page on the dev server, which `pnpm start` runs at port 8080. Run it in the background, and stop it when the task is done, but only if you started it.
 
 ## TypeScript

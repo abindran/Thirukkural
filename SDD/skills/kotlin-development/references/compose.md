@@ -48,7 +48,7 @@ Measure first, in a release build. For a slowness that you saw, load `SDD/skills
 
 ## Tests
 
-Test what a screen shows and does in `sharedUI/src/jvmTest/`, with `runComposeUiTest` from `androidx.compose.ui.test.v2`, as `AppTest.kt` does. These tests run only on desktop, which covers Android too, because both use the same components. In `commonTest`, they would also run as Android host tests, which fail without Robolectric.
+Test what a screen shows and does in `sharedUI/src/jvmTest/`, with `runComposeUiTest` from `androidx.compose.ui.test.v2`, as `AppTest.kt` does. These tests run only on desktop. Android shows the same components, so they find most problems there too, but not those that only Android has, such as system bars or a recreated activity. Check those on an emulator. In `commonTest`, the tests would also run as Android host tests, which fail without Robolectric.
 
 - Keep the content of a screen in an `internal` composable without `ThirukkuralTheme`, so that a test can show it in the light and the dark mode. Desktop tests cannot change the mode of the device.
 - Find elements by the text or description that users see, taken from the dictionaries. Use `testTag` only when there is neither.

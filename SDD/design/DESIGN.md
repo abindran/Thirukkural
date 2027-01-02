@@ -85,7 +85,7 @@ The couplet is the most important thing on every screen. Build most of a screen 
 
 ### Themes
 
-A theme changes only `primary`, `on-primary`, and `primary-background`, so it can never make a couplet hard to read. `ColorTheme` lists the 12 themes, which are the base colors of [Ant Design](https://ant.design/docs/spec/colors). Each needs only that one color. The code makes 10 shades for each mode from it, the way Ant Design does, and picks the first ones that are readable:
+A theme changes only `primary`, `on-primary`, and `primary-background`, so it can never make a couplet hard to read. Every app uses Gold now. Ask the user how a theme is chosen before adding a way to do it. `ColorTheme` lists the 12 themes, which are the base colors of [Ant Design](https://ant.design/docs/spec/colors). Each needs only that one color. The code makes 10 shades for each mode from it, the way Ant Design does, and picks the first ones that are readable:
 
 - 7:1 contrast for couplets, explanations, titles, and status messages.
 - 4.5:1 for all other text, labels, and the filled colors on the page.
