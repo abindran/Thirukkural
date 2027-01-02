@@ -14,7 +14,7 @@ class ThirukkuralTypographyTest {
     fun usesTheSharedSizes() {
         val typography = createTypography(tiroTamil, hasTamilSystemFont = true)
 
-        assertEquals(listOf(20.sp, 24.sp, 16.sp, 14.sp), listOf(typography.couplet, typography.headlineSmall, typography.bodyLarge, typography.bodyMedium).map { it.fontSize })
+        assertEquals(listOf(20.sp, 28.sp, 24.sp, 16.sp, 14.sp), listOf(typography.couplet, typography.coupletLarge, typography.headlineSmall, typography.bodyLarge, typography.bodyMedium).map { it.fontSize })
         assertEquals(1.6.em, typography.couplet.lineHeight)
     }
 

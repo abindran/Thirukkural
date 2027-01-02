@@ -95,7 +95,7 @@ flowchart TD
 
 Android, iOS, and desktop still show the shared Compose `App` screen. `App` wraps that screen in `ThirukkuralTheme`. The theme follows the device light or dark setting, calls `getColor` for each role, and fills a Material `ColorScheme`. Screens then read `MaterialTheme.colorScheme`. Material has no success, warning, or info colors, so `ColorScheme.getStatusColor` asks `getColor` for those roles. Android `colors.xml` holds only the page color of the launch window, before Compose starts. iOS SwiftUI currently hosts that same Compose screen, so the Swift files do not call `getColor`. The `SharedUI` framework does not export `sharedLogic` to Swift.
 
-The web app cannot use `ThirukkuralTheme`. When the app is built, `sharedTokens.ts` calls `getColor` for every `ColorRole` and passes the colors to SCSS. `_tokens.scss` writes them as CSS variables such as `--color-primary`, once for light and once for dark, and the browser picks the set that matches the device. Other styles then use those variables, such as `var(--color-text)` and `var(--color-background)`.
+The web app cannot use `ThirukkuralTheme`. When the app is built, `webApp/src/styles/sharedTokens.ts` calls `getColor` for every `ColorRole` and passes the colors to SCSS. `webApp/src/styles/_tokens.scss` writes them as CSS variables such as `--color-primary`, once for light and once for dark, and the browser picks the set that matches the device. Other styles then use those variables, such as `var(--color-text)` and `var(--color-background)`.
 
 [Development Guide](Development-Guide#change-a-color-or-theme) says how to change a color or add a theme. `pnpm check:sdd` fails if `SDD/design/DESIGN.md`, or the Android launch colors, differ from `getColor`.
 
@@ -113,11 +113,19 @@ flowchart TD
   webFonts --> webApp["webApp CSS variables"]
 ```
 
-`ThirukkuralTheme` also builds the Material typography from `TextRole`. Couplet lines use `MaterialTheme.typography.couplet`, which is `displaySmall` with the couplet size, Tiro Tamil, and an indent for a wrapped line. Titles use `headlineSmall`. Body uses `bodyLarge`, and captions use `bodyMedium`. The Compose apps load Tiro Tamil from `sharedUI/src/commonMain/composeResources/font/`. Android and iOS already have a Tamil system font, so body and caption keep the system font there. Desktop checks whether the system can draw a Tamil letter, and uses Tiro Tamil for body and caption when it cannot.
+`ThirukkuralTheme` also builds the Material typography from `TextRole`. Couplet lines use `MaterialTheme.typography.couplet`, which is `displaySmall` with the couplet size and Tiro Tamil, or `coupletLarge` in a wide window. Titles use `headlineSmall`. Body uses `bodyLarge`, and captions use `bodyMedium`. The Compose apps load Tiro Tamil from `sharedUI/src/commonMain/composeResources/font/`. Android and iOS already have a Tamil system font, so body and caption keep the system font there. Desktop checks whether the system can draw a Tamil letter, and uses Tiro Tamil for body and caption when it cannot.
 
-The web app loads Tiro Tamil from `@fontsource/tiro-tamil`. When the app is built, `_tokens.scss` gets every `TextRole` from `sharedTokens.ts` too, and writes a CSS variable such as `--font-couplet` for each, with the size in `rem`. Couplet and title variables start with Tiro Tamil. Body and caption variables list the system fonts first, and end with Tiro Tamil, so a browser downloads it for other text only when the device has no Tamil font. Other styles then use those variables, such as `font: var(--font-couplet)`.
+The web app loads Tiro Tamil from `@fontsource/tiro-tamil`. When the app is built, `webApp/src/styles/_tokens.scss` gets every `TextRole` from `webApp/src/styles/sharedTokens.ts` too, and writes a CSS variable such as `--font-couplet` for each, with the size in `rem`. Couplet and title variables start with Tiro Tamil. Body and caption variables list the system fonts first, and end with Tiro Tamil, so a browser downloads it for other text only when the device has no Tamil font. Other styles then use those variables, such as `font: var(--font-couplet)`.
 
-The screens show a couplet at the phone size today. `CoupletLarge` is already in `TextRole`, and the web app already writes `--font-couplet-large`, but no screen switches to it yet. [Development Guide](Development-Guide#change-a-text-style) says how to change a text style. `pnpm check:sdd` fails if `SDD/design/DESIGN.md` differs from `TextRole`.
+[Development Guide](Development-Guide#change-a-text-style) says how to change a text style. `pnpm check:sdd` fails if `SDD/design/DESIGN.md` differs from `TextRole`.
+
+## Spacing and corners
+
+Spaces and sizes come from `Space.kt`, and corner sizes from `Corner.kt`, both in `sharedLogic/src/commonMain/kotlin/org/uyil/thirukkural/layout/`. They reach the apps in the same way as the text styles. Compose screens use `Space.Md.dp`, and `ThirukkuralTheme` gives the corners to Material. In the web app, `webApp/src/styles/_tokens.scss` writes CSS variables such as `--spacing-md` and `--rounded-md`.
+
+From a window width of 840 on, every app shows the couplet in the larger `CoupletLarge` style. `Space.WideWindow` holds that width.
+
+A couplet always has two lines, with four words in the first and three in the second. `Kural` refuses any other text, and when a window is too narrow, every app makes the text smaller instead of wrapping it.
 
 ## Repository layout
 

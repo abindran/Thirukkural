@@ -17,13 +17,14 @@ import thirukkural.sharedui.generated.resources.tiro_tamil_regular
 
 private const val DARK_LUMINANCE = 0.5f
 
-/** Shows [content] in the text styles of the apps and the colors of [theme], light or dark as the device is set. */
+/** Shows [content] in the text styles and shapes of the apps and the colors of [theme], light or dark as the device is set. */
 @Composable
 public fun ThirukkuralTheme(theme: ColorTheme = ColorTheme.Gold, isDark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
     val tiroTamil = FontFamily(Font(Res.font.tiro_tamil_regular))
 
     MaterialTheme(
         colorScheme = remember(theme, isDark) { createColorScheme(theme, isDark) },
+        shapes = remember { createShapes() },
         typography = remember(tiroTamil) { createTypography(tiroTamil, hasTamilSystemFont()) },
         content = content,
     )

@@ -25,6 +25,11 @@ test('sets a variable for every text style', () => {
   expect([...readVariables(light, 'font').keys()]).toEqual(['couplet', 'couplet-large', 'title', 'body', 'caption']);
 });
 
+test('sets spaces that grow with the text and corners that do not', () => {
+  expect(Object.fromEntries(readVariables(light, 'spacing'))).toMatchObject({ 'content-width': '56rem', 'control': '3rem', 'md': '1rem', 'xs': '0.25rem' });
+  expect(Object.fromEntries(readVariables(light, 'rounded'))).toEqual({ lg: '8px', md: '6px', sm: '4px' });
+});
+
 test('shows couplets in Tiro Tamil first', () => {
   expect(readVariables(light, 'font').get('couplet')).toMatch(/^1\.25rem \/ 1\.6 'Tiro Tamil', -apple-system, /);
 });

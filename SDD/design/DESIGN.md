@@ -72,6 +72,20 @@ typography:
   caption:
     fontSize: 14px
     lineHeight: 1.43
+spacing:
+  xs: 4px
+  sm: 8px
+  md: 16px
+  lg: 24px
+  xl: 40px
+  xxl: 64px
+  control: 48px
+  wide-window: 840px
+  content-width: 896px
+rounded:
+  sm: 4px
+  md: 6px
+  lg: 8px
 ---
 
 # Design
@@ -81,6 +95,18 @@ This file owns every design decision for the apps, in the [DESIGN.md format](htt
 ## Overview
 
 The couplet is the most important thing on every screen. Build most of a screen from the page and text colors, and keep other colors for actions and messages. The apps look like one family, but each keeps the components and behavior that its platform is known for.
+
+## The couplet
+
+A couplet MUST always be shown in its official form: two lines, with four words in the first and three in the second. This holds without exception, on every platform, screen, window size, and text size, and in every place that shows a couplet, such as a list, a card, a widget, or a shared image.
+
+- NEVER let a line wrap, join the two lines, move a word to the other line, or cut off or hide a part of a line, such as with an ellipsis.
+- When the lines do not fit the width, make the text of both lines smaller by the same amount, and only as much as needed. NEVER make the user scroll sideways. This is the only case where text may be smaller than its style or the text size that the user set.
+- Give a couplet the whole width of the page on a phone, so that it shrinks as little as possible. NEVER put anything beside it there.
+- `Kural` in `sharedLogic/` refuses a text with other numbers of words. NEVER loosen that check to make a text pass. Correct the text instead.
+- Every screen that shows a couplet needs a test that it keeps its two lines in a narrow window and with large text.
+
+This is about the Tamil text. An explanation or translation wraps like any other text.
 
 ## Colors
 
@@ -119,16 +145,56 @@ Couplets and titles use [Tiro Tamil](https://fonts.google.com/specimen/Tiro+Tami
 
 | Style | Use |
 | --- | --- |
-| `couplet`, `couplet-large` | A couplet, on a phone and in a wide window |
+| `couplet`, `couplet-large` | A couplet, in a narrow window and in one that is at least `wide-window` wide |
 | `title` | The name of a chapter or section, in any language |
 | `body` | Explanations and most other text |
 | `caption` | Supporting text, such as the number of a couplet |
 
-- One `px` above is 1 `sp` on Android and desktop, 1 point on iOS, and 1/16 `rem` on the web. Every style MUST grow with the text size that the user set, also where the font is our own.
+- One `px` above is 1 `sp` on Android and desktop, 1 point on iOS, and 1/16 `rem` on the web. Every style MUST grow with the text size that the user set, also where the font is our own. Only a couplet stops growing when its lines fill the width, as [The couplet](#the-couplet) says.
 - `body` and `caption` are for Compose and the web. On iOS, use the text styles of the system instead.
 - Set text only with one of these styles, NEVER with a font, size, weight, or line height of its own. The one exception is weight 600 for strong emphasis, only in text in the system font.
 - Use digits of equal width where numbers line up, such as in a list of couplets.
 - Every style uses the regular weight, and Tiro Tamil has no bold. Make a couplet or title stand out by its size and the space around it, and NEVER let a platform create a false bold.
-- NEVER shrink or cut off a couplet to make it fit. Many first lines are wider than a phone, so let them wrap, and indent the wrapped part by 1.5 `em`, so that the two lines of the couplet stay clear.
 - NEVER make the line height of Tamil text lower than 1.4, because its letters reach far above and below the line.
 - NEVER rely on the device to have a Tamil font. Android, iOS, macOS, and Windows have one, but Linux may not, and then shows empty boxes. The desktop app then uses Tiro Tamil for `body` and `caption` too. On the web, the `font-family` of other text names the Tamil fonts of the systems before Tiro Tamil, so that browsers download it only when it is needed.
+
+## Layout
+
+`Space` in `sharedLogic/src/commonMain/kotlin/org/uyil/thirukkural/layout/` holds the spacing values above for every app, and `pnpm check:sdd` fails if they differ. The steps come from the layout scale of [Ant Design](https://ant.design/docs/spec/layout).
+
+- NEVER write a space, a size, or a page width as a number. One `px` above is 1 `dp` on Android and desktop, 1 point on iOS, and 1/16 `rem` on the web.
+- Let the parent space its children. An element has no space of its own around it.
+- The space around a group MUST be larger than the space inside it, so that what belongs together is clear.
+- Center the content of a page, keep `lg` free at both sides and `xl` above and below, and make it no wider than `content-width`.
+- Keep content clear of the notch and the system bars, and let it scroll behind them. Every screen MUST scroll when its content does not fit, such as with large text.
+- Line up elements and text on shared edges. The lines of a couplet start at the same edge as the name of its chapter, and only the group is centered.
+
+| Token | Use |
+| --- | --- |
+| `xs` | Inside a small element only, such as a tag |
+| `sm` | Parts of one item, such as a title and its text, or an icon and its label |
+| `md` | Items in a group, and paragraphs |
+| `lg` | The sides of a page, and the padding inside a card |
+| `xl` | Groups on a page |
+| `xxl` | Large sections of a page |
+| `control` | The least height of anything that the user taps, and the least width if it has only an icon |
+| `wide-window` | The window width from which a layout uses its wide form, on every device |
+| `content-width` | The widest that the content of a page may be |
+
+- Set `control` as a minimum, so that the element can grow with its text.
+- Choose a layout by the width of the window, NEVER by the kind of device.
+
+## Shapes
+
+`Corner` in the same folder holds the `rounded` values above, which `pnpm check:sdd` checks too. They are the same number of `dp`, points, and CSS pixels.
+
+- NEVER write a radius as a number, except 50% for a circle.
+- Round all four corners of an element, unless one side touches the edge of the screen or another element.
+- Give an element inside another the same radius or a smaller one.
+- Android and desktop keep the fully round buttons of Material, and iOS the shapes of its system controls. The web app uses `md`.
+
+| Token | Use |
+| --- | --- |
+| `sm` | Small elements, such as a tag |
+| `md` | Controls, such as a button or a field |
+| `lg` | Containers, such as a card or a dialog |

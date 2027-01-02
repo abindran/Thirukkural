@@ -2,7 +2,7 @@ import { existsSync, globSync, readFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { parse } from 'yaml';
 import { checkSkillLinks } from '../SDD/scripts/skill-links.ts';
-import { ColorRole, getColor, TextRole } from '../sharedLogic/build/dist/js/developmentLibrary/sharedLogic.mjs';
+import { ColorRole, Corner, getColor, Space, TextRole } from '../sharedLogic/build/dist/js/developmentLibrary/sharedLogic.mjs';
 import { compareTokens, readAndroidColors, readTextStyles } from './design-tokens.ts';
 
 const rootDocument = 'SDD/AI_ROOT.md';
@@ -82,19 +82,32 @@ const checkSkillFolders = (): string[] =>
 
 const isThirdParty = (file: string): boolean => dirname(file) !== thirdPartyFolder && file.startsWith(`${thirdPartyFolder}/`);
 
-const checkDesignColors = (): string[] => {
+const readDesign = (): Record<string, unknown> => {
   const header = readHeader(readFileSync(designDocument, 'utf8'));
-  const colors = isRecord(header) && isRecord(header['colors']) ? header['colors'] : {};
+
+  return isRecord(header) ? header : {};
+};
+
+const checkDesignColors = (): string[] => {
+  const design = readDesign();
+  const colors = isRecord(design['colors']) ? design['colors'] : {};
   const readColors = (isDark: boolean): Record<string, string> => Object.fromEntries(ColorRole.values().map((role) => [role.tokenName, getColor(role, isDark)]));
 
   return [...compareTokens('light color', colors['light'], readColors(false)), ...compareTokens('dark color', colors['dark'], readColors(true))].map((problem) => `${designDocument}: ${problem}`);
 };
 
 const checkTextStyles = (): string[] => {
-  const header = readHeader(readFileSync(designDocument, 'utf8'));
   const actual = readTextStyles(Object.fromEntries(TextRole.values().map(({ fontFamily, fontSize, lineHeight, tokenName }) => [tokenName, { ...(typeof fontFamily === 'string' ? { fontFamily } : {}), fontSize: `${fontSize.toString()}px`, lineHeight }])));
 
-  return compareTokens('text style', readTextStyles(isRecord(header) ? header['typography'] : undefined), actual).map((problem) => `${designDocument}: ${problem}`);
+  return compareTokens('text style', readTextStyles(readDesign()['typography']), actual).map((problem) => `${designDocument}: ${problem}`);
+};
+
+const checkSizes = (): string[] => {
+  const { rounded, spacing } = readDesign();
+  const spaces = Object.fromEntries(Space.values().map(({ size, tokenName }) => [tokenName, `${size.toString()}px`]));
+  const corners = Object.fromEntries(Corner.values().map(({ radius, tokenName }) => [tokenName, `${radius.toString()}px`]));
+
+  return [...compareTokens('space', spacing, spaces), ...compareTokens('corner', rounded, corners)].map((problem) => `${designDocument}: ${problem}`);
 };
 
 const checkLaunchColors = (): string[] =>
@@ -132,7 +145,7 @@ const report = (title: string, problems: string[]): void => {
 const run = (): void => {
   const scripts = readScripts();
   const rootText = readFileSync(rootDocument, 'utf8');
-  const errors = [...checkFiles('SDD/**/*.md', scripts, rootText), ...checkSkillFolders(), ...checkSkillLinks('.'), ...checkDesignColors(), ...checkTextStyles(), ...checkLaunchColors()];
+  const errors = [...checkFiles('SDD/**/*.md', scripts, rootText), ...checkSkillFolders(), ...checkSkillLinks('.'), ...checkDesignColors(), ...checkTextStyles(), ...checkSizes(), ...checkLaunchColors()];
   const warnings = [...checkFiles('wiki/*.md', scripts, rootText), ...checkSidebar()];
 
   report('Warning: the wiki is out of date:', warnings);

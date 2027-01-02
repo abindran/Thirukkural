@@ -1,5 +1,11 @@
+@use '../../styles/page';
+
 .couplet {
-  padding: 0 1rem;
+  display: grid;
+  grid-template-columns: minmax(0, max-content);
+  gap: var(--spacing-sm);
+  justify-content: center;
+  width: 100%;
 }
 
 .couplet-chapter {
@@ -7,11 +13,16 @@
 }
 
 .couplet-lines {
+  width: max-content;
   font: var(--font-couplet);
+
+  @include page.wide-window {
+    font: var(--font-couplet-large);
+  }
 }
 
 .couplet-line {
   display: block;
-  padding-inline-start: 1.5em;
-  text-indent: -1.5em;
+  font-size: calc(var(--couplet-scale, 1) * 1em);
+  white-space: nowrap;
 }

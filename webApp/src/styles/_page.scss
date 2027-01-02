@@ -1,0 +1,14 @@
+@use 'sass:map';
+@use 'sass:math';
+@use 'shared:tokens';
+
+@mixin width {
+  width: min(100% - 2 * var(--spacing-lg), var(--spacing-content-width));
+  margin: 0 auto;
+}
+
+@mixin wide-window {
+  @media (min-width: #{math.div(map.get(tokens.$spacing, 'wide-window'), 16) * 1em}) {
+    @content;
+  }
+}
