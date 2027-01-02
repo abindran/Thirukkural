@@ -20,9 +20,9 @@ test('shows the greeting from the shared Kotlin code after a click', async ({ ho
   await expect(homePage.greeting).toBeVisible();
 });
 
-test('removes the greeting after a second click', async ({ homePage }) => {
+test('hides the greeting again after a second click', async ({ homePage }) => {
   await homePage.greetingButton.click();
   await expect(homePage.greeting).toBeVisible();
   await homePage.greetingButton.click();
-  await expect(homePage.greeting).not.toBeAttached();
+  await expect(homePage.greeting).toBeHidden();
 });

@@ -39,13 +39,16 @@ The types of `sharedLogic` exist only after Gradle generates them, so `pnpm lint
 - Put the styles of a component in an `.scss` file beside it, and import that file in the component. Global styles go in `webApp/src/styles/global.scss`, which `webApp/index.html` loads, so that they apply before the scripts run.
 - Write every style in SCSS. NEVER set a style or a CSS variable from TypeScript, such as with `setProperty` or a `style` attribute, unless its value is known only while the app runs, as for the scale in `webApp/src/components/Couplet/Couplet.tsx`.
 - ALWAYS show a couplet with that component. It keeps the [two lines](../../design/DESIGN.md#the-couplet) that every couplet must have.
-- `webApp/src/styles/_tokens.scss` writes the CSS variables of all colors, text styles, spaces, and corners, and `webApp/src/styles/global.scss` includes it once. NEVER include its `variables` mixin anywhere else. The values come from `sharedLogic` when the app is built: `webApp/src/styles/sharedTokens.ts` passes them to SCSS as `shared:tokens`, through `webApp/vite.config.ts`. After changing them in Kotlin, run `pnpm build:shared` and restart the dev server.
+- `webApp/src/styles/_tokens.scss` writes the CSS variables of all colors, text styles, spaces, corners, and motion, and `webApp/src/styles/global.scss` includes it once. NEVER include its `variables` mixin anywhere else. The values come from `sharedLogic` when the app is built: `webApp/src/styles/sharedTokens.ts` passes them to SCSS as `shared:tokens`, through `webApp/vite.config.ts`. After changing them in Kotlin, run `pnpm build:shared` and restart the dev server.
 - `webApp/src/styles/_reset.scss` evens out browser defaults, such as margins and the font of buttons and fields, and `webApp/src/styles/global.scss` loads it before every other rule of the app. Keep only resets there, never the look of the app, and do not repeat them in components.
 - Load shared variables and mixins with `@use`, never `@import`.
 - Set text with `font: var(--font-body)` or another style from `SDD/design/DESIGN.md`. Elsewhere, such as in a logo, use `rem`, `em`, or `%` for font sizes, no unit for line heights, kebab-case for classes and animations, and numbers for font weights. Take every color from a CSS variable such as `var(--color-primary)`, whose name ends with the token in `SDD/design/DESIGN.md`, and every space, size, and radius from one such as `var(--spacing-md)` or `var(--rounded-md)`.
 - `webApp/src/styles/_page.scss` has the width of a page and `wide-window`, for styles of a wide window. A media query cannot read a CSS variable, so NEVER write one for the width of the window by hand.
 - Write class names in full instead of `&-suffix`, and nest at most 3 levels.
-- An animation name that TypeScript compares, such as `fade-out` in `webApp/src/components/Greeting/Greeting.tsx`, must match the SCSS file. Only a browser test catches a difference, so write one for each such animation, as `webApp/tests/browser/greeting.test.ts` does.
+- Take every duration and easing from a variable such as `var(--motion-enter)`, as in `transition: opacity var(--motion-enter)`. It is `0s` for people who prefer less motion.
+- Use transitions, not keyframes, for what people can trigger again before it ends, because keyframes start over. Keep a hidden element in the page with `visibility: hidden`, and put `visibility` in the transition, as `webApp/src/components/Greeting/Greeting.scss` does. Transparency alone would leave it reachable with the keyboard.
+- Put styles that react to a mouse with movement inside `@media (hover: hover) and (pointer: fine)`.
+- `webApp/src/styles/global.scss` draws the focus outline of every element. NEVER draw another one.
 
 ## Older browsers
 
@@ -53,6 +56,7 @@ The app supports the browsers in `build.target` in `webApp/vite.config.ts`, from
 
 ## Dependencies
 
+- Keep `@google/design.md` pinned to an exact version, because its format is still alpha and can change in any release. `scripts/check-sdd.ts` runs it on `SDD/design/DESIGN.md` and fails on its warnings too.
 - Pin the exact version of `@playwright/test`, because each version needs its own browser.
 - Pin the pnpm version in `devEngines` in `package.json`, never in `packageManager`. Gradle runs Yarn for the Kotlin code, and Yarn refuses to run under a `packageManager` field that names pnpm. Cached Gradle output hides that failure, so test such a change in a fresh clone.
 - Keep `typescript` on 6.0 until `typescript-eslint` lists a newer version in its peer dependencies. Keep it the same in both `package.json` and `webApp/package.json`.

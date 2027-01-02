@@ -2,8 +2,8 @@ import { existsSync, globSync, readFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { parse } from 'yaml';
 import { checkSkillLinks } from '../SDD/scripts/skill-links.ts';
-import { ColorRole, Corner, getColor, Space, TextRole } from '../sharedLogic/build/dist/js/developmentLibrary/sharedLogic.mjs';
-import { compareTokens, readAndroidColors, readTextStyles } from './design-tokens.ts';
+import { ColorRole, Corner, getColor, Motion, Space, TextRole } from '../sharedLogic/build/dist/js/developmentLibrary/sharedLogic.mjs';
+import { checkDesignFormat, compareTokens, readAndroidColors, readTokenGroups } from './design-tokens.ts';
 
 const rootDocument = 'SDD/AI_ROOT.md';
 const designDocument = 'SDD/design/DESIGN.md';
@@ -97,9 +97,9 @@ const checkDesignColors = (): string[] => {
 };
 
 const checkTextStyles = (): string[] => {
-  const actual = readTextStyles(Object.fromEntries(TextRole.values().map(({ fontFamily, fontSize, lineHeight, tokenName }) => [tokenName, { ...(typeof fontFamily === 'string' ? { fontFamily } : {}), fontSize: `${fontSize.toString()}px`, lineHeight }])));
+  const actual = readTokenGroups(Object.fromEntries(TextRole.values().map(({ fontFamily, fontSize, lineHeight, tokenName }) => [tokenName, { ...(typeof fontFamily === 'string' ? { fontFamily } : {}), fontSize: `${fontSize.toString()}px`, lineHeight }])));
 
-  return compareTokens('text style', readTextStyles(readDesign()['typography']), actual).map((problem) => `${designDocument}: ${problem}`);
+  return compareTokens('text style', readTokenGroups(readDesign()['typography']), actual).map((problem) => `${designDocument}: ${problem}`);
 };
 
 const checkSizes = (): string[] => {
@@ -108,6 +108,12 @@ const checkSizes = (): string[] => {
   const corners = Object.fromEntries(Corner.values().map(({ radius, tokenName }) => [tokenName, `${radius.toString()}px`]));
 
   return [...compareTokens('space', spacing, spaces), ...compareTokens('corner', rounded, corners)].map((problem) => `${designDocument}: ${problem}`);
+};
+
+const checkMotions = (): string[] => {
+  const actual = readTokenGroups(Object.fromEntries(Motion.values().map(({ duration, tokenName, x1, x2, y1, y2 }) => [tokenName, { duration: `${duration.toString()}ms`, timingFunction: `cubic-bezier(${[x1, y1, x2, y2].join(', ')})` }])));
+
+  return compareTokens('motion', readTokenGroups(readDesign()['motion']), actual).map((problem) => `${designDocument}: ${problem}`);
 };
 
 const checkLaunchColors = (): string[] =>
@@ -145,7 +151,7 @@ const report = (title: string, problems: string[]): void => {
 const run = (): void => {
   const scripts = readScripts();
   const rootText = readFileSync(rootDocument, 'utf8');
-  const errors = [...checkFiles('SDD/**/*.md', scripts, rootText), ...checkSkillFolders(), ...checkSkillLinks('.'), ...checkDesignColors(), ...checkTextStyles(), ...checkSizes(), ...checkLaunchColors()];
+  const errors = [...checkFiles('SDD/**/*.md', scripts, rootText), ...checkSkillFolders(), ...checkSkillLinks('.'), ...checkDesignFormat(readFileSync(designDocument, 'utf8')).map((problem) => `${designDocument}: ${problem}`), ...checkDesignColors(), ...checkTextStyles(), ...checkSizes(), ...checkMotions(), ...checkLaunchColors()];
   const warnings = [...checkFiles('wiki/*.md', scripts, rootText), ...checkSidebar()];
 
   report('Warning: the wiki is out of date:', warnings);

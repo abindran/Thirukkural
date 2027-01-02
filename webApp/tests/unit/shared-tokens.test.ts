@@ -3,7 +3,7 @@ import { expect, test } from 'vitest';
 import { sharedTokenImporter } from '../../src/styles/sharedTokens.ts';
 
 const { css } = compileString("@use 'tokens';\n@include tokens.variables;", { importers: [sharedTokenImporter], loadPaths: ['src/styles'] });
-const [light = '', dark = ''] = css.split('@media (prefers-color-scheme: dark)');
+const [light = '', reducedMotion = '', dark = ''] = css.split(/@media [^{]+/);
 
 const readVariables = (styles: string, kind: string): Map<string, string> => new Map([...styles.matchAll(/--([a-z]+)-([a-z-]+): ([^;]+);/g)].filter((match) => match[1] === kind).map((match) => [match[2] ?? '', match[3] ?? '']));
 
@@ -28,6 +28,11 @@ test('sets a variable for every text style', () => {
 test('sets spaces that grow with the text and corners that do not', () => {
   expect(Object.fromEntries(readVariables(light, 'spacing'))).toMatchObject({ 'content-width': '56rem', 'control': '3rem', 'md': '1rem', 'xs': '0.25rem' });
   expect(Object.fromEntries(readVariables(light, 'rounded'))).toEqual({ lg: '8px', md: '6px', sm: '4px' });
+});
+
+test('sets the motion, and turns it off for people who prefer less of it', () => {
+  expect(Object.fromEntries(readVariables(light, 'motion'))).toEqual({ 'enter': '300ms cubic-bezier(0.08, 0.82, 0.17, 1)', 'exit': '200ms cubic-bezier(0.78, 0.14, 0.15, 0.86)', 'state-change': '200ms cubic-bezier(0.645, 0.045, 0.355, 1)' });
+  expect(Object.fromEntries(readVariables(reducedMotion, 'motion'))).toEqual({ 'enter': '0s', 'exit': '0s', 'state-change': '0s' });
 });
 
 test('shows couplets in Tiro Tamil first', () => {

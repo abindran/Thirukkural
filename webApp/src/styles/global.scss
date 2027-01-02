@@ -23,3 +23,8 @@ body {
   justify-items: center;
   padding: var(--spacing-xl) 0;
 }
+
+:focus-visible {
+  outline: var(--spacing-focus-outline) solid var(--color-primary);
+  outline-offset: var(--spacing-focus-outline);
+}

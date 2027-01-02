@@ -1,4 +1,5 @@
 @use 'sass:list';
+@use 'sass:map';
 @use 'sass:math';
 @use 'shared:tokens' as shared;
 
@@ -31,6 +32,18 @@ $system-fonts: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica
 
     @each $name, $pixels in shared.$rounded {
       --rounded-#{$name}: #{$pixels * 1px};
+    }
+
+    @each $name, $motion in shared.$motion {
+      --motion-#{$name}: #{$motion};
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      @each $name in map.keys(shared.$motion) {
+        --motion-#{$name}: 0s;
+      }
     }
   }
 

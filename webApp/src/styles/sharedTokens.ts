@@ -1,5 +1,5 @@
 import type { Importer } from 'sass';
-import { ColorRole, Corner, getColor, Space, TextRole } from 'sharedLogic';
+import { ColorRole, Corner, getColor, Motion, Space, TextRole } from 'sharedLogic';
 
 const moduleUrl = 'shared:tokens';
 
@@ -13,8 +13,10 @@ const readSpaces = (): string => sassMap(Space.values().map(({ size, tokenName }
 
 const readCorners = (): string => sassMap(Corner.values().map(({ radius, tokenName }) => [tokenName, radius.toString()]));
 
-/** Gives SCSS the design values of `sharedLogic` as the maps `$light`, `$dark`, `$typography`, `$spacing`, and `$rounded` with `@use 'shared:tokens'`. */
+const readMotions = (): string => sassMap(Motion.values().map(({ duration, tokenName, x1, x2, y1, y2 }) => [tokenName, `"${duration.toString()}ms cubic-bezier(${[x1, y1, x2, y2].join(', ')})"`])); // No I18N
+
+/** Gives SCSS the design values of `sharedLogic` as the maps `$light`, `$dark`, `$typography`, `$spacing`, `$rounded`, and `$motion` with `@use 'shared:tokens'`. */
 export const sharedTokenImporter: Importer<'sync'> = {
   canonicalize: (url) => (url === moduleUrl ? new URL(url) : null),
-  load: () => ({ contents: `$light: ${readColors(false)};\n$dark: ${readColors(true)};\n$typography: ${readTextStyles()};\n$spacing: ${readSpaces()};\n$rounded: ${readCorners()};\n`, syntax: 'scss' }),
+  load: () => ({ contents: `$light: ${readColors(false)};\n$dark: ${readColors(true)};\n$typography: ${readTextStyles()};\n$spacing: ${readSpaces()};\n$rounded: ${readCorners()};\n$motion: ${readMotions()};\n`, syntax: 'scss' }),
 };

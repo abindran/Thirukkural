@@ -127,6 +127,10 @@ From a window width of 840 on, every app shows the couplet in the larger `Couple
 
 A couplet always has two lines, with four words in the first and three in the second. `Kural` refuses any other text, and when a window is too narrow, every app makes the text smaller instead of wrapping it.
 
+## Motion
+
+Durations and easings come from `Motion.kt` in `sharedLogic/src/commonMain/kotlin/org/uyil/thirukkural/motion/`. Compose screens use `enterTransition`, `exitTransition`, and `Motion.toSpec()`. In the web app, `webApp/src/styles/_tokens.scss` writes variables such as `--motion-enter`, and sets them to `0s` for people who prefer less motion.
+
 ## Repository layout
 
 | Path                        | Contents                                           |
