@@ -58,7 +58,7 @@ A skill from another project goes in `SDD/skills/thirdparty/<skill-name>/` inste
 
 ## MCP servers
 
-`.mcp.json` configures the servers for Claude Code, and `.cursor/mcp.json` for Cursor. ALWAYS change both together, and NEVER put a key or token in them.
+`.mcp.json` configures the servers for Claude Code, and `.cursor/mcp.json` for Cursor. ALWAYS change both together, and NEVER put a key or token in them. `pnpm test:scripts` checks that both have the same servers, apart from the `type` and the project paths, which differ between the editors.
 
 - `kotlin-docs`: searches and reads the official Kotlin documentation.
 - `compose-hot-reload`: shows and controls the running desktop app. [Check a screen](skills/kotlin-development/references/compose.md#check-a-screen) says how to use it.
@@ -68,7 +68,7 @@ A skill from another project goes in `SDD/skills/thirdparty/<skill-name>/` inste
 - Run `pnpm lint` after every change. It checks the formatting, the TypeScript, Kotlin, and, on macOS, Swift code, the Android resources, the styles, and hardcoded text in the apps. In `SDD/`, it finds invalid commands, paths, and skill headers, and skills that are not listed above or not linked. Problems in `wiki/` are only warnings. `pnpm lint:fix` fixes what it can first, and `pnpm check:sdd` runs only the checks of `SDD/` and `wiki/`.
 - After changing TypeScript or Kotlin, also run `pnpm check:types`. After changing `webApp/`, also run `pnpm build`.
 - After changing `iosApp/`, or something that it uses from `sharedUI/`, also run `pnpm check:swift` on macOS.
-- After changing `SDD/scripts/` or `scripts/`, also run `pnpm test:scripts`.
+- After changing `SDD/scripts/`, `scripts/`, or an MCP config, also run `pnpm test:scripts`.
 - After changing Kotlin or Gradle files, also run `pnpm test:kotlin`. `pnpm test` runs both sets of tests.
 
 The `.githooks/pre-commit` hook runs only `pnpm lint`, `pnpm check:types`, and `pnpm test:scripts`. The CI workflow in `.github/workflows/ci.yml` also runs `pnpm build`, the Kotlin tests, and `pnpm check:swift`, but only after a merge to `main` or when someone starts it, not on pull requests. So the checks that you run yourself are the only ones before a merge.
