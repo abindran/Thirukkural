@@ -13,7 +13,7 @@ Every app takes its text from `sharedLogic/src/commonMain/kotlin/org/uyil/thiruk
 
 Only text that the system reads before the app's code runs stays in platform files. That is only the app name: in `androidApp/src/main/res/values/strings.xml`, in `iosApp/Configuration/Config.xcconfig`, and as the title in `webApp/index.html`. Keep all three equal to `appName`. NEVER put other text in Android string resources, Compose string resources, or a TypeScript dictionary.
 
-The kurals and their explanations are content, not interface text. NEVER put them in `Dictionary`.
+The kurals and their explanations are content, not interface text. Put them in `sharedLogic/src/commonMain/kotlin/org/uyil/thirukkural/kurals/`, NEVER in `Dictionary`. Mark a kural in the code with `No I18N`, because it is never translated.
 
 ## Add or change a text
 

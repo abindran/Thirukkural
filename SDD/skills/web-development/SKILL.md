@@ -11,7 +11,7 @@ description: Defines how to write TypeScript, React, and SCSS that stay simple a
 
 ## TypeScript
 
-`tsconfig.base.json` holds the compiler options that every project shares. `tsconfig.json` covers the scripts and the root config files, `webApp/tsconfig.json` the code that runs in the browser, `webApp/tsconfig.node.json` the config files of Vite, Vitest, and Playwright, and `webApp/tests/tsconfig.json` the tests. NEVER add Node.js types to the browser code.
+`tsconfig.base.json` holds the compiler options that every project shares. `tsconfig.json` covers the scripts and the root config files, `webApp/tsconfig.json` the code that runs in the browser, `webApp/tsconfig.node.json` the config files of Vite, Vitest, and Playwright and the code that only they load, and `webApp/tests/tsconfig.json` the tests. NEVER add Node.js types to the browser code.
 
 The strict checks that most often need different code:
 
@@ -37,14 +37,17 @@ The types of `sharedLogic` exist only after Gradle generates them, so `pnpm lint
 ## SCSS
 
 - Put the styles of a component in an `.scss` file beside it, and import that file in the component. Global styles go in `webApp/src/styles/global.scss`, which `webApp/index.html` loads, so that they apply before the scripts run.
+- Write every style in SCSS. NEVER set a style or a CSS variable from TypeScript, such as with `setProperty` or a `style` attribute, unless its value is known only while the app runs.
+- `webApp/src/styles/_tokens.scss` writes the CSS variables of all colors and text styles, and `webApp/src/styles/global.scss` includes it once. NEVER include its `variables` mixin anywhere else. The values come from `sharedLogic` when the app is built: `webApp/src/styles/sharedTokens.ts` passes them to SCSS as `shared:tokens`, through `webApp/vite.config.ts`. After changing them in Kotlin, run `pnpm build:shared` and restart the dev server.
+- `webApp/src/styles/_reset.scss` evens out browser defaults, such as margins and the font of buttons and fields, and `webApp/src/styles/global.scss` loads it before every other rule of the app. Keep only resets there, never the look of the app, and do not repeat them in components.
 - Load shared variables and mixins with `@use`, never `@import`.
-- Use `rem`, `em`, or `%` for font sizes, no unit for line heights, kebab-case for classes and animations, and numbers for font weights. Take every color from a CSS variable such as `var(--color-primary)`, whose name ends with the token in `SDD/design/DESIGN.md`. `webApp/src/styles/applyColors.ts` sets them from `sharedLogic` before the app is drawn, and again when the device changes between light and dark.
+- Set text with `font: var(--font-body)` or another style from `SDD/design/DESIGN.md`. Elsewhere, such as in a logo, use `rem`, `em`, or `%` for font sizes, no unit for line heights, kebab-case for classes and animations, and numbers for font weights. Take every color from a CSS variable such as `var(--color-primary)`, whose name ends with the token in `SDD/design/DESIGN.md`.
 - Write class names in full instead of `&-suffix`, and nest at most 3 levels.
 - An animation name that TypeScript compares, such as `fade-out` in `webApp/src/components/Greeting/Greeting.tsx`, must match the SCSS file. Only a browser test catches a difference, so write one for each such animation, as `webApp/tests/browser/greeting.test.ts` does.
 
 ## Older browsers
 
-The app supports the browsers in `build.target` in `webApp/vite.config.ts`, from late 2020 on. Vite converts newer syntax for them, but not newer functions or CSS. Before using one, check that every browser there has it. `.stylelintrc.json` forbids the CSS color functions that they lack. Ask the user before raising the versions.
+The app supports the browsers in `build.target` in `webApp/vite.config.ts`, from late 2020 on. Vite converts newer syntax for them and adds the vendor prefixes they need, so write none yourself, but it does not replace newer functions or CSS. Before using one, check that every browser there has it. `.stylelintrc.json` forbids the CSS color functions that they lack. Ask the user before raising the versions.
 
 ## Dependencies
 

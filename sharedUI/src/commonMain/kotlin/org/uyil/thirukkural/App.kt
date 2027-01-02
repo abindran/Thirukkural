@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import org.jetbrains.compose.resources.painterResource
 import org.uyil.thirukkural.i18n.getDictionary
+import org.uyil.thirukkural.kurals.getFirstKural
 import org.uyil.thirukkural.theme.ThirukkuralTheme
 import thirukkural.sharedui.generated.resources.Res
 import thirukkural.sharedui.generated.resources.compose_multiplatform
@@ -41,6 +42,7 @@ internal fun GreetingScreen(modifier: Modifier = Modifier) {
             modifier = Modifier.safeContentPadding(),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
+            Couplet(getFirstKural())
             Button(onClick = { isGreetingShown = !isGreetingShown }) {
                 Text(dictionary.greetingButton)
             }

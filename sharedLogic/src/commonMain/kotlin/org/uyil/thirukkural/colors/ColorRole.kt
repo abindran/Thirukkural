@@ -1,5 +1,6 @@
 package org.uyil.thirukkural.colors
 
+import org.uyil.thirukkural.toTokenName
 import kotlin.js.JsExport
 
 /** What a color is used for. */
@@ -32,5 +33,5 @@ public enum class ColorRole {
     ;
 
     /** The name in the design file and in CSS, such as `text-secondary`. */
-    public val tokenName: String = name.fold("") { token, letter -> if (letter.isUpperCase() && token.isNotEmpty()) "$token-${letter.lowercase()}" else token + letter.lowercase() }
+    public val tokenName: String = toTokenName()
 }

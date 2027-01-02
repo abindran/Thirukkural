@@ -71,9 +71,53 @@ flowchart TD
 
 `Greeting.greet()` asks `getPlatform()` for the platform name, then asks `getDictionary()` for the hello text. The greeting code is the same on every platform. Only the name changes. All text that users see is in `sharedLogic/src/commonMain/kotlin/org/uyil/thirukkural/i18n/`. Apps call `getDictionary()`. If a language misses a string, the build fails.
 
-Android, iOS, and desktop depend on `sharedUI`, and `sharedUI` depends on `sharedLogic`. The Compose `App` screen calls `getDictionary()` and `Greeting().greet()`. The web app has React screens, so it cannot use `sharedUI`. `pnpm build:shared` compiles `sharedLogic` to a JavaScript library, and `webApp/package.json` links to that library. Only declarations marked `@JsExport` are visible to JavaScript, such as `Greeting`, `getDictionary`, and `getColor`. `Platform` stays a Kotlin API. The web still gets the browser name, because `Greeting.greet()` uses it internally.
+Android, iOS, and desktop depend on `sharedUI`, and `sharedUI` depends on `sharedLogic`. The Compose `App` screen calls `getDictionary()` and `Greeting().greet()`. The web app has React screens, so it cannot use `sharedUI`. `pnpm build:shared` compiles `sharedLogic` to a JavaScript library, and `webApp/package.json` links to that library. Only declarations marked `@JsExport` are visible to JavaScript, such as `Greeting`, `getDictionary`, `getColor`, and `TextRole`. `Platform` stays a Kotlin API. The web still gets the browser name, because `Greeting.greet()` uses it internally.
 
 To see what the web app can import, run `pnpm build:shared` and read `sharedLogic/build/dist/js/developmentLibrary/sharedLogic.d.mts`. [Development Guide](Development-Guide#use-shared-code-in-the-web-app) says how to export more of the Kotlin code.
+
+## Colors
+
+Every color comes from `sharedLogic/src/commonMain/kotlin/org/uyil/thirukkural/colors/`. Apps ask for a color by its use, not by a hex value. `ColorRole` names that use, such as `Background`, `Text`, or `Primary`. `ColorTheme` names the brand color. Gold is the default. `getColor(role, isDark, theme)` returns the hex color for that role in light or dark.
+
+Page and text colors are fixed in `Neutrals.kt`, one set for light and one for dark. A theme changes only `primary`, `on-primary`, and `primary-background`. `Accent` makes 10 shades from the theme seed, then picks the first shades that stay readable on the page. Success, warning, error, and info use the same shade process from their own seeds, so a theme cannot change a status color.
+
+```mermaid
+flowchart TD
+  role["ColorRole and ColorTheme"] --> getColor["getColor"]
+  mode["light or dark"] --> getColor
+  neutrals["Neutrals.kt"] --> getColor
+  accent["Accent shades from the theme seed"] --> getColor
+  getColor --> compose["ThirukkuralTheme"]
+  getColor --> web["_tokens.scss"]
+  compose --> nativeApps["Android, iOS, and desktop Compose screens"]
+  web --> webApp["webApp CSS variables"]
+```
+
+Android, iOS, and desktop still show the shared Compose `App` screen. `App` wraps that screen in `ThirukkuralTheme`. The theme follows the device light or dark setting, calls `getColor` for each role, and fills a Material `ColorScheme`. Screens then read `MaterialTheme.colorScheme`. Material has no success, warning, or info colors, so `ColorScheme.getStatusColor` asks `getColor` for those roles. Android `colors.xml` holds only the page color of the launch window, before Compose starts. iOS SwiftUI currently hosts that same Compose screen, so the Swift files do not call `getColor`. The `SharedUI` framework does not export `sharedLogic` to Swift.
+
+The web app cannot use `ThirukkuralTheme`. When the app is built, `sharedTokens.ts` calls `getColor` for every `ColorRole` and passes the colors to SCSS. `_tokens.scss` writes them as CSS variables such as `--color-primary`, once for light and once for dark, and the browser picks the set that matches the device. Other styles then use those variables, such as `var(--color-text)` and `var(--color-background)`.
+
+[Development Guide](Development-Guide#change-a-color-or-theme) says how to change a color or add a theme. `pnpm check:sdd` fails if `SDD/design/DESIGN.md`, or the Android launch colors, differ from `getColor`.
+
+## Typography
+
+The font, size, and line height of every text style come from `sharedLogic/src/commonMain/kotlin/org/uyil/thirukkural/typography/TextRole.kt`. `TextRole` names the use: `Couplet`, `CoupletLarge`, `Title`, `Body`, and `Caption`. Couplets and titles use Tiro Tamil. Body and caption use the system font, so `fontFamily` is `null` for those two. `tokenName` is the name in the design file and in CSS, such as `couplet-large`.
+
+```mermaid
+flowchart TD
+  textRole["TextRole"] --> composeType["ThirukkuralTheme typography"]
+  textRole --> webFonts["_tokens.scss"]
+  tiroCompose["Tiro Tamil in sharedUI"] --> composeType
+  tiroWeb["@fontsource/tiro-tamil"] --> webFonts
+  composeType --> nativeApps["Android, iOS, and desktop Compose screens"]
+  webFonts --> webApp["webApp CSS variables"]
+```
+
+`ThirukkuralTheme` also builds the Material typography from `TextRole`. Couplet lines use `MaterialTheme.typography.couplet`, which is `displaySmall` with the couplet size, Tiro Tamil, and an indent for a wrapped line. Titles use `headlineSmall`. Body uses `bodyLarge`, and captions use `bodyMedium`. The Compose apps load Tiro Tamil from `sharedUI/src/commonMain/composeResources/font/`. Android and iOS already have a Tamil system font, so body and caption keep the system font there. Desktop checks whether the system can draw a Tamil letter, and uses Tiro Tamil for body and caption when it cannot.
+
+The web app loads Tiro Tamil from `@fontsource/tiro-tamil`. When the app is built, `_tokens.scss` gets every `TextRole` from `sharedTokens.ts` too, and writes a CSS variable such as `--font-couplet` for each, with the size in `rem`. Couplet and title variables start with Tiro Tamil. Body and caption variables list the system fonts first, and end with Tiro Tamil, so a browser downloads it for other text only when the device has no Tamil font. Other styles then use those variables, such as `font: var(--font-couplet)`.
+
+The screens show a couplet at the phone size today. `CoupletLarge` is already in `TextRole`, and the web app already writes `--font-couplet-large`, but no screen switches to it yet. [Development Guide](Development-Guide#change-a-text-style) says how to change a text style. `pnpm check:sdd` fails if `SDD/design/DESIGN.md` differs from `TextRole`.
 
 ## Repository layout
 

@@ -2,7 +2,7 @@
 
 The tests are in `webApp/tests/`, named `<subject>.test.ts` and grouped by type:
 
-- `webApp/tests/unit/` calls plain functions directly, with Vitest. Prefer this type. `webApp/vitest.config.ts` sets the lowest coverage allowed for the `.ts` files in `webApp/src/`.
+- `webApp/tests/unit/` calls plain functions directly, and compiles SCSS that has logic, with Vitest. Prefer this type. `webApp/vitest.config.ts` sets the lowest coverage allowed for the `.ts` files in `webApp/src/`.
 - `webApp/tests/browser/` opens the built app in Chromium with Playwright, at the size of a desktop and of a phone. Use it for components and for what a visitor sees and does. NEVER test a component in a simulated browser such as jsdom.
 
 Logic in `sharedLogic/` has its own Kotlin tests. Here, test only that the app uses it.

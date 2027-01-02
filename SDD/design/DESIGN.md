@@ -53,6 +53,25 @@ colors:
     on-info: '#000000'
     info-text: '#65a9f3'
     info-background: '#111a2c'
+typography:
+  couplet:
+    fontFamily: Tiro Tamil
+    fontSize: 20px
+    lineHeight: 1.6
+  couplet-large:
+    fontFamily: Tiro Tamil
+    fontSize: 28px
+    lineHeight: 1.6
+  title:
+    fontFamily: Tiro Tamil
+    fontSize: 24px
+    lineHeight: 1.5
+  body:
+    fontSize: 16px
+    lineHeight: 1.5
+  caption:
+    fontSize: 14px
+    lineHeight: 1.43
 ---
 
 # Design
@@ -93,3 +112,23 @@ A theme changes only `primary`, `on-primary`, and `primary-background`, so it ca
 The tests check both for every theme and mode. NEVER lower a limit to make a new color pass.
 
 Warnings use orange, not the gold that Ant Design uses, because gold is the default theme.
+
+## Typography
+
+Couplets and titles use [Tiro Tamil](https://fonts.google.com/specimen/Tiro+Tamil) in every app, so that they look the same everywhere. All other text uses the system font, which follows the habits of each platform. NEVER add a third font. `TextRole` in `sharedLogic/src/commonMain/kotlin/org/uyil/thirukkural/typography/` holds the values above for every app, and `pnpm check:sdd` fails if they differ.
+
+| Style | Use |
+| --- | --- |
+| `couplet`, `couplet-large` | A couplet, on a phone and in a wide window |
+| `title` | The name of a chapter or section, in any language |
+| `body` | Explanations and most other text |
+| `caption` | Supporting text, such as the number of a couplet |
+
+- One `px` above is 1 `sp` on Android and desktop, 1 point on iOS, and 1/16 `rem` on the web. Every style MUST grow with the text size that the user set, also where the font is our own.
+- `body` and `caption` are for Compose and the web. On iOS, use the text styles of the system instead.
+- Set text only with one of these styles, NEVER with a font, size, weight, or line height of its own. The one exception is weight 600 for strong emphasis, only in text in the system font.
+- Use digits of equal width where numbers line up, such as in a list of couplets.
+- Every style uses the regular weight, and Tiro Tamil has no bold. Make a couplet or title stand out by its size and the space around it, and NEVER let a platform create a false bold.
+- NEVER shrink or cut off a couplet to make it fit. Many first lines are wider than a phone, so let them wrap, and indent the wrapped part by 1.5 `em`, so that the two lines of the couplet stay clear.
+- NEVER make the line height of Tamil text lower than 1.4, because its letters reach far above and below the line.
+- NEVER rely on the device to have a Tamil font. Android, iOS, macOS, and Windows have one, but Linux may not, and then shows empty boxes. The desktop app then uses Tiro Tamil for `body` and `caption` too. On the web, the `font-family` of other text names the Tamil fonts of the systems before Tiro Tamil, so that browsers download it only when it is needed.

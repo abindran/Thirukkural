@@ -10,7 +10,7 @@ Every rule here follows the official Compose documentation. `sharedUI/` holds th
 - NEVER add `Boolean` parameters that switch a composable between modes. Write one for each variant, and share their parts.
 - Pass only the values that a composable shows, and functions for its events. NEVER pass a `ViewModel` down to another composable.
 - Accept content as a `@Composable` function parameter when the caller decides what to show.
-- Take colors, text styles, and shapes from `MaterialTheme`. `ThirukkuralTheme` fills its colors from `sharedLogic/`, and `MaterialTheme.colorScheme.getStatusColor` returns the status colors that Material does not have.
+- Take colors, text styles, and shapes from `MaterialTheme`. `ThirukkuralTheme` fills its colors from `sharedLogic/`, and `MaterialTheme.colorScheme.getStatusColor` returns the status colors that Material does not have. For the text styles in `SDD/design/DESIGN.md`, use `couplet` for each line of a couplet, `headlineSmall` for a title, `bodyLarge` for body, and `bodyMedium` for a caption, all from `MaterialTheme.typography`. Mark Tamil text with a `SpanStyle` that has its `localeList`, as `Couplet.kt` does, so that screen readers pick a Tamil voice.
 - Put the content of a screen in a `Surface`. It gives text the right color in the dark mode, which a background modifier does not.
 - Give an image or icon that has a meaning a `contentDescription` from the dictionaries, and a decorative one `null`.
 
