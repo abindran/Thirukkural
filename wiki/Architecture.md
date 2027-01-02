@@ -34,23 +34,25 @@ Code in `commonMain` runs everywhere. When it needs something from the platform,
 
 ## Repository layout
 
-| Path                        | Contents                                        |
-| --------------------------- | ----------------------------------------------- |
-| `sharedLogic/`              | Shared logic                                    |
-| `sharedUI/`                 | Shared screens                                  |
-| `androidApp/`               | Android app                                     |
-| `iosApp/`                   | iOS app                                         |
-| `desktopApp/`               | Desktop app                                     |
-| `webApp/`                   | Web app                                         |
-| `gradle/libs.versions.toml` | Versions of the Kotlin and Android dependencies |
-| `gradle/wrapper/`           | The Gradle version the project uses             |
-| `kotlin-js-store/`          | Lockfile that Gradle keeps for Kotlin/JS        |
-| `pnpm-workspace.yaml`       | Settings for pnpm                               |
-| `scripts/`                  | Project scripts                                 |
-| `wiki/`                     | Source of this wiki                             |
-| `SDD/`                      | Rules for AI coding agents                      |
-| `.githooks/`                | Git hooks                                       |
-| `.github/`                  | Pull request templates and GitHub workflows     |
+| Path                        | Contents                                           |
+| --------------------------- | -------------------------------------------------- |
+| `sharedLogic/`              | Shared logic                                       |
+| `sharedUI/`                 | Shared screens                                     |
+| `androidApp/`               | Android app                                        |
+| `iosApp/`                   | iOS app                                            |
+| `desktopApp/`               | Desktop app                                        |
+| `webApp/`                   | Web app                                            |
+| `gradle/libs.versions.toml` | Versions of the Kotlin and Android dependencies    |
+| `gradle/build-logic/`       | The `strict-kotlin` plugin for the Kotlin checks   |
+| `gradle/wrapper/`           | The Gradle version the project uses                |
+| `config/detekt/detekt.yml`  | Configuration of detekt, ktlint, and Compose rules |
+| `kotlin-js-store/`          | Lockfile that Gradle keeps for Kotlin/JS           |
+| `pnpm-workspace.yaml`       | Settings for pnpm                                  |
+| `scripts/`                  | Project scripts                                    |
+| `wiki/`                     | Source of this wiki                                |
+| `SDD/`                      | Rules for AI coding agents                         |
+| `.githooks/`                | Git hooks                                          |
+| `.github/`                  | Pull request templates and GitHub workflows        |
 
 ## Checks
 
@@ -76,3 +78,26 @@ Code in `commonMain` runs everywhere. When it needs something from the platform,
 | SDD check         | The agent rules, skills, and this wiki               | `scripts/check-sdd.ts`                 |
 
 No check builds the Android and desktop apps yet, and the check before each commit does not run the Kotlin tests, so [run them yourself](Development-Guide#run-the-tests) before you open a pull request.
+
+## Kotlin checks
+
+Gradle reads `settings.gradle.kts` first. That file includes `gradle/build-logic`, so each Kotlin module can apply `strict-kotlin`. The plugin makes compiler warnings fail the build, and it runs detekt with every rule. `config/detekt/detekt.yml` holds the only exceptions.
+
+```mermaid
+flowchart TD
+  settings["settings.gradle.kts"] --> includeBuild["includeBuild gradle/build-logic"]
+  includeBuild --> plugin["strict-kotlin"]
+  plugin --> modules["Root project, androidApp, desktopApp, sharedLogic, sharedUI"]
+  plugin --> compiler["Kotlin compiler: warnings are errors"]
+  plugin --> detekt["detekt, ktlint, and Compose rules"]
+  detekt --> detektConfig["config/detekt/detekt.yml"]
+  lint["pnpm lint"] --> lintKotlin["lintKotlin"]
+  lintKotlin --> detekt
+  lint --> androidLint["Android Lint"]
+  types["pnpm check:types"] --> compileAll["compileAllKotlin"]
+  compileAll --> compiler
+```
+
+- `pnpm lint` runs `lintKotlin` in every module that applies the plugin, then Android Lint on `androidApp`.
+- `pnpm check:types` runs `compileAllKotlin`, which compiles every Kotlin target with those compiler options.
+- `sharedLogic` and `sharedUI` also turn on explicit API mode in their own `build.gradle.kts` files. That setting is outside the plugin.

@@ -33,10 +33,19 @@ A task is not done until `SDD/` is in sync, without exception.
 - `SDD/skills/swift-development/SKILL.md`: any work in `iosApp/`, or on the Swift compiler, `swift format`, or SwiftLint config.
 - `SDD/skills/translations/SKILL.md`: adding, changing, or translating text that users see in any app, or adding a language.
 - `SDD/skills/git/SKILL.md`: any branch, commit, rebase, push, pull request, or tag work.
+- `SDD/skills/thirdparty/adaptive/SKILL.md`: designing or fixing a screen for tablets, foldables, or large windows.
 - `SDD/skills/thirdparty/gradle-best-practices/SKILL.md`: auditing the Gradle build, or fixing it to follow the official best practices.
 - `SDD/skills/thirdparty/gradle-wrapper-upgrade/SKILL.md`: upgrading the Gradle wrapper or the Gradle version of the build.
 - `SDD/skills/thirdparty/jetpack-compose-performance/SKILL.md`: finding or fixing slow or stuttering Compose screens.
 - `SDD/skills/thirdparty/kotlin-tooling-native-build-performance/SKILL.md`: finding or fixing slow iOS or Kotlin/Native builds, on a Mac or in CI.
+- `SDD/skills/thirdparty/navigation-3/SKILL.md`: adding a second screen, or changing how the app moves between screens.
+- `SDD/skills/thirdparty/play-policy-insights/SKILL.md`: checking the Android app against the Google Play policies before a release. Only when the user asks.
+- `SDD/skills/thirdparty/r8-analyzer/SKILL.md`: turning on or fixing code shrinking in the Android release build.
+- `SDD/skills/thirdparty/swift-concurrency/SKILL.md`: writing or fixing Swift code that uses `async`, tasks, or actors, or fixing a concurrency error of the Swift compiler.
+- `SDD/skills/thirdparty/swiftui-pro/SKILL.md`: writing or reviewing SwiftUI views in `iosApp/`.
+- `SDD/skills/thirdparty/testing-setup/SKILL.md`: setting up tests for screens, or planning how to test the Android app.
+
+If a third-party skill disagrees with any other rule in `SDD/`, the other rule wins. Ask the user before adding a library or framework that such a skill suggests.
 
 To add a skill, create `SDD/skills/<skill-name>/SKILL.md` in the [Agent Skills format](https://agentskills.io/specification) and list it above with a one-line trigger. Then run `node SDD/scripts/link-skills.ts`, which links every skill from `.claude/skills/`, so that Claude Code finds it. Run it again after renaming or deleting a skill, and commit the links. NEVER edit that folder by hand or put a copy there.
 
