@@ -10,11 +10,11 @@ Every rule here follows the official Compose documentation. `sharedUI/` holds th
 - NEVER add `Boolean` parameters that switch a composable between modes. Write one for each variant, and share their parts.
 - Pass only the values that a composable shows, and functions for its events. NEVER pass a `ViewModel` down to another composable.
 - Accept content as a `@Composable` function parameter when the caller decides what to show.
-- Take colors, text styles, and shapes from `MaterialTheme`. `ThirukkuralTheme` fills its colors from `sharedLogic/`, and `MaterialTheme.colorScheme.getStatusColor` returns the status colors that Material does not have. For the text styles in `SDD/design/DESIGN.md`, use `couplet`, or `coupletLarge` in a wide window, for each line of a couplet, `headlineSmall` for a title, `bodyLarge` for body, and `bodyMedium` for a caption, all from `MaterialTheme.typography`. Mark Tamil text with a `SpanStyle` that has its `localeList`, as `Couplet.kt` does, so that screen readers pick a Tamil voice. ALWAYS show a couplet with the `Couplet` composable. It is one `Text` with `autoSize` and without `softWrap`, which keeps the [two lines](../../../design/DESIGN.md#the-couplet) that every couplet must have.
+- Take colors, text styles, and shapes from `MaterialTheme`. `ThirukkuralTheme` fills its colors from `sharedLogic/`, and `MaterialTheme.colorScheme.getStatusColor` returns the status colors that Material does not have. For the text styles in `SDD/design/DESIGN.md`, use `couplet`, or `coupletLarge` in a wide window, for each line of a couplet, `headlineSmall` for a title, `bodyLarge` for body, and `bodyMedium` for a caption, all from `MaterialTheme.typography`. Mark the language of a couplet, its English letters, its chapter, and a meaning with `inLanguage`, so that screen readers pick the right voice. ALWAYS show a couplet with the `Couplet` composable. It is one `Text` with `autoSize` and without `softWrap`, which keeps the [two lines](../../../design/DESIGN.md#the-couplet) that every couplet must have.
 - Take every space and size from `Space`, such as `Space.Md.dp`. Material already makes its controls large enough to touch. Its shapes are `extraSmall` for `sm`, `small` for `md`, and the larger ones for `lg`.
 - Space the children of a `Column` or `Row` with `Arrangement.spacedBy`. It also leaves a space for a child that is hidden while it animates, so group such a child with the element that shows it.
 - Give `AnimatedVisibility` `enterTransition` and `exitTransition`, and every other animation `Motion.toSpec()`, as in `animateColorAsState(color, Motion.StateChange.toSpec())`. Without them, Compose uses its own timing.
-- Put the content of a screen in a `Surface`. It gives text the right color in the dark mode, which a background modifier does not.
+- Put the content of a screen in a `Scaffold` or `Surface`. It gives text the right color in the dark mode, which a background modifier does not.
 - Give an image or icon that has a meaning a `contentDescription` from the dictionaries, and a decorative one `null`. An icon beside its text is decorative.
 - To add an [icon](../../../design/DESIGN.md#icons), download its Android file from Google, and put it in `sharedUI/src/commonMain/composeResources/drawable/` under the name that it has there. Set `android:fillColor` to `#000000` and remove `android:tint`, because a reference to an Android color crashes the app.
 - Show it with `Icon(painterResource(Res.drawable.share_24px), …)`, which gives it the color of the text around it. NEVER add the `material-icons` libraries.
@@ -25,7 +25,7 @@ Every rule here follows the official Compose documentation. `sharedUI/` holds th
 - Use `rememberSaveable` for state that must survive when Android recreates the activity, such as text that the user typed.
 - Calculate what you can from existing state. NEVER keep a second copy of it in state.
 - Use a `ViewModel` when a screen loads or changes data, not for state that only the UI needs. Expose one `StateFlow` with the state of the screen, and change it only in functions of the `ViewModel`.
-- Create it with `viewModel { MyViewModel() }`. Without the function, it fails on iOS.
+- Create it where the app starts, with `viewModel { MyViewModel() }`. Without the function, it fails on iOS.
 - Collect a flow with `collectAsStateWithLifecycle()`.
 - Keep `kotlinx-coroutines-swing` in `desktopApp/`. Nothing in the code mentions it, but the coroutines of a `ViewModel` need it on desktop.
 
@@ -45,7 +45,7 @@ Every rule here follows the official Compose documentation. `sharedUI/` holds th
 
 - Show what the user needs to know while data loads, when there is none, and when loading fails.
 - Check that a screen works in a narrow phone window and a wide desktop window, with a mouse and keyboard too.
-- Put `verticalScroll` before `safeDrawingPadding`, and then the padding of the page, as `App.kt` does. The content then stays clear of the system bars, but scrolls behind them. NEVER use `safeContentPadding`, which adds the wide areas for system gestures to the sides.
+- Put a screen in a `Scaffold` with `WindowInsets.safeDrawing`, and `verticalScroll` before the padding that it returns, and then the padding of the page, as `KuralScreen.kt` does. The content then stays clear of the system bars, but scrolls behind them. NEVER use `safeContentPadding`, which adds the wide areas for system gestures to the sides.
 - Choose between a narrow and a wide layout with `BoxWithConstraints` around the whole screen and `Space.WideWindow`, and pass the result down, such as a text style.
 
 ## Performance
@@ -54,8 +54,9 @@ Measure first, in a release build. For a slowness that you saw, load `SDD/skills
 
 ## Tests
 
-Test what a screen shows and does in `sharedUI/src/jvmTest/`, with `runComposeUiTest` from `androidx.compose.ui.test.v2`, as `AppTest.kt` does. These tests run only on desktop. Android shows the same components, so they find most problems there too, but not those that only Android has, such as system bars or a recreated activity. Check those on an emulator. In `commonTest`, the tests would also run as Android host tests, which fail without Robolectric.
+Test what a screen shows and does in `sharedUI/src/jvmTest/`, with `runComposeUiTest` from `androidx.compose.ui.test.v2`, as `KuralAppTest.kt` does. These tests run only on desktop. Android shows the same components, so they find most problems there too, but not those that only Android has, such as system bars or a recreated activity. Check those on an emulator. In `commonTest`, the tests would also run as Android host tests, which fail without Robolectric.
 
+- Show `App` with a fake `Storage` to test what a reader does. It collects a flow, so set `Dispatchers.Main` first, as `KuralAppTest.kt` does.
 - Keep the content of a screen in an `internal` composable without `ThirukkuralTheme`, so that a test can show it in the light and the dark mode. Desktop tests cannot change the mode of the device.
 - Find elements by the text or description that users see, taken from the dictionaries. Use `testTag` only when there is neither.
 - Before checking that something is missing, check that the screen is shown.

@@ -6,7 +6,7 @@ The apps share as much Kotlin code as they can. Android, iOS, and desktop share 
 
 ```mermaid
 flowchart BT
-  logic["sharedLogic: Kotlin logic"] --> ui["sharedUI: Compose screens"]
+  logic["sharedLogic: Kotlin logic"] --> models["sharedViewModels: screen state"] --> ui["sharedUI: Compose screens"]
   ui --> android["androidApp"]
   ui --> ios["iosApp"]
   ui --> desktop["desktopApp"]
@@ -16,6 +16,7 @@ flowchart BT
 - **`sharedLogic`:** code with no user interface, built for Android, iOS, the JVM, and JavaScript.
 - **`sharedUI`:** screens in Compose Multiplatform, built for Android, iOS, and the JVM. It includes `sharedLogic`, so the apps depend on this module only.
 - **`androidApp`:** the Android app. Its activity shows the shared `App` screen.
+- **`sharedViewModels`:** the state of each screen, for Android, iOS, and the JVM.
 - **`iosApp`:** the iOS app, an Xcode project. A build step in Xcode runs Gradle, which turns `sharedUI` into the `SharedUI` framework. SwiftUI then shows the shared `App` screen.
 - **`desktopApp`:** the desktop app for macOS, Windows, and Linux. It opens a window with the shared `App` screen.
 - **`webApp`:** the web app, in TypeScript and React. Gradle does not build it. It imports the JavaScript library that Gradle makes from `sharedLogic`.
@@ -69,9 +70,9 @@ flowchart TD
   js --> web["webApp"]
 ```
 
-`Greeting.greet()` asks `getPlatform()` for the platform name, then asks `getDictionary()` for the hello text. The greeting code is the same on every platform. Only the name changes. All text that users see is in `sharedLogic/src/commonMain/kotlin/org/uyil/thirukkural/i18n/`. Apps call `getDictionary()`. If a language misses a string, the build fails.
+`Greeting.greet()` asks `getPlatform()` for the platform name, then asks `getDictionary()` for the hello text. The greeting code is the same on every platform. Only the name changes. All text that users see is in `sharedLogic/src/commonMain/i18n/`. Apps call `getDictionary()`. If a language misses a string, the build fails.
 
-Android, iOS, and desktop depend on `sharedUI`, and `sharedUI` depends on `sharedLogic`. The Compose `App` screen calls `getDictionary()` and `Greeting().greet()`. The web app has React screens, so it cannot use `sharedUI`. `pnpm build:shared` compiles `sharedLogic` to a JavaScript library, and `webApp/package.json` links to that library. Only declarations marked `@JsExport` are visible to JavaScript, such as `Greeting`, `getDictionary`, `getColor`, and `TextRole`. `Platform` stays a Kotlin API. The web still gets the browser name, because `Greeting.greet()` uses it internally.
+Android, iOS, and desktop depend on `sharedUI`, and `sharedUI` depends on `sharedLogic` through `sharedViewModels`. The Compose `App` screen takes its texts from `getDictionary()` and its state from `KuralViewModel`. The web app has React screens, so it cannot use `sharedUI`. `pnpm build:shared` compiles `sharedLogic` to a JavaScript library, and `webApp/package.json` links to that library. Only declarations marked `@JsExport` are visible to JavaScript, such as `Greeting`, `getDictionary`, `getColor`, and `TextRole`. `Platform` stays a Kotlin API. The web still gets the browser name, because `Greeting.greet()` uses it internally.
 
 To see what the web app can import, run `pnpm build:shared` and read `sharedLogic/build/dist/js/developmentLibrary/sharedLogic.d.mts`. [Development Guide](Development-Guide#use-shared-code-in-the-web-app) says how to export more of the Kotlin code.
 
@@ -125,6 +126,8 @@ Spaces and sizes come from `Space.kt`, and corner sizes from `Corner.kt`, both i
 
 From a window width of 840 on, every app shows the couplet in the larger `CoupletLarge` style. `Space.WideWindow` holds that width.
 
+The couplets, their spelling in English letters, and their explanations are JSON files in `sharedLogic/src/commonMain/texts/`. To correct a text, find it by the number of its couplet, edit it, and build. Gradle turns the files into Kotlin lists in the `generateTexts` task, so the apps read no files, and the build stops if a text is missing.
+
 A couplet always has two lines, with four words in the first and three in the second. `Kural` refuses any other text, and when a window is too narrow, every app makes the text smaller instead of wrapping it.
 
 ## Motion
@@ -137,12 +140,13 @@ Durations and easings come from `Motion.kt` in `sharedLogic/src/commonMain/kotli
 | --------------------------- | -------------------------------------------------- |
 | `sharedLogic/`              | Shared logic                                       |
 | `sharedUI/`                 | Shared screens                                     |
+| `sharedViewModels/`         | State of the shared screens                        |
 | `androidApp/`               | Android app                                        |
 | `iosApp/`                   | iOS app                                            |
 | `desktopApp/`               | Desktop app                                        |
 | `webApp/`                   | Web app                                            |
 | `gradle/libs.versions.toml` | Versions of the Kotlin and Android dependencies    |
-| `gradle/build-logic/`       | The `strict-kotlin` plugin for the Kotlin checks   |
+| `gradle/build-logic/`       | The `strict-kotlin` plugin, and our Gradle tasks   |
 | `gradle/wrapper/`           | The Gradle version the project uses                |
 | `config/detekt/detekt.yml`  | Configuration of detekt, ktlint, and Compose rules |
 | `.swift-format`             | Configuration of swift format                      |
@@ -157,12 +161,12 @@ Durations and easings come from `Motion.kt` in `sharedLogic/src/commonMain/kotli
 
 ## Checks
 
-| When                                          | What runs                                                                                              | Configuration                        |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------ |
-| Before each commit                            | `pnpm lint`, `pnpm check:types`, `pnpm test:scripts`, the web unit tests, and the desktop Kotlin tests | `.githooks/pre-commit`               |
-| When you start it, and on each push to `main` | The same commands, `pnpm build`, the web and Kotlin tests, and a build of the iOS app                  | `.github/workflows/ci.yml`           |
-| On each pull request                          | The **Testing** box in its description is ticked                                                       | `.github/workflows/pull-request.yml` |
-| When `wiki/` changes on `main`                | This wiki is published                                                                                 | `.github/workflows/publish-wiki.yml` |
+| When                                          | What runs                                                                                                              | Configuration                        |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| Before each commit                            | `pnpm lint`, `pnpm check:types`, `pnpm test:scripts`, the web unit tests, and the build logic and desktop Kotlin tests | `.githooks/pre-commit`               |
+| When you start it, and on each push to `main` | The same commands, `pnpm build`, the web and Kotlin tests, and a build of the iOS app                                  | `.github/workflows/ci.yml`           |
+| On each pull request                          | The **Testing** box in its description is ticked                                                                       | `.github/workflows/pull-request.yml` |
+| When `wiki/` changes on `main`                | This wiki is published                                                                                                 | `.github/workflows/publish-wiki.yml` |
 
 | Tool              | Checks                                                    | Configuration                          |
 | ----------------- | --------------------------------------------------------- | -------------------------------------- |
@@ -180,7 +184,7 @@ Durations and easings come from `Motion.kt` in `sharedLogic/src/commonMain/kotli
 | Swift compiler    | Warnings, which are errors                                | `iosApp/Configuration/Config.xcconfig` |
 | SDD check         | The agent rules, skills, and this wiki                    | `scripts/check-sdd.ts`                 |
 
-No check builds the Android and desktop apps yet, and the check before each commit runs only the web unit tests and the desktop Kotlin tests, so [run them yourself](Development-Guide#run-the-tests) before you open a pull request.
+No check builds the Android and desktop apps yet, and the check before each commit runs only the web unit tests and the build logic and desktop Kotlin tests, so [run them yourself](Development-Guide#run-the-tests) before you open a pull request.
 
 ## Kotlin checks
 
@@ -190,7 +194,7 @@ Gradle reads `settings.gradle.kts` first. That file includes `gradle/build-logic
 flowchart TD
   settings["settings.gradle.kts"] --> includeBuild["includeBuild gradle/build-logic"]
   includeBuild --> plugin["strict-kotlin"]
-  plugin --> modules["Root project, androidApp, desktopApp, sharedLogic, sharedUI"]
+  plugin --> modules["Root project, androidApp, desktopApp, sharedLogic, sharedViewModels, sharedUI"]
   plugin --> compiler["Kotlin compiler: warnings are errors"]
   plugin --> detekt["detekt, ktlint, and Compose rules"]
   detekt --> detektConfig["config/detekt/detekt.yml"]
@@ -203,7 +207,7 @@ flowchart TD
 
 - `pnpm lint` runs `lintKotlin` in every module that applies the plugin, then Android Lint on `androidApp`.
 - `pnpm check:types` runs `compileAllKotlin`, which compiles every Kotlin target with those compiler options.
-- `sharedLogic` and `sharedUI` also turn on explicit API mode in their own `build.gradle.kts` files. That setting is outside the plugin.
+- `sharedLogic`, `sharedViewModels`, and `sharedUI` also turn on explicit API mode in their own `build.gradle.kts` files. That setting is outside the plugin.
 
 ## Swift checks
 

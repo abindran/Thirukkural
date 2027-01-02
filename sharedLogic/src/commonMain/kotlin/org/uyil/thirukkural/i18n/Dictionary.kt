@@ -2,9 +2,9 @@ package org.uyil.thirukkural.i18n
 
 import kotlin.js.JsExport
 
-/** Every text that users see. Each language implements it, so a missing translation does not compile. */
+/** Every text that users see, which each language has in its JSON file. */
 @JsExport
-public interface Dictionary {
+public interface Dictionary : KuralDictionary {
     /** The name of the app. */
     public val appName: String
 
@@ -17,15 +17,12 @@ public interface Dictionary {
     /** Greets [name], which is the name of a platform or browser. */
     public fun greetingHello(name: String): String
 
-    /** Shows a [greeting] in the apps built with Compose. */
-    public fun greetingFromCompose(greeting: String): String
-
     /** Shows a [greeting] in the app built with React. */
     public fun greetingFromReact(greeting: String): String
 }
 
+private val dictionaries = Language.entries.associateWith { TextDictionary(translations.getValue(it.code)) }
+
 /** Returns the texts of [language]. */
 @JsExport
-public fun getDictionary(language: Language = Language.English): Dictionary = when (language) {
-    Language.English -> EnglishDictionary
-}
+public fun getDictionary(language: Language = Language.English): Dictionary = dictionaries.getValue(language)

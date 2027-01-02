@@ -1,6 +1,6 @@
 # Kotlin Multiplatform
 
-Every rule here follows the official Kotlin documentation. `sharedLogic/` runs on Android, iOS, the JVM, and JavaScript, and `sharedUI/` on the first three.
+Every rule here follows the official Kotlin documentation. `sharedLogic/` runs on Android, iOS, the JVM, and JavaScript, and `sharedViewModels/` and `sharedUI/` on the first three.
 
 ## Where code goes
 
@@ -15,9 +15,10 @@ The apps share their logic and design values, not every screen:
 
 - Put logic in `sharedLogic/`, and only what starts an app or needs its platform in `androidApp/` and `desktopApp/`.
 - Put every rule about the content or the user's data in `sharedLogic/`, such as how search or favorites work. A `ViewModel` only turns it into the state of a screen. The web app has no `ViewModel`, so a rule in one would have to be written again in React.
-- NEVER put a `ViewModel` in `sharedLogic/` or `sharedUI/`. Create the module `sharedViewModels` with the first one, for Android, iOS, and the JVM, so that SwiftUI screens do not depend on Compose screens.
+- Put every `ViewModel` and the state of its screen in `sharedViewModels/`, NEVER in `sharedLogic/` or `sharedUI/`, so that SwiftUI screens do not depend on Compose screens.
+- Save what a reader chose through `Storage` in `sharedLogic/`, which each platform keeps in its own way. The web has none yet. A storage that fails MUST return `null` instead of throwing, so that people can still read.
 - Share design values that several apps need, such as colors, from `sharedLogic/`. Each app builds its own components from them.
-- ALWAYS ask the user before showing a Compose screen in the iOS app. It is an exception for a screen that is costly to build twice. The `App` screen from the project template is still one: replace it with the first SwiftUI screen, and add no others like it.
+- ALWAYS ask the user before showing a Compose screen in the iOS app. It is an exception for a screen that is costly to build twice. The `App` screen is still one: replace it with the first SwiftUI screen, and add no others like it.
 - Write code in `commonMain` first. Move to a platform source set only the smallest part that needs a platform API.
 - NEVER import `java.*`, `javax.*`, `android.*`, or `platform.*` in `commonMain`.
 - When two targets need the same platform code, use the source set that they already share, such as `iosMain`, instead of copying it.

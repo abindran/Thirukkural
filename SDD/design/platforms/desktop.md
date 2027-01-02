@@ -2,7 +2,7 @@
 
 These rules are for macOS, Windows, and Linux. They add to the [shared design](../DESIGN.md) and win where the two differ. The look is Material, as on [Android](android.md): the same components, the same calm motion, and only our colors. What makes the app feel at home on a computer is how it behaves.
 
-The app has only a plain window now. Follow each rule when you build the part that it describes.
+The app has only a plain window with a menu bar now, on Windows and Linux too. Follow each rule when you build the part that it describes.
 
 ## Window
 
@@ -14,7 +14,7 @@ The app has only a plain window now. Follow each rule when you build the part th
 ## Commands
 
 - Put every command in a menu: in the menu bar at the top of the screen on macOS, and behind one menu button in the window on Windows and Linux.
-- Give common commands the shortcut that people know, such as copy, find, settings, and close, with ⌘ on macOS and Ctrl elsewhere. NEVER give a known shortcut another meaning. The next and the previous couplet have a key too.
+- Give common commands the shortcut that people know, such as copy, find, settings, and close, with ⌘ on macOS and Ctrl elsewhere. NEVER give a known shortcut another meaning. The right arrow key goes to the next couplet, and the left one to the previous.
 - Offer copy and a few other fitting actions on a right click. Each of them MUST also be available elsewhere.
 
 ## Controls

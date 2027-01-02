@@ -1,6 +1,6 @@
 ---
 name: kotlin-development
-description: Defines how to write Kotlin and Compose code and Android resources that pass the strict compiler, detekt, ktlint, and Android Lint checks of this repository. ALWAYS load before creating, editing, reviewing, or debugging files under androidApp/, desktopApp/, sharedLogic/, sharedUI/, or gradle/, before fixing a Kotlin compiler, detekt, ktlint, or Android Lint problem, and before changing their config.
+description: Defines how to write Kotlin and Compose code and Android resources that pass the strict compiler, detekt, ktlint, and Android Lint checks of this repository. ALWAYS load before creating, editing, reviewing, or debugging files under androidApp/, desktopApp/, sharedLogic/, sharedViewModels/, sharedUI/, or gradle/, before fixing a Kotlin compiler, detekt, ktlint, or Android Lint problem, and before changing their config.
 ---
 
 ## References
@@ -18,7 +18,7 @@ description: Defines how to write Kotlin and Compose code and Android resources 
 
 ## What checks what
 
-The `strict-kotlin` plugin in `gradle/build-logic/` sets up every module. A new module must apply it.
+The `strict-kotlin` plugin in `gradle/build-logic/` sets up every module. A new module must apply it. That folder also holds the Gradle tasks of this project, whose tests `:build-logic:test` runs. Keep it on JDK 21, as `gradle/gradle-daemon-jvm.properties` does for Gradle, because an editor may build it with another JDK into the same folder. If a build fails because files in its `build/` folder are missing, an editor was building at the same time. Run the build again.
 
 - **Compiler:** every warning is an error, for every target. Extra warnings and the check for unused return values are on. `pnpm check:types` compiles all targets.
 - **detekt:** every rule is on, including ktlint for formatting and compose-rules for Compose. `config/detekt/detekt.yml` holds the only exceptions. Rules that need types run only for Android and desktop code, so review code in `iosMain` and `jsMain` more closely. The compiler errors that it mentions for `sharedLogic` and `sharedUI` come from `expect` and `actual` declarations, which it reads as one module. They are harmless.
@@ -26,7 +26,7 @@ The `strict-kotlin` plugin in `gradle/build-logic/` sets up every module. A new 
 
 ## Kotlin
 
-- `sharedLogic/` and `sharedUI/` use the explicit API mode. Write `public` and the type on every public declaration, and make everything else `internal` or `private`.
+- `sharedLogic/`, `sharedViewModels/`, and `sharedUI/` use the explicit API mode. Write `public` and the type on every public declaration, and make everything else `internal` or `private`.
 - Keep the class behind an `actual` function `private`.
 - Use a function result, or assign it to `_` if ignoring it is right.
 - Import each name. NEVER use a wildcard import.

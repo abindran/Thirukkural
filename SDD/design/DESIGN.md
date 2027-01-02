@@ -130,7 +130,7 @@ A couplet MUST always be shown in its official form: two lines, with four words 
 - `Kural` in `sharedLogic/` refuses a text with other numbers of words. NEVER loosen that check to make a text pass. Correct the text instead.
 - Every screen that shows a couplet needs a test that it keeps its two lines in a narrow window and with large text.
 
-- People MUST be able to select and copy a couplet, and the copy keeps its two lines. The Compose screens do not allow this yet.
+- People MUST be able to select and copy a couplet, and the copy keeps its two lines.
 
 This is about the Tamil text. An explanation or translation MUST be selectable too, but it wraps like any other text.
 
@@ -173,7 +173,7 @@ Couplets and titles use [Tiro Tamil](https://fonts.google.com/specimen/Tiro+Tami
 | --- | --- |
 | `couplet`, `couplet-large` | A couplet, in a narrow window and in one that is at least `wide-window` wide |
 | `title` | The name of a chapter or section, in any language |
-| `body` | Explanations and most other text |
+| `body` | Explanations, a couplet in English letters, and most other text |
 | `caption` | Supporting text, such as the number of a couplet |
 
 - One `px` above is 1 `sp` on Android and desktop, 1 point on iOS, and 1/16 `rem` on the web. Every style MUST grow with the text size that the user set, also where the font is our own. Only a couplet stops growing when its lines fill the width, as [The couplet](#the-couplet) says. Compose has two limits: on iOS it stops at 1.8 times the normal size, and on desktop it ignores the setting.
@@ -273,7 +273,7 @@ These rules are for the text of the apps in every language, not for couplets and
 - NEVER mix "my" and "your" for the same person in one sentence.
 - In an error, say what happened and how to fix it, without blaming the reader.
 
-The greeting of the project template does not follow these rules. It goes away with the first real screen.
+The greeting of the project template, which only the web app still has, does not follow these rules. It goes away with the first real screen there.
 
 ## Components
 
