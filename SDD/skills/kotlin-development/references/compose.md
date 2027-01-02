@@ -1,6 +1,6 @@
 # Compose Multiplatform
 
-Every rule here follows the official Compose documentation. `sharedUI/` shows the same screens on Android, iOS, and desktop. Before using an API from the Android documentation, check that Compose Multiplatform has it in `commonMain` in the version in `gradle/libs.versions.toml`.
+Every rule here follows the official Compose documentation. `sharedUI/` holds the screens of the Android and desktop apps. [Where code goes](multiplatform.md#where-code-goes) says what iOS uses instead. Before using an API from the Android documentation, check that Compose Multiplatform has it in `commonMain` in the version in `gradle/libs.versions.toml`.
 
 ## Composables
 
@@ -10,7 +10,8 @@ Every rule here follows the official Compose documentation. `sharedUI/` shows th
 - NEVER add `Boolean` parameters that switch a composable between modes. Write one for each variant, and share their parts.
 - Pass only the values that a composable shows, and functions for its events. NEVER pass a `ViewModel` down to another composable.
 - Accept content as a `@Composable` function parameter when the caller decides what to show.
-- Take colors, text styles, and shapes from `MaterialTheme`.
+- Take colors, text styles, and shapes from `MaterialTheme`. `ThirukkuralTheme` fills its colors from `sharedLogic/`, and `MaterialTheme.colorScheme.getStatusColor` returns the status colors that Material does not have.
+- Put the content of a screen in a `Surface`. It gives text the right color in the dark mode, which a background modifier does not.
 - Give an image or icon that has a meaning a `contentDescription` from the dictionaries, and a decorative one `null`.
 
 ## State
@@ -45,9 +46,18 @@ Every rule here follows the official Compose documentation. `sharedUI/` shows th
 
 Measure first, in a release build. For a slowness that you saw, load `SDD/skills/thirdparty/jetpack-compose-performance/SKILL.md`. Its advice on recomposition and state works on every platform, but R8 and baseline profiles are only for Android.
 
+## Tests
+
+Test what a screen shows and does in `sharedUI/src/jvmTest/`, with `runComposeUiTest` from `androidx.compose.ui.test.v2`, as `AppTest.kt` does. These tests run only on desktop, which covers Android too, because both use the same components. In `commonTest`, they would also run as Android host tests, which fail without Robolectric.
+
+- Keep the content of a screen in an `internal` composable without `ThirukkuralTheme`, so that a test can show it in the light and the dark mode. Desktop tests cannot change the mode of the device.
+- Find elements by the text or description that users see, taken from the dictionaries. Use `testTag` only when there is neither.
+- Before checking that something is missing, check that the screen is shown.
+- Test logic and colors without a screen. NEVER compare screenshots, because they differ between computers.
+
 ## Check a screen
 
-With the `compose-hot-reload` MCP server, look at a changed screen in the desktop app instead of guessing. It shows only the desktop version, so check Android and iOS separately when a change affects them.
+With the `compose-hot-reload` MCP server, look at a changed screen in the desktop app instead of guessing. It shows only the desktop version, so check Android separately, and iOS too if it shows that screen.
 
 1. Call `status`. If an app that you did not start is connected, ask the user before you click, reload, or restart it.
 2. If none is connected, run `./gradlew :desktopApp:hotRunAsync`, and call `status` until it is.

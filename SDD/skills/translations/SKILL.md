@@ -33,7 +33,7 @@ The kurals and their explanations are content, not interface text. NEVER put the
 
 `pnpm lint` runs both checks for hardcoded text:
 
-- **Kotlin and Swift:** the `i18n-app-check` in `scripts/i18n-app-check.ts`, which `pnpm check:i18n-app` runs alone. It reports every string that has a letter, even one that users never see, such as an error message or a property name. It skips only tests and the dictionaries.
+- **Kotlin and Swift:** the `i18n-app-check` in `scripts/i18n-app-check.ts`, which `pnpm check:i18n-app` runs alone. It reports every string that has a letter, except a hex color such as `#874d00`, even one that users never see, such as an error message or a property name. It skips only tests and the dictionaries.
 - **Web:** the `i18n-check` ESLint rule in `scripts/i18n-check.ts` covers `webApp/src/`. It ignores `Error` messages, and can miss a single lowercase word in plain code.
 
 Neither reads XML, `.plist`, or HTML files.

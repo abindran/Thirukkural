@@ -10,7 +10,7 @@ These steps are for macOS and need [Homebrew](https://brew.sh).
 | [Xcode](https://developer.apple.com/xcode/)            | The iOS app                                                        |
 | A JDK                                                  | Running Gradle from a terminal                                     |
 | fnm and pnpm                                           | The web app, and the check that runs before each commit            |
-| [Chrome](https://www.google.com/chrome/)               | The web tests                                                      |
+| [Chrome](https://www.google.com/chrome/)               | The Kotlin web tests                                               |
 
 Gradle runs on JDK 21 and downloads it if it is missing, but it needs some JDK to start. To install the same one:
 
@@ -42,6 +42,12 @@ pnpm install
 
 fnm reads the Node.js version from `.node-version`. `pnpm install` also turns on the pre-commit hook. Do not use npm or yarn to install packages here, because they ignore the pnpm lockfile.
 
+Install the browser that the tests of the web app use. Run this again after Playwright is updated:
+
+```sh
+pnpm --filter webApp exec playwright install --only-shell chromium
+```
+
 Open the folder in Android Studio once. It finds the Android SDK and saves its location for Gradle.
 
 ## 3. Run an app
@@ -71,6 +77,7 @@ To run the iOS app on a real device, set `TEAM_ID` in `iosApp/Configuration/Conf
 | `pnpm check:sdd`    | Checks only the agent rules, the skills, and this wiki                                             |
 | `pnpm test`         | Runs all the tests                                                                                 |
 | `pnpm test:scripts` | Tests only the project scripts                                                                     |
+| `pnpm test:web`     | Tests only the web app                                                                             |
 | `pnpm test:kotlin`  | Tests only the Kotlin code, on every platform                                                      |
 
 The [Development Guide](Development-Guide#run-the-tests) lists the commands that test one platform.

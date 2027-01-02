@@ -20,6 +20,19 @@ flowchart BT
 - **`desktopApp`:** the desktop app for macOS, Windows, and Linux. It opens a window with the shared `App` screen.
 - **`webApp`:** the web app, in TypeScript and React. Gradle does not build it. It imports the JavaScript library that Gradle makes from `sharedLogic`.
 
+## Where this is going
+
+The project still shows the one screen from its template. As real screens replace it, iOS gets its own screens in SwiftUI, so that it looks and behaves like other iPhone apps. Android and desktop keep sharing theirs.
+
+| App     | Screens                                             | Shared Kotlin        |
+| ------- | --------------------------------------------------- | -------------------- |
+| Android | Compose with Material 3                             | Logic and ViewModels |
+| Desktop | The same components, with layouts for large windows | Logic and ViewModels |
+| iOS     | SwiftUI, with a Compose screen only as an exception | Logic and ViewModels |
+| Web     | React                                               | Logic only           |
+
+A ViewModel holds the state of a screen. They will be in a module of their own, so the iOS app can use them without the Compose screens.
+
 ## Platform code
 
 Code in `commonMain` runs everywhere. When it needs something from the platform, it declares an `expect` function, and each platform provides the `actual` one. For example, `getPlatform()` returns the name of the system the app runs on.
@@ -31,6 +44,36 @@ Code in `commonMain` runs everywhere. When it needs something from the platform,
 | `iosMain`     | iOS                        |
 | `jvmMain`     | Desktop                    |
 | `jsMain`      | Web, in `sharedLogic` only |
+
+## sharedLogic
+
+`sharedLogic` holds the Kotlin logic that every app uses, with no screens. Most of that code is in `sharedLogic/src/commonMain/`, so it compiles for Android, iOS, the JVM, and JavaScript. When it needs a platform API, `commonMain` declares `expect`, and each platform source set provides `actual`. The platform classes stay private. Callers use `getPlatform()`.
+
+| Source set    | What `getPlatform().name` returns                          |
+| ------------- | ---------------------------------------------------------- |
+| `androidMain` | `Android` and the SDK version                              |
+| `iosMain`     | The iOS system name and version                            |
+| `jvmMain`     | `Java` and the JVM version                                 |
+| `jsMain`      | The browser name, or `Unknown` if the browser is not known |
+
+```mermaid
+flowchart TD
+  common["commonMain: Greeting, Dictionary, getPlatform"] --> android["androidMain"]
+  common --> ios["iosMain"]
+  common --> jvm["jvmMain"]
+  common --> js["jsMain"]
+  android --> sharedUI["sharedUI"]
+  ios --> sharedUI
+  jvm --> sharedUI
+  sharedUI --> nativeApps["androidApp, iosApp, desktopApp"]
+  js --> web["webApp"]
+```
+
+`Greeting.greet()` asks `getPlatform()` for the platform name, then asks `getDictionary()` for the hello text. The greeting code is the same on every platform. Only the name changes. All text that users see is in `sharedLogic/src/commonMain/kotlin/org/uyil/thirukkural/i18n/`. Apps call `getDictionary()`. If a language misses a string, the build fails.
+
+Android, iOS, and desktop depend on `sharedUI`, and `sharedUI` depends on `sharedLogic`. The Compose `App` screen calls `getDictionary()` and `Greeting().greet()`. The web app has React screens, so it cannot use `sharedUI`. `pnpm build:shared` compiles `sharedLogic` to a JavaScript library, and `webApp/package.json` links to that library. Only declarations marked `@JsExport` are visible to JavaScript, such as `Greeting`, `getDictionary`, and `getColor`. `Platform` stays a Kotlin API. The web still gets the browser name, because `Greeting.greet()` uses it internally.
+
+To see what the web app can import, run `pnpm build:shared` and read `sharedLogic/build/dist/js/developmentLibrary/sharedLogic.d.mts`. [Development Guide](Development-Guide#use-shared-code-in-the-web-app) says how to export more of the Kotlin code.
 
 ## Repository layout
 
@@ -58,28 +101,30 @@ Code in `commonMain` runs everywhere. When it needs something from the platform,
 
 ## Checks
 
-| When                                          | What runs                                                                     | Configuration                        |
-| --------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------ |
-| Before each commit                            | `pnpm lint`, `pnpm check:types`, and `pnpm test:scripts`                      | `.githooks/pre-commit`               |
-| When you start it, and on each push to `main` | The same commands, `pnpm build`, the Kotlin tests, and a build of the iOS app | `.github/workflows/ci.yml`           |
-| On each pull request                          | The **Testing** box in its description is ticked                              | `.github/workflows/pull-request.yml` |
-| When `wiki/` changes on `main`                | This wiki is published                                                        | `.github/workflows/publish-wiki.yml` |
+| When                                          | What runs                                                                             | Configuration                        |
+| --------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------ |
+| Before each commit                            | `pnpm lint`, `pnpm check:types`, and `pnpm test:scripts`                              | `.githooks/pre-commit`               |
+| When you start it, and on each push to `main` | The same commands, `pnpm build`, the web and Kotlin tests, and a build of the iOS app | `.github/workflows/ci.yml`           |
+| On each pull request                          | The **Testing** box in its description is ticked                                      | `.github/workflows/pull-request.yml` |
+| When `wiki/` changes on `main`                | This wiki is published                                                                | `.github/workflows/publish-wiki.yml` |
 
-| Tool              | Checks                                               | Configuration                          |
-| ----------------- | ---------------------------------------------------- | -------------------------------------- |
-| TypeScript        | Types, with the strictest options                    | `tsconfig.base.json`                   |
-| ESLint            | TypeScript, React, and accessibility                 | `eslint.config.ts`                     |
-| Prettier          | Formatting                                           | `.prettierrc.json`                     |
-| Stylelint         | SCSS                                                 | `.stylelintrc.json`                    |
-| detekt and ktlint | Kotlin and Compose, and the format of Kotlin         | `config/detekt/detekt.yml`             |
-| Android Lint      | The manifest, resources, and code of the Android app | `androidApp/build.gradle.kts`          |
-| Kotlin compiler   | Warnings, which are errors                           | `gradle/build-logic/`                  |
-| swift format      | The format of Swift                                  | `.swift-format`                        |
-| SwiftLint         | Swift, and unused code in it                         | `.swiftlint.yml`                       |
-| Swift compiler    | Warnings, which are errors                           | `iosApp/Configuration/Config.xcconfig` |
-| SDD check         | The agent rules, skills, and this wiki               | `scripts/check-sdd.ts`                 |
+| Tool              | Checks                                                    | Configuration                          |
+| ----------------- | --------------------------------------------------------- | -------------------------------------- |
+| TypeScript        | Types, with the strictest options                         | `tsconfig.base.json`                   |
+| ESLint            | TypeScript, React, and accessibility                      | `eslint.config.ts`                     |
+| Prettier          | Formatting                                                | `.prettierrc.json`                     |
+| Stylelint         | SCSS                                                      | `.stylelintrc.json`                    |
+| detekt and ktlint | Kotlin and Compose, and the format of Kotlin              | `config/detekt/detekt.yml`             |
+| Vitest            | The functions of the web app, with coverage limits        | `webApp/vitest.config.ts`              |
+| Playwright        | The built web app in a browser, at desktop and phone size | `webApp/playwright.config.ts`          |
+| Android Lint      | The manifest, resources, and code of the Android app      | `androidApp/build.gradle.kts`          |
+| Kotlin compiler   | Warnings, which are errors                                | `gradle/build-logic/`                  |
+| swift format      | The format of Swift                                       | `.swift-format`                        |
+| SwiftLint         | Swift, and unused code in it                              | `.swiftlint.yml`                       |
+| Swift compiler    | Warnings, which are errors                                | `iosApp/Configuration/Config.xcconfig` |
+| SDD check         | The agent rules, skills, and this wiki                    | `scripts/check-sdd.ts`                 |
 
-No check builds the Android and desktop apps yet, and the check before each commit does not run the Kotlin tests, so [run them yourself](Development-Guide#run-the-tests) before you open a pull request.
+No check builds the Android and desktop apps yet, and the check before each commit does not run the web or Kotlin tests, so [run them yourself](Development-Guide#run-the-tests) before you open a pull request.
 
 ## Kotlin checks
 

@@ -56,6 +56,10 @@ To add a skill, create `SDD/skills/<skill-name>/SKILL.md` in the [Agent Skills f
 
 A skill from another project goes in `SDD/skills/thirdparty/<skill-name>/` instead, with its license. NEVER edit it, and record its origin in `SDD/skills/thirdparty/SOURCES.md`. `scripts/check-sdd.ts` skips the commands and paths it mentions, but still checks its header. If any other file in `SDD/` mentions a path that is only an example, add it to `examplePaths` in that script.
 
+## Design
+
+`SDD/design/DESIGN.md` owns how the apps look. Read it before choosing a color, or changing a style, component, or screen in any app.
+
 ## MCP servers
 
 `.mcp.json` configures the servers for Claude Code, and `.cursor/mcp.json` for Cursor. ALWAYS change both together, and NEVER put a key or token in them. `pnpm test:scripts` checks that both have the same servers, apart from the `type` and the project paths, which differ between the editors.
@@ -65,10 +69,10 @@ A skill from another project goes in `SDD/skills/thirdparty/<skill-name>/` inste
 
 ## Verify
 
-- Run `pnpm lint` after every change. It checks the formatting, the TypeScript, Kotlin, and, on macOS, Swift code, the Android resources, the styles, and hardcoded text in the apps. In `SDD/`, it finds invalid commands, paths, and skill headers, and skills that are not listed above or not linked. Problems in `wiki/` are only warnings. `pnpm lint:fix` fixes what it can first, and `pnpm check:sdd` runs only the checks of `SDD/` and `wiki/`.
-- After changing TypeScript or Kotlin, also run `pnpm check:types`. After changing `webApp/`, also run `pnpm build`.
+- Run `pnpm lint` after every change. It checks the formatting, the TypeScript, Kotlin, and, on macOS, Swift code, the Android resources, the styles, and hardcoded text in the apps. In `SDD/`, it finds invalid commands, paths, and skill headers, skills that are not listed above or not linked, and colors in the design file or the Android launch screen that differ from the code. Problems in `wiki/` are only warnings. `pnpm lint:fix` fixes what it can first, and `pnpm check:sdd` runs only the checks of `SDD/` and `wiki/`.
+- After changing TypeScript or Kotlin, also run `pnpm check:types`. After changing `webApp/`, or something that it uses from `sharedLogic/`, also run `pnpm build` and `pnpm test:web`.
 - After changing `iosApp/`, or something that it uses from `sharedUI/`, also run `pnpm check:swift` on macOS.
 - After changing `SDD/scripts/`, `scripts/`, or an MCP config, also run `pnpm test:scripts`.
-- After changing Kotlin or Gradle files, also run `pnpm test:kotlin`. `pnpm test` runs both sets of tests.
+- After changing Kotlin or Gradle files, also run `pnpm test:kotlin`. `pnpm test` runs all the tests.
 
-The `.githooks/pre-commit` hook runs only `pnpm lint`, `pnpm check:types`, and `pnpm test:scripts`. The CI workflow in `.github/workflows/ci.yml` also runs `pnpm build`, the Kotlin tests, and `pnpm check:swift`, but only after a merge to `main` or when someone starts it, not on pull requests. So the checks that you run yourself are the only ones before a merge.
+The `.githooks/pre-commit` hook runs only `pnpm lint`, `pnpm check:types`, and `pnpm test:scripts`. The CI workflow in `.github/workflows/ci.yml` also runs `pnpm build`, the web and Kotlin tests, and `pnpm check:swift`, but only after a merge to `main` or when someone starts it, not on pull requests. So the checks that you run yourself are the only ones before a merge.

@@ -15,6 +15,9 @@ export const exclusionText = 'No I18N';
 /** Whether the text has a letter of any script. */
 export const hasLetter = (text: string): boolean => /\p{L}/u.test(text);
 
+/** Whether the text is a hex color with six digits, such as `#874d00`. */
+export const isHexColor = (text: string): boolean => /^#[\da-f]{6}$/i.test(text);
+
 /** Whether the text reads like a word or sentence for people, not like an identifier. */
 export const looksLikeProse = (text: string): boolean => /^\s*\p{Lu}\p{Ll}/u.test(text) || /\p{L}\s+\p{L}/u.test(text);
 

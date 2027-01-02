@@ -5,7 +5,11 @@
   "type": "module",
   "scripts": {
     "build": "tsc && vite build",
-    "start": "vite"
+    "start": "vite",
+    "test": "vitest run --coverage && playwright test",
+    "test:unit": "vitest run",
+    "test:browser": "playwright test",
+    "test:watch": "vitest"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -13,12 +17,15 @@
     "sharedLogic": "link:../sharedLogic/build/dist/js/developmentLibrary"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.0",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^4.0.0",
+    "@vitest/coverage-v8": "^5.1.2",
     "sass": "^1.109.0",
     "typescript": "~6.0.3",
-    "vite": "^7.1.6"
+    "vite": "^7.1.6",
+    "vitest": "^5.1.2"
   }
 }

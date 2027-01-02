@@ -3,12 +3,12 @@ import { test } from 'node:test';
 import { checkI18nApp, type AppLanguage } from '../i18n-app-check.ts';
 
 const reported: Record<AppLanguage, string[]> = {
-  kotlin: ['Text("Click me!")', 'Text("hello")', 'Text("""hello""")', 'Text("$count items")', `Text("\${count} items")`, `Text("\${list.map { it }} items")`, 'val quote = \'"\'; val name = "Hello"', 'Text("வணக்கம்")', 'Text("\\"hi\\"")', 'Text("\\u0041")', 'getProperty("java.version")', 'error("Something failed")', '@Preview(name = "Dark mode")'],
+  kotlin: ['Text("Click me!")', 'Text("hello")', 'Text("""hello""")', 'Text("$count items")', `Text("\${count} items")`, `Text("\${list.map { it }} items")`, 'val quote = \'"\'; val name = "Hello"', 'Text("வணக்கம்")', 'Text("\\"hi\\"")', 'Text("\\u0041")', 'getProperty("java.version")', 'error("Something failed")', '@Preview(name = "Dark mode")', 'Text("#added")', 'Text("#fbf7f0 page")'],
   swift: ['Text("hello")', 'Text("\\(count) items")', 'Text("\\(add(1, 2)) items")', 'let message = """\n  Hello there\n  """', 'Image(systemName: "star")', 'fatalError("Something failed")'],
 };
 
 const accepted: Record<AppLanguage, string[]> = {
-  kotlin: ['Text(dictionary.greetingButton)', 'Text("42")', 'Text("")', 'Text("\\n")', `Text("$name: \${other.text}")`, "val letter = 'a'", '// Text("Hello there")', '/* Text("Hello") /* nested */ Text("Hello") */', 'val brand = "Android" // No I18N', 'val brand = "Android" /* No I18N */', '// No I18N\nval brand = "Android"', `val version = "Java \${getProperty("java.version")}" // No I18N`],
+  kotlin: ['val page = "#fbf7f0"', 'Text(dictionary.greetingButton)', 'Text("42")', 'Text("")', 'Text("\\n")', `Text("$name: \${other.text}")`, "val letter = 'a'", '// Text("Hello there")', '/* Text("Hello") /* nested */ Text("Hello") */', 'val brand = "Android" // No I18N', 'val brand = "Android" /* No I18N */', '// No I18N\nval brand = "Android"', `val version = "Java \${getProperty("java.version")}" // No I18N`],
   swift: ['Text(dictionary.greetingButton)', 'Text("\\(name): \\(value)")', 'let brand = "Android" // No I18N', '/// Shows "Hello there".'],
 };
 

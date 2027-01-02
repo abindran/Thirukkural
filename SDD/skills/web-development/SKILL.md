@@ -6,12 +6,12 @@ description: Defines how to write TypeScript, React, and SCSS that stay simple a
 ## Workflow
 
 1. Make the change.
-2. Run `pnpm lint:fix`, which formats and lints, then `pnpm check:types`. After changing `webApp/`, also run `pnpm build`, and after changing scripts, `pnpm test:scripts`. Fix what they report and rerun until all pass.
+2. Run `pnpm lint:fix`, which formats and lints, then `pnpm check:types`. After changing `webApp/`, also run `pnpm build` and `pnpm test:web`, and after changing scripts, `pnpm test:scripts`. Fix what they report and rerun until all pass.
 3. For a visible change, check the page on the dev server, which `pnpm start` runs at port 8080. Run it in the background, and stop it when the task is done, but only if you started it.
 
 ## TypeScript
 
-`tsconfig.base.json` holds the compiler options that every project shares. `tsconfig.json` covers the scripts and the root config files, `webApp/tsconfig.json` the code that runs in the browser, and `webApp/tsconfig.node.json` the Vite config. NEVER add Node.js types to the browser code.
+`tsconfig.base.json` holds the compiler options that every project shares. `tsconfig.json` covers the scripts and the root config files, `webApp/tsconfig.json` the code that runs in the browser, `webApp/tsconfig.node.json` the config files of Vite, Vitest, and Playwright, and `webApp/tests/tsconfig.json` the tests. NEVER add Node.js types to the browser code.
 
 The strict checks that most often need different code:
 
@@ -20,7 +20,11 @@ The strict checks that most often need different code:
 - Every function except an inline callback needs an explicit return type. A component returns `ReactElement`.
 - `enum`, `namespace`, and constructor parameter properties are errors. Use an `as const` object or a union type instead of an `enum`.
 
-Put the tests of `scripts/` in `scripts/tests/`, and those of `SDD/scripts/` beside the script. `pnpm test:scripts` runs no others.
+## Tests
+
+Before writing or changing a test of the web app, read [references/tests.md](references/tests.md).
+
+The scripts use the test runner of Node.js instead. Put the tests of `scripts/` in `scripts/tests/`, and those of `SDD/scripts/` beside the script. `pnpm test:scripts` runs no others.
 
 ## React
 
@@ -34,12 +38,17 @@ The types of `sharedLogic` exist only after Gradle generates them, so `pnpm lint
 
 - Put the styles of a component in an `.scss` file beside it, and import that file in the component. Global styles go in `webApp/src/styles/global.scss`, which `webApp/index.html` loads, so that they apply before the scripts run.
 - Load shared variables and mixins with `@use`, never `@import`.
-- Use `rem`, `em`, or `%` for font sizes, no unit for line heights, kebab-case for classes and animations, and numbers for font weights. Write colors as hex values, never names.
+- Use `rem`, `em`, or `%` for font sizes, no unit for line heights, kebab-case for classes and animations, and numbers for font weights. Take every color from a CSS variable such as `var(--color-primary)`, whose name ends with the token in `SDD/design/DESIGN.md`. `webApp/src/styles/applyColors.ts` sets them from `sharedLogic` before the app is drawn, and again when the device changes between light and dark.
 - Write class names in full instead of `&-suffix`, and nest at most 3 levels.
-- An animation name that TypeScript compares, such as `fade-out` in `webApp/src/components/Greeting/Greeting.tsx`, must match the SCSS file. No check catches a difference, so change both together.
+- An animation name that TypeScript compares, such as `fade-out` in `webApp/src/components/Greeting/Greeting.tsx`, must match the SCSS file. Only a browser test catches a difference, so write one for each such animation, as `webApp/tests/browser/greeting.test.ts` does.
+
+## Older browsers
+
+The app supports the browsers in `build.target` in `webApp/vite.config.ts`, from late 2020 on. Vite converts newer syntax for them, but not newer functions or CSS. Before using one, check that every browser there has it. `.stylelintrc.json` forbids the CSS color functions that they lack. Ask the user before raising the versions.
 
 ## Dependencies
 
+- Pin the exact version of `@playwright/test`, because each version needs its own browser.
 - Pin the pnpm version in `devEngines` in `package.json`, never in `packageManager`. Gradle runs Yarn for the Kotlin code, and Yarn refuses to run under a `packageManager` field that names pnpm. Cached Gradle output hides that failure, so test such a change in a fresh clone.
 - Keep `typescript` on 6.0 until `typescript-eslint` lists a newer version in its peer dependencies. Keep it the same in both `package.json` and `webApp/package.json`.
 - Keep `sass` on 1.x until the installed Vite lists 2.x in its peer dependencies.

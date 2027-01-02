@@ -2,8 +2,11 @@ import { existsSync, globSync, readFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { parse } from 'yaml';
 import { checkSkillLinks } from '../SDD/scripts/skill-links.ts';
+import { ColorRole, getColor } from '../sharedLogic/build/dist/js/developmentLibrary/sharedLogic.mjs';
+import { compareColors, readAndroidColors } from './design-colors.ts';
 
 const rootDocument = 'SDD/AI_ROOT.md';
+const designDocument = 'SDD/design/DESIGN.md';
 const examplePaths = new Set(['SKILL.md']);
 const thirdPartyFolder = 'SDD/skills/thirdparty';
 const pnpmCommands = new Set(['add', 'dlx', 'exec', 'import', 'install', 'remove', 'update', 'view', 'why']);
@@ -79,6 +82,20 @@ const checkSkillFolders = (): string[] =>
 
 const isThirdParty = (file: string): boolean => dirname(file) !== thirdPartyFolder && file.startsWith(`${thirdPartyFolder}/`);
 
+const checkDesignColors = (): string[] => {
+  const header = readHeader(readFileSync(designDocument, 'utf8'));
+  const colors = isRecord(header) && isRecord(header['colors']) ? header['colors'] : {};
+  const readColors = (isDark: boolean): Record<string, string> => Object.fromEntries(ColorRole.values().map((role) => [role.tokenName, getColor(role, isDark)]));
+
+  return [...compareColors('light', colors['light'], readColors(false)), ...compareColors('dark', colors['dark'], readColors(true))].map((problem) => `${designDocument}: ${problem}`);
+};
+
+const checkLaunchColors = (): string[] =>
+  [
+    { file: 'androidApp/src/main/res/values/colors.xml', isDark: false },
+    { file: 'androidApp/src/main/res/values-night/colors.xml', isDark: true },
+  ].flatMap(({ file, isDark }) => compareColors(isDark ? 'dark' : 'light', readAndroidColors(readFileSync(file, 'utf8')), { background: getColor(ColorRole.Background, isDark) }).map((problem) => `${file}: ${problem}`));
+
 const checkSidebar = (): string[] => {
   const sidebar = existsSync('wiki/_Sidebar.md') ? readFileSync('wiki/_Sidebar.md', 'utf8') : '';
 
@@ -108,7 +125,7 @@ const report = (title: string, problems: string[]): void => {
 const run = (): void => {
   const scripts = readScripts();
   const rootText = readFileSync(rootDocument, 'utf8');
-  const errors = [...checkFiles('SDD/**/*.md', scripts, rootText), ...checkSkillFolders(), ...checkSkillLinks('.')];
+  const errors = [...checkFiles('SDD/**/*.md', scripts, rootText), ...checkSkillFolders(), ...checkSkillLinks('.'), ...checkDesignColors(), ...checkLaunchColors()];
   const warnings = [...checkFiles('wiki/*.md', scripts, rootText), ...checkSidebar()];
 
   report('Warning: the wiki is out of date:', warnings);

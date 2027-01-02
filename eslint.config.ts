@@ -1,11 +1,15 @@
 import react from '@eslint-react/eslint-plugin';
 import js from '@eslint/js';
+import vitest from '@vitest/eslint-plugin';
 import prettier from 'eslint-config-prettier/flat';
 import jsxA11y from 'eslint-plugin-jsx-a11y-x';
+import playwright from 'eslint-plugin-playwright';
 import reactHooks from 'eslint-plugin-react-hooks';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 import { i18nPlugin } from './scripts/i18n-check.ts';
+
+const titleRule = ['error', { disallowedWords: ['should', 'correctly', 'properly'], mustMatch: { test: ['^(?:[a-z]+s\\b|\\$name$)', 'Start with a verb such as "loads".'] } }] as const;
 
 /** ESLint configuration for the whole project. Formatting is left to Prettier. */
 export default defineConfig(
@@ -54,5 +58,30 @@ export default defineConfig(
   },
   { files: ['webApp/src/**/*.{ts,tsx}'], extends: [react.configs['strict-type-checked'], reactHooks.configs.flat['recommended-latest'], jsxA11y.configs.strict, react.configs['disable-conflict-eslint-plugin-react-hooks']] },
   { files: ['webApp/src/**/*.{ts,tsx}'], plugins: { i18n: i18nPlugin }, rules: { 'i18n/i18n-check': 'error' } },
+  {
+    files: ['webApp/tests/unit/**/*.test.ts'],
+    plugins: { vitest },
+    rules: {
+      'vitest/consistent-test-it': ['error', { fn: 'test', withinDescribe: 'test' }],
+      'vitest/max-nested-describe': ['error', { max: 2 }],
+      'vitest/no-focused-tests': 'error',
+      'vitest/no-identical-title': 'error',
+      'vitest/valid-title': [...titleRule],
+    },
+  },
+  {
+    files: ['webApp/tests/browser/**/*.ts'],
+    extends: [playwright.configs['flat/recommended']],
+    rules: {
+      'playwright/expect-expect': ['error', { assertFunctionPatterns: ['^expect'] }],
+      'playwright/max-nested-describe': ['error', { max: 2 }],
+      'playwright/no-raw-locators': ['error', { allowed: ['html', 'body'] }],
+      'playwright/valid-title': [...titleRule],
+    },
+  },
+  {
+    files: ['webApp/tests/browser/*.test.ts'],
+    rules: { 'no-restricted-syntax': ['error', { selector: 'CallExpression[callee.property.name=/^(getBy|locator$)/]', message: 'Find elements in a page object in webApp/tests/browser/pages/.' }] },
+  },
   prettier,
 );

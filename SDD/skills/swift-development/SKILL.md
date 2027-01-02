@@ -5,7 +5,7 @@ description: Defines how to write Swift code for the iOS app that passes the str
 
 ## Workflow
 
-1. Make the change. Keep it small: screens belong in `sharedUI/`, and `iosApp/` only starts them and uses what only iOS has.
+1. Make the change. Build screens in SwiftUI, and keep logic and the state of a screen in shared Kotlin. Before adding a screen, read [Where code goes](../kotlin-development/references/multiplatform.md#where-code-goes).
 2. Run `pnpm lint:fix`, which formats the Swift code too, then `pnpm check:swift`. Fix what they report and rerun until both pass.
 3. For a visible change, check the app in the iOS Simulator.
 
