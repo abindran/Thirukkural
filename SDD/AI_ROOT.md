@@ -58,7 +58,7 @@ A skill from another project goes in `SDD/skills/thirdparty/<skill-name>/` inste
 
 ## Design
 
-`SDD/design/DESIGN.md` owns how the apps look. Read it before choosing a color, writing text that users see, or changing a style, component, animation, or screen in any app.
+`SDD/design/DESIGN.md` owns how the apps look. Read it before choosing a color, writing text that users see, or changing a style, component, animation, or screen in any app. It links the rules of each platform and says when to read them.
 
 ## MCP servers
 

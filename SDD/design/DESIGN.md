@@ -103,6 +103,12 @@ motion:
 
 This file owns every design decision for the apps, in the [DESIGN.md format](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md), which `pnpm check:sdd` checks with the checker of Google. When a task needs a decision that is missing here, ask the user, then record it here before using it.
 
+This file holds what all the apps share. What differs on one platform is in its own file. Before designing or changing a screen, read the file of every platform that shows it. Android and desktop share their screens, so those need both files. The web app has no file, because its few differences are here.
+
+- [Android](platforms/android.md)
+- [Desktop](platforms/desktop.md)
+- [iOS](platforms/ios.md)
+
 ## Overview
 
 The couplet is the most important thing on every screen. Build most of a screen from the page and text colors, and keep other colors for actions and messages. The apps look like one family, but each keeps the components and behavior that its platform is known for.
@@ -124,7 +130,9 @@ A couplet MUST always be shown in its official form: two lines, with four words 
 - `Kural` in `sharedLogic/` refuses a text with other numbers of words. NEVER loosen that check to make a text pass. Correct the text instead.
 - Every screen that shows a couplet needs a test that it keeps its two lines in a narrow window and with large text.
 
-This is about the Tamil text. An explanation or translation wraps like any other text.
+- People MUST be able to select and copy a couplet, and the copy keeps its two lines. The Compose screens do not allow this yet.
+
+This is about the Tamil text. An explanation or translation MUST be selectable too, but it wraps like any other text.
 
 ## Colors
 
@@ -168,7 +176,7 @@ Couplets and titles use [Tiro Tamil](https://fonts.google.com/specimen/Tiro+Tami
 | `body` | Explanations and most other text |
 | `caption` | Supporting text, such as the number of a couplet |
 
-- One `px` above is 1 `sp` on Android and desktop, 1 point on iOS, and 1/16 `rem` on the web. Every style MUST grow with the text size that the user set, also where the font is our own. Only a couplet stops growing when its lines fill the width, as [The couplet](#the-couplet) says.
+- One `px` above is 1 `sp` on Android and desktop, 1 point on iOS, and 1/16 `rem` on the web. Every style MUST grow with the text size that the user set, also where the font is our own. Only a couplet stops growing when its lines fill the width, as [The couplet](#the-couplet) says. Compose has two limits: on iOS it stops at 1.8 times the normal size, and on desktop it ignores the setting.
 - `body` and `caption` are for Compose and the web. On iOS, use the text styles of the system instead.
 - Set text only with one of these styles, NEVER with a font, size, weight, or line height of its own. The one exception is weight 600 for strong emphasis, only in text in the system font.
 - Choose heading levels by the structure of the page, not by size, and show only one `title` as the title of a page.
@@ -208,6 +216,7 @@ Couplets and titles use [Tiro Tamil](https://fonts.google.com/specimen/Tiro+Tami
 
 - Set `control` as a minimum, so that the element can grow with its text.
 - Choose a layout by the width of the window, NEVER by the kind of device.
+- Use extra width for margins or a second column, NEVER for longer lines of text or larger controls.
 - Everything that works by touch or mouse MUST also work with a keyboard, and show where the focus is. The web app draws the outline in `primary` around every element. Android and desktop keep the one of Material, and iOS its own. NEVER remove it.
 
 ## Elevation & Depth
@@ -243,7 +252,7 @@ Couplets and titles use [Tiro Tamil](https://fonts.google.com/specimen/Tiro+Tami
 - When several elements leave, they leave together.
 - Open a popup, such as a menu, from the control that opened it, and close it back toward that control.
 - Give feedback to a mouse on hover, but NEVER move an element then, because a tap on a touch screen also triggers it.
-- Follow the setting of people who prefer less motion. The web app and Android turn these animations off by themselves, and iOS screens MUST check the setting. A desktop app cannot read it yet. Everything MUST still work and make sense without motion.
+- Follow the setting of people who prefer less motion. The web app, and Compose on Android and iOS, turn these animations off by themselves. A SwiftUI screen MUST check the setting for animations of our own. A desktop app cannot read it yet. Everything MUST still work and make sense without motion.
 
 | Token | Use |
 | --- | --- |
@@ -277,9 +286,14 @@ Every component follows these principles:
 - **Show the change:** when the screen changes, show what was added, removed, or moved.
 - **React immediately:** respond visibly to every action, and show progress when the result takes time.
 
+These rules hold for vibration and sharing:
+
+- NEVER let a phone vibrate while someone reads, such as when they go to the next couplet. Use at most one light effect of the system for a deliberate action, such as saving.
+- Share through the share sheet of the system on Android and iOS. Ask the user how the desktop and web apps share before building it there.
+
 ### Navigation
 
-- Use the kind of navigation that each platform is known for, with the same destinations, names, and order in every app. Ask the user which destinations there are before building it.
+- Use the kind of navigation that each platform is known for, with the same destinations, names, and order in every app, and choose its form by the width of the window. Ask the user which destinations there are before building it.
 - Mark the current destination with a visible sign besides color, and tell screen readers too.
 - Make every screen show what it is and where it belongs, because people can arrive from a search or a shared link.
 
@@ -298,8 +312,25 @@ Every component follows these principles:
 
 ### Icons
 
+Android, desktop, and the web use [Material Symbols](https://fonts.google.com/icons) in the outlined style, because it matches the Material controls on Android and desktop. iOS uses [its own set](platforms/ios.md#controls). NEVER mix in an icon from another set. If the set has no fitting icon, use text or ask the user.
+
 - NEVER let an icon carry a meaning alone. Put text beside it, or give its button a name for screen readers.
-- Take all icons of an app from one set, in one style, so that line thickness, corners, and detail match. Ask the user which set before adding the first icon.
+- Use an icon only where it helps people find something faster. Text comes first.
+- Give an icon the color of the text beside it. On the web and iOS, it also has the size of that text and grows with it. On Android and desktop, keep the size that Material gives it.
+- Give an action or a destination an icon in every app or in none. Only the drawing differs between the sets.
+- Use the filled version only for the current destination in a navigation bar or rail, together with its label.
+- Copy only the icons that an app uses into the repository. NEVER add an icon package or an icon font.
+
+### Illustrations
+
+Every illustration is a kolam, a Tamil drawing of lines around dots, because it is calm and belongs to the world of the text. The apps have none yet. Before making one, read [Draw an illustration](illustrations.md).
+
+- Use one only on a screen that has nothing else to show, such as an empty list, a page that was not found, or a welcome. Put a short text below it that says what to do next, and a button if there is something to do.
+- NEVER show one on a screen with a couplet, as a background, or to fill space. Errors and warnings get an [icon](#icons) instead.
+- Show at most one on a screen, in `primary` and no other color. It does not move.
+- Ask the user for its size before adding the first one, and add that to `Space`.
+- Keep it to lines and dots. NEVER add people, lamps, flowers, gods, or religious signs, because the couplets are for everyone.
+- NEVER use an illustration from a collection or an image generator, or a portrait of Thiruvalluvar, whose rights are unclear.
 
 ## Do's and Don'ts
 
