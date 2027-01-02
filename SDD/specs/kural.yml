@@ -1,0 +1,116 @@
+# yaml-language-server: $schema=../skills/sdd-feature-spec/assets/spec.schema.json
+feature: Kural
+description: Reading the couplets of the Thirukkural one at a time, with their meanings, and a couplet of the day.
+outOfScope:
+  - the list of chapters
+  - search
+  - saved couplets
+  - sharing
+  - a link to a single couplet
+  - a daily notification
+  - keeping the place in sync between devices
+  - audio
+  - a choice of theme or app language
+  - opening the web app without an internet connection
+useCases:
+  - title: Read a couplet
+    story:
+      asA: reader
+      iWant: to see one couplet with its number and the name of its chapter
+      soThat: I can read it calmly and know where it belongs
+    criteria:
+      - id: KURAL-1
+        planned: [android, desktop, ios, web]
+        then: the app shall show a couplet with its number and the name of its chapter
+      - id: KURAL-2
+        apps: [android, desktop, ios]
+        planned: [android, desktop, ios]
+        if: there is no internet connection
+        then: the app shall still show every couplet and its meanings
+  - title: Understand a couplet
+    story:
+      asA: student
+      iWant: to read what the couplet means in Tamil and in English
+      soThat: I can understand its old Tamil words
+    criteria:
+      - id: KURAL-3
+        planned: [android, desktop, ios, web]
+        then: the app shall offer every Tamil explanation and the English translation of a couplet, and show one of them at a time
+      - id: KURAL-4
+        planned: [android, desktop, ios, web]
+        then: the app shall name the author of each of them
+      - id: KURAL-16
+        planned: [android, desktop, ios, web]
+        when: a reader switches to another meaning
+        then: the app shall show it in place of the current one, and stay at the same couplet
+      - id: KURAL-17
+        planned: [android, desktop, ios, web]
+        when: a reader goes to another couplet or opens the app again on the same device
+        then: the app shall show the meaning that they chose last
+      - id: KURAL-18
+        planned: [android, desktop, ios, web]
+        if: there is no earlier choice, or the app cannot save or read it
+        then: the app shall show the English translation
+      - id: KURAL-19
+        planned: [android, desktop, ios, web]
+        then: the app shall offer the meanings in the same order for every couplet and in every app, with the English translation first and the Tamil explanations after it
+  - title: Move through the couplets
+    story:
+      asA: reader
+      iWant: to go to the next or previous couplet
+      soThat: I can read the whole work in its order
+    criteria:
+      - id: KURAL-5
+        planned: [android, desktop, ios, web]
+        when: a reader asks for the next couplet
+        then: the app shall show the one that follows, also when it begins a new chapter
+      - id: KURAL-6
+        planned: [android, desktop, ios, web]
+        when: a reader asks for the previous couplet
+        then: the app shall show the one before it, also when it ends the chapter before
+      - id: KURAL-7
+        planned: [android, desktop, ios, web]
+        when: a reader is at couplet 1
+        then: the app shall not offer a previous one
+      - id: KURAL-8
+        planned: [android, desktop, ios, web]
+        when: a reader is at couplet 1330
+        then: the app shall not offer a next one
+  - title: Continue reading
+    story:
+      asA: reader who comes back
+      iWant: the app to open at the couplet where I stopped
+      soThat: I don't have to find my place again
+    criteria:
+      - id: KURAL-9
+        planned: [android, desktop, ios, web]
+        when: a reader opens the app for the first time
+        then: the app shall show couplet 1
+      - id: KURAL-10
+        planned: [android, desktop, ios, web]
+        when: a reader opens the app again on the same device
+        then: the app shall show the couplet where they stopped
+      - id: KURAL-11
+        planned: [android, desktop, ios, web]
+        if: the app cannot save or read that place
+        then: the app shall still let them read, starting at couplet 1
+  - title: Read the couplet of the day
+    story:
+      asA: reader
+      iWant: a new couplet each day
+      soThat: I meet couplets that I would not reach soon by reading in order
+    criteria:
+      - id: KURAL-12
+        planned: [android, desktop, ios, web]
+        then: the app shall offer one couplet of the day, the same in every app for the same date
+      - id: KURAL-13
+        planned: [android, desktop, ios, web]
+        when: a new day begins on the reader's device
+        then: the app shall offer a new couplet of the day
+      - id: KURAL-14
+        planned: [android, desktop, ios, web]
+        then: the app shall not repeat a couplet of the day until all 1330 have had their turn
+      - id: KURAL-15
+        planned: [android, desktop, ios, web]
+        when: a reader opens the couplet of the day
+        then: the app shall keep their place in the reading and let them return to it

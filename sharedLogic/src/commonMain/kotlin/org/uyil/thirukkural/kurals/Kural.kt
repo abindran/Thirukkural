@@ -14,7 +14,3 @@ public data class Kural(public val number: Int, public val chapter: String, publ
 }
 
 private fun String.hasWords(count: Int): Boolean = split(" ").let { words -> words.size == count && words.none { it.isBlank() } }
-
-/** Returns the couplet that the Thirukkural begins with. */
-@JsExport
-public fun getFirstKural(): Kural = Kural(number = 1, chapter = "கடவுள் வாழ்த்து", firstLine = "அகர முதல எழுத்தெல்லாம் ஆதி", secondLine = "பகவன் முதற்றே உலகு") // No I18N
