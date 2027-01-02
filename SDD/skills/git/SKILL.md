@@ -5,6 +5,7 @@ description: Defines the git and GitHub rules for this repository, covering bran
 
 ## Hard rules
 
+- NEVER commit, push, or open a pull request unless the user asks.
 - NEVER commit or push directly to `main`.
 - NEVER skip the pre-commit hook with `--no-verify`. Fix the errors instead.
 - NEVER merge a pull request. The owner reviews it and squash-merges it to one commit.
@@ -49,7 +50,7 @@ Examples: `feature__daily_kural`, `bugfix__window_not_restored`, `docs__centrali
 ## Pull request
 
 1. Confirm the branch is pushed.
-2. Run `pnpm lint`, `pnpm check:types`, `pnpm test`, and `pnpm build`. If Kotlin or Gradle files changed, also run `./gradlew :androidApp:assembleDebug :desktopApp:assemble`, because the other commands do not build those apps. If `iosApp/` or `sharedUI/` changed, also run `pnpm check:swift`. All MUST pass before the pull request opens. NEVER leave a check to CI, which does not run on pull requests.
+2. Run `pnpm lint`, `pnpm check:types`, `pnpm test`, and `pnpm build`. If Kotlin or Gradle files changed, also run `./gradlew :androidApp:assembleDebug :desktopApp:assemble`, because the other commands do not build those apps. If `iosApp/` or `sharedUI/` changed, also run `pnpm check:swift`. All MUST pass before the pull request opens. NEVER leave a check to CI.
 3. Pick the template by branch prefix:
    - `bugfix`: `.github/PULL_REQUEST_TEMPLATE/bugfix.md`
    - Any other: `.github/pull_request_template.md`
@@ -57,7 +58,7 @@ Examples: `feature__daily_kural`, `bugfix__window_not_restored`, `docs__centrali
 5. Title it `[TITLE_TYPE] Short description`, with the title type that matches the branch prefix. Example: `[DOCS] Centralize git rules in one skill`.
 6. Open it with `gh pr create --base main --title "<title>" --body-file <filled-template>`. In a browser, add `?expand=1&template=bugfix.md` to the compare URL for a bugfix; the default template loads by itself.
 7. Wait for the pull request check with `gh pr checks --watch`, and fix any failure on the same branch.
-8. Start CI for the branch with `gh workflow run ci.yml --ref <branch>` only when the user asks. It takes more than 10 minutes.
+8. Start CI for the branch with `gh workflow run ci.yml --ref <branch>` only when the user asks. It takes about 10 minutes.
 
 ### Testing box
 

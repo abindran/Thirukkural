@@ -26,6 +26,6 @@ Logic in `sharedLogic/` has its own Kotlin tests. Here, test only that the app u
 
 ## Running
 
-- `pnpm test:web` runs both types. `pnpm --filter webApp test:unit` and `pnpm --filter webApp test:browser` run one, and need `pnpm build:shared` first if the Kotlin code changed.
+- `pnpm test:web` runs both types. `pnpm --filter webApp test:unit` and `pnpm --filter webApp test:browser` run one, and need `pnpm build:shared` first if the Kotlin code changed. Only `pnpm test:web` checks the coverage, so the pre-commit hook does not.
 - On a new machine, or after an update of `@playwright/test`, run `pnpm --filter webApp exec playwright install --only-shell chromium` first.
 - When a browser test fails, Playwright prints where its trace is. Open it with `pnpm --filter webApp exec playwright show-trace <file>`.

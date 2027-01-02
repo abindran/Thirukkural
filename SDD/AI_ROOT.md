@@ -48,7 +48,7 @@ A task is not done until `SDD/` is in sync, without exception.
 - `SDD/skills/thirdparty/r8-analyzer/SKILL.md`: turning on or fixing code shrinking in the Android release build.
 - `SDD/skills/thirdparty/swift-concurrency/SKILL.md`: writing or fixing Swift code that uses `async`, tasks, or actors, or fixing a concurrency error of the Swift compiler.
 - `SDD/skills/thirdparty/swiftui-pro/SKILL.md`: writing or reviewing SwiftUI views in `iosApp/`.
-- `SDD/skills/thirdparty/testing-setup/SKILL.md`: setting up tests for screens, or planning how to test the Android app.
+- `SDD/skills/thirdparty/testing-setup/SKILL.md`: adding a kind of test that the apps do not have yet, such as tests on an Android device.
 
 If a third-party skill disagrees with any other rule in `SDD/`, the other rule wins.
 
@@ -75,4 +75,4 @@ A skill from another project goes in `SDD/skills/thirdparty/<skill-name>/` inste
 - After changing `SDD/scripts/`, `scripts/`, or an MCP config, also run `pnpm test:scripts`.
 - After changing Kotlin or Gradle files, also run `pnpm test:kotlin`. `pnpm test` runs all the tests.
 
-The `.githooks/pre-commit` hook runs only `pnpm lint`, `pnpm check:types`, `pnpm test:scripts`, the web unit tests, and the desktop Kotlin tests. Keep it fast, and leave slower checks out. The CI workflow in `.github/workflows/ci.yml` also runs `pnpm build`, all web and Kotlin tests, and `pnpm check:swift`, but only after a merge to `main` or when someone starts it, not on pull requests. So the checks that you run yourself are the only ones before a merge.
+The `.githooks/pre-commit` hook runs only `pnpm lint`, `pnpm check:types`, `pnpm test:scripts`, the web unit tests, and the desktop Kotlin tests. Keep it fast, and leave slower checks out. The CI workflow in `.github/workflows/ci.yml` also runs `pnpm build`, all web and Kotlin tests, and `pnpm check:swift`, but only after a merge to `main` or when someone starts it. So before a merge, only the hook and the checks that you run yourself can find a problem.
