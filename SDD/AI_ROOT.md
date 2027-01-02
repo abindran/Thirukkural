@@ -6,16 +6,27 @@ Entry point for AI agents working in this repository. All paths are relative to 
 
 `SDD/` is the source of truth for how this repository is developed, and the code must always match it. Every task follows these steps:
 
-1. **Read:** before acting, and again when the scope changes, load every match in [Skills](#skills). Load a skill with your skill tool if you have one that lists it, or else read its full `SKILL.md`. NEVER do both, or load a skill again while its text is still in your context. Load files it references only when needed.
+1. **Read:** before acting, and again when the scope changes, load every match in [Skills](#skills), and read the [design](#design) and [spec](#specs) files when they apply. Load a skill with your skill tool if you have one that lists it, or else read its full `SKILL.md`. NEVER do both, or load a skill again while its text is still in your context. Load files it references only when needed.
 2. **Change:** follow what you read. If the request conflicts with `SDD/`, or `SDD/` and the code already disagree, tell the user and let them decide.
 3. **Sync:** in the same change, update every statement in `SDD/` that is now wrong or incomplete. Record lasting decisions from the user too. State each rule once, in the file that owns it.
 4. **Verify:** run the checks in [Verify](#verify). They do not catch outdated meaning, so review that yourself.
 
 A task is not done until `SDD/` is in sync, without exception.
 
+## Feature flow
+
+A new feature or screen, or a change to how one behaves, goes through these stages in order. NEVER start a stage before the one above it is done.
+
+1. **Use cases and acceptance criteria:** user stories that say who needs what and why, and how the feature must behave in every app. Use the `sdd-feature-spec` skill. The user approves them.
+2. **Layout:** the ASCII wireframes, only if a screen or its layout changes. Use the `sdd-screen-design` skill. The user approves them.
+3. **Tests:** at least one for each criterion, in each app that is built now, failing because the code is missing.
+4. **Code:** written until the tests pass.
+
+A bug fix that restores the approved behavior starts at stage 3. A change that affects no behavior, such as a refactor or a color, skips the first two stages, but not the rule on tests below.
+
 ## Hard rules
 
-- ALWAYS deliver every implementation with its tests, in the same change. Cover all new or changed logic. Start a bug fix with a test that fails because of the bug. Before a change that keeps behavior the same, make sure that tests cover the behavior. If something cannot be tested automatically, tell the user why and how you checked it. NEVER report the work as done without this. Documentation-only changes need no tests.
+- ALWAYS deliver every implementation with its tests, in the same change. Cover each acceptance criterion and all new or changed logic. Start a bug fix with a test that fails because of the bug. Before a change that keeps behavior the same, make sure that tests cover the behavior. If something cannot be tested automatically, tell the user why and how you checked it. NEVER report the work as done without this. Documentation-only changes need no tests.
 - ALWAYS keep the code simple. Before writing something new, look for existing code that does it, and use or extend that. NEVER leave two that do the same, or add an abstraction, layer, or option for a need that does not exist yet. Delete code that your change leaves unused.
 - NEVER add a dependency for something that the language, the platform, or a few lines of code can do. Ask the user before adding one, even if a skill suggests it.
 - NEVER write code comments, in Gradle scripts either. Only people add them, by hand. Configuration files such as `gradle.properties` are not code, and tool directives such as `// @ts-check` are not comments. The only exceptions are:
@@ -33,6 +44,8 @@ A task is not done until `SDD/` is in sync, without exception.
 
 ## Skills
 
+- `SDD/skills/sdd-feature-spec/SKILL.md`: planning or building a new feature or screen, changing how one behaves, or any change to a use case or acceptance criterion. The user can also start it with `/sdd-feature-spec <feature>`.
+- `SDD/skills/sdd-screen-design/SKILL.md`: designing, redesigning, or planning the layout of a screen or a shared part, such as the navigation, or building a screen that has no screen file. The user can also start it with `/sdd-screen-design <screen>`.
 - `SDD/skills/web-development/SKILL.md`: any work in `webApp/`, `scripts/`, or `SDD/scripts/`, or on the TypeScript, ESLint, Prettier, or Stylelint config.
 - `SDD/skills/kotlin-development/SKILL.md`: any work in `androidApp/`, `desktopApp/`, `sharedLogic/`, `sharedUI/`, or `gradle/`, or on the Kotlin compiler, detekt, or Android Lint config.
 - `SDD/skills/swift-development/SKILL.md`: any work in `iosApp/`, or on the Swift compiler, `swift format`, or SwiftLint config.
@@ -60,6 +73,14 @@ A skill from another project goes in `SDD/skills/thirdparty/<skill-name>/` inste
 
 `SDD/design/DESIGN.md` owns how the apps look. Read it before choosing a color, writing text that users see, or changing a style, component, animation, or screen in any app. It links the rules of each platform and says when to read them.
 
+`SDD/design/screens/<screen>.md` owns the approved layout of one screen in all the apps, and the one named `shared` that of the parts every screen repeats. Read both, where they exist, before changing a screen. Change them only through the `sdd-screen-design` skill.
+
+## Specs
+
+`SDD/specs/<feature>.yml` owns the use cases of one feature and their acceptance criteria: how it must behave in every app, in ways that a reader or the owner would notice. Read it before changing the feature. Change it only through the `sdd-feature-spec` skill.
+
+The screen from before this flow has no spec or screen file yet. Write them when it is next changed or replaced.
+
 ## MCP servers
 
 `.mcp.json` configures the servers for Claude Code, and `.cursor/mcp.json` for Cursor. ALWAYS change both together, and NEVER put a key or token in them. `pnpm test:scripts` checks that both have the same servers, apart from the `type` and the project paths, which differ between the editors.
@@ -69,7 +90,7 @@ A skill from another project goes in `SDD/skills/thirdparty/<skill-name>/` inste
 
 ## Verify
 
-- Run `pnpm lint` after every change. It checks the formatting, the TypeScript, Kotlin, and, on macOS, Swift code, the Android resources, the styles, and hardcoded text in the apps. In `SDD/`, it finds invalid commands, paths, and skill headers, skills that are not listed above or not linked, and mistakes in the format of the design file, and colors, text styles, spaces, corners, and motion in it, or colors of the Android launch screen, that differ from the code. Problems in `wiki/` are only warnings. `pnpm lint:fix` fixes what it can first, and `pnpm check:sdd` runs only the checks of `SDD/` and `wiki/`.
+- Run `pnpm lint` after every change. It checks the formatting, the TypeScript, Kotlin, and, on macOS, Swift code, the Android resources, the styles, and hardcoded text in the apps. In `SDD/`, it finds invalid commands, paths, and skill headers, skills that are not listed above or not linked, and mistakes in the format of the design file, and colors, text styles, spaces, corners, and motion in it, or colors of the Android launch screen, that differ from the code. It also finds specs that do not match their schema, skipped tests, and criteria that an app neither tests nor lists as `planned` or `manual`. Problems in `wiki/` are only warnings. `pnpm lint:fix` fixes what it can first, and `pnpm check:sdd` runs only the checks of `SDD/` and `wiki/`.
 - After changing TypeScript or Kotlin, also run `pnpm check:types`. After changing `webApp/`, or something that it uses from `sharedLogic/`, also run `pnpm build` and `pnpm test:web`.
 - After changing `iosApp/`, or something that it uses from `sharedUI/`, also run `pnpm check:swift` on macOS.
 - After changing `SDD/scripts/`, `scripts/`, or an MCP config, also run `pnpm test:scripts`.

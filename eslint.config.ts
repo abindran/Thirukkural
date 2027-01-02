@@ -9,7 +9,7 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 import { i18nPlugin } from './scripts/i18n-check.ts';
 
-const titleRule = ['error', { disallowedWords: ['should', 'correctly', 'properly'], mustMatch: { test: ['^(?:[a-z]+s\\b|\\$name$)', 'Start with a verb such as "loads".'] } }] as const;
+const titleRule = ['error', { disallowedWords: ['should', 'correctly', 'properly'], mustMatch: { test: ['^(?:(?:[A-Z]+-[1-9]\\d*: )?[a-z]+s\\b|\\$name$)', 'Start with a verb such as "loads", after the id of a criterion if it proves one.'] } }] as const;
 
 /** ESLint configuration for the whole project. Formatting is left to Prettier. */
 export default defineConfig(

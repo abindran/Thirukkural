@@ -18,11 +18,11 @@ const unitTest = 'webApp/tests/unit/shared-tokens.test.ts';
 const browserTest = 'webApp/tests/browser/colors.test.ts';
 
 test('accepts titles of web tests that start with a verb', () => {
-  assert.deepEqual(lint(["test('loads valid content', () => {});", "test.each([])('$name', () => {});"], unitTest, 'vitest/'), []);
+  assert.deepEqual(lint(["test('loads valid content', () => {});", "test('KURAL-1: loads valid content', () => {});", "test.each([])('$name', () => {});"], unitTest, 'vitest/'), []);
 });
 
 test('reports titles of web tests that break the standard', () => {
-  const lines = ["test('should load', () => {});", "test('Loads content', () => {});", "test('loads content correctly', () => {});"];
+  const lines = ["test('should load', () => {});", "test('Loads content', () => {});", "test('loads content correctly', () => {});", "test('kural-1: loads content', () => {});", "test('KURAL-1 loads content', () => {});"];
 
   assert.deepEqual(
     lint(lines, unitTest, 'vitest/'),
