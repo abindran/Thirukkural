@@ -46,6 +46,8 @@ Code in `commonMain` runs everywhere. When it needs something from the platform,
 | `gradle/build-logic/`       | The `strict-kotlin` plugin for the Kotlin checks   |
 | `gradle/wrapper/`           | The Gradle version the project uses                |
 | `config/detekt/detekt.yml`  | Configuration of detekt, ktlint, and Compose rules |
+| `.swift-format`             | Configuration of swift format                      |
+| `.swiftlint.yml`            | Configuration of SwiftLint                         |
 | `kotlin-js-store/`          | Lockfile that Gradle keeps for Kotlin/JS           |
 | `pnpm-workspace.yaml`       | Settings for pnpm                                  |
 | `scripts/`                  | Project scripts                                    |
@@ -101,3 +103,25 @@ flowchart TD
 - `pnpm lint` runs `lintKotlin` in every module that applies the plugin, then Android Lint on `androidApp`.
 - `pnpm check:types` runs `compileAllKotlin`, which compiles every Kotlin target with those compiler options.
 - `sharedLogic` and `sharedUI` also turn on explicit API mode in their own `build.gradle.kts` files. That setting is outside the plugin.
+
+## Swift checks
+
+`pnpm lint` runs `pnpm lint:swift` on macOS. That script checks the Swift files in `iosApp/iosApp` with `swift format` and SwiftLint. Neither command is given a config path. `swift format` looks for `.swift-format` in the file’s folder and then in each parent folder, so it finds the file at the repository root. SwiftLint loads `.swiftlint.yml` from the current directory, which is the repository root. Xcode does not run SwiftLint.
+
+```mermaid
+flowchart TD
+  lint["pnpm lint"] --> lintSwift["pnpm lint:swift"]
+  lintSwift --> lintScript["scripts/lint-swift.ts"]
+  lintScript --> format["swift format lint"]
+  format --> formatConfig[".swift-format"]
+  lintScript --> swiftlintLint["swiftlint lint"]
+  swiftlintLint --> lintConfig[".swiftlint.yml"]
+  checkSwift["pnpm check:swift"] --> checkScript["scripts/check-swift.ts"]
+  checkScript --> xcodebuild["xcodebuild"]
+  xcodebuild --> analyze["swiftlint analyze"]
+  analyze --> lintConfig
+```
+
+- `pnpm lint:swift` runs `swift format lint` with every rule in `.swift-format`, then `swiftlint lint`. `pnpm lint:fix` first runs `swift format format` and `swiftlint lint --fix`. On other systems those checks are skipped.
+- `pnpm check:swift` builds the iOS app, then runs `swiftlint analyze` with the compiler log. Analyze uses the `analyzer_rules` in `.swiftlint.yml` to find unused code.
+- The pre-commit hook runs `pnpm lint`. CI on macOS runs `pnpm lint:swift` and `pnpm check:swift`.

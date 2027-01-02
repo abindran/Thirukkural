@@ -2,19 +2,13 @@
 
 Every rule here follows the official Kotlin documentation. `sharedLogic/` runs on Android, iOS, the JVM, and JavaScript, and `sharedUI/` on the first three.
 
-## Keep it simple
-
-- Before writing a class or function, look for one in `sharedLogic/` and `sharedUI/` that already does it, and use or extend that. NEVER leave two that do the same.
-- NEVER add a layer, interface, or wrapper for a need that does not exist yet, such as a use case class that only calls a repository.
-- NEVER add a dependency for something that the standard library or a few lines of code can do. Ask the user before adding one.
-- Delete code that your change leaves unused.
-
 ## Where code goes
 
 - Put logic in `sharedLogic/`, screens in `sharedUI/`, and only what starts an app or needs its platform in `androidApp/`, `desktopApp/`, and `iosApp/`. The web app has its own screens, so it can use only what is in `sharedLogic/`.
 - Write code in `commonMain` first. Move to a platform source set only the smallest part that needs a platform API.
 - NEVER import `java.*`, `javax.*`, `android.*`, or `platform.*` in `commonMain`.
 - When two targets need the same platform code, use the source set that they already share, such as `iosMain`, instead of copying it.
+- NEVER add a class that only passes calls on, such as a use case that only calls a repository.
 
 ## Platform APIs
 

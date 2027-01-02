@@ -11,7 +11,7 @@ Every app takes its text from `sharedLogic/src/commonMain/kotlin/org/uyil/thiruk
 - `Dictionary.kt` declares every text, and `getDictionary()` returns the texts of a language.
 - Each language has one object that implements `Dictionary`, such as `EnglishDictionary.kt`. A missing translation does not compile.
 
-Only text that the system reads before the app's code runs stays in platform files. That is the app name in `androidApp/src/main/res/values/strings.xml`, in `iosApp/Configuration/Config.xcconfig`, and in the title in `webApp/index.html`. Keep those equal to `appName`. NEVER put other text in Android string resources, Compose string resources, or a TypeScript dictionary.
+Only text that the system reads before the app's code runs stays in platform files. That is only the app name: in `androidApp/src/main/res/values/strings.xml`, in `iosApp/Configuration/Config.xcconfig`, and as the title in `webApp/index.html`. Keep all three equal to `appName`. NEVER put other text in Android string resources, Compose string resources, or a TypeScript dictionary.
 
 The kurals and their explanations are content, not interface text. NEVER put them in `Dictionary`.
 

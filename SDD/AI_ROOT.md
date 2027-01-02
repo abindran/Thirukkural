@@ -16,7 +16,12 @@ A task is not done until `SDD/` is in sync, without exception.
 ## Hard rules
 
 - ALWAYS deliver every implementation with its tests, in the same change. Cover all new or changed logic. Start a bug fix with a test that fails because of the bug. Before a change that keeps behavior the same, make sure that tests cover the behavior. If something cannot be tested automatically, tell the user why and how you checked it. NEVER report the work as done without this. Documentation-only changes need no tests.
-- NEVER write code comments. Only people add them, by hand. NEVER remove or reword a comment that is already there, unless the user asks or your change makes it wrong; then tell the user. The only comments you write are documentation comments on what you add or change: KDoc on public declarations in `sharedLogic/` and `sharedUI/`, except tests, overrides, and `actual` declarations, and TSDoc on TypeScript exports. Gradle scripts are code too, but configuration files such as `gradle.properties` are not. Tool directives such as `// @ts-check` are not comments. The only other exception is the `No I18N` comment, which may silence only the `i18n-check` rule and the `i18n-app-check` script.
+- ALWAYS keep the code simple. Before writing something new, look for existing code that does it, and use or extend that. NEVER leave two that do the same, or add an abstraction, layer, or option for a need that does not exist yet. Delete code that your change leaves unused.
+- NEVER add a dependency for something that the language, the platform, or a few lines of code can do. Ask the user before adding one, even if a skill suggests it.
+- NEVER write code comments, in Gradle scripts either. Only people add them, by hand. Configuration files such as `gradle.properties` are not code, and tool directives such as `// @ts-check` are not comments. The only exceptions are:
+  - Documentation comments on what you add or change: KDoc on public declarations in `sharedLogic/` and `sharedUI/`, except tests, overrides, and `actual` declarations, and TSDoc on TypeScript exports.
+  - The `No I18N` comment, which may silence only the `i18n-check` rule and the `i18n-app-check` script.
+- NEVER remove or reword a comment that is already there, unless the user asks or your change makes it wrong; then tell the user.
 - NEVER wrap lines for readability, in code or Markdown. Break a line only where the syntax needs it. The only exception is Kotlin, where a call with several arguments or a chain of calls may have one per line, as in the official Kotlin style.
 - NEVER silence a compiler, type, or lint problem with `@Suppress`, `any`, a disable comment, a lint baseline, or a looser TypeScript, ESLint, Prettier, Stylelint, Kotlin compiler, detekt, Android Lint, Swift compiler, `swift format`, or SwiftLint config. Fix the cause.
 - NEVER hardcode text that users see, in any app. Take it from the dictionaries in `sharedLogic/`, as the `translations` skill describes.
@@ -45,7 +50,7 @@ A task is not done until `SDD/` is in sync, without exception.
 - `SDD/skills/thirdparty/swiftui-pro/SKILL.md`: writing or reviewing SwiftUI views in `iosApp/`.
 - `SDD/skills/thirdparty/testing-setup/SKILL.md`: setting up tests for screens, or planning how to test the Android app.
 
-If a third-party skill disagrees with any other rule in `SDD/`, the other rule wins. Ask the user before adding a library or framework that such a skill suggests.
+If a third-party skill disagrees with any other rule in `SDD/`, the other rule wins.
 
 To add a skill, create `SDD/skills/<skill-name>/SKILL.md` in the [Agent Skills format](https://agentskills.io/specification) and list it above with a one-line trigger. Then run `node SDD/scripts/link-skills.ts`, which links every skill from `.claude/skills/`, so that Claude Code finds it. Run it again after renaming or deleting a skill, and commit the links. NEVER edit that folder by hand or put a copy there.
 
@@ -60,10 +65,10 @@ A skill from another project goes in `SDD/skills/thirdparty/<skill-name>/` inste
 
 ## Verify
 
-- Run `pnpm lint` after every change. It checks the formatting, the TypeScript, Kotlin, and Swift code, the Android resources, the styles, hardcoded text in the apps, and `SDD/`: invalid commands, paths, and skill headers, and skills that are not listed above or not linked. Problems in `wiki/` are only warnings. `pnpm lint:fix` fixes what it can first, and `pnpm check:sdd` runs only the checks of `SDD/` and `wiki/`.
+- Run `pnpm lint` after every change. It checks the formatting, the TypeScript, Kotlin, and, on macOS, Swift code, the Android resources, the styles, and hardcoded text in the apps. In `SDD/`, it finds invalid commands, paths, and skill headers, and skills that are not listed above or not linked. Problems in `wiki/` are only warnings. `pnpm lint:fix` fixes what it can first, and `pnpm check:sdd` runs only the checks of `SDD/` and `wiki/`.
 - After changing TypeScript or Kotlin, also run `pnpm check:types`. After changing `webApp/`, also run `pnpm build`.
 - After changing `iosApp/`, or something that it uses from `sharedUI/`, also run `pnpm check:swift` on macOS.
 - After changing `SDD/scripts/` or `scripts/`, also run `pnpm test:scripts`.
 - After changing Kotlin or Gradle files, also run `pnpm test:kotlin`. `pnpm test` runs both sets of tests.
 
-The `.githooks/pre-commit` hook runs the lint, the type check, and the script tests. The CI workflow in `.github/workflows/ci.yml` also runs `pnpm build` and the Kotlin tests, and `pnpm check:swift` on macOS. The hook does not run the Kotlin tests. CI runs after a merge to `main`, or when someone starts it, but not on pull requests, so the checks that you run yourself are the only ones before a merge.
+The `.githooks/pre-commit` hook runs only `pnpm lint`, `pnpm check:types`, and `pnpm test:scripts`. The CI workflow in `.github/workflows/ci.yml` also runs `pnpm build`, the Kotlin tests, and `pnpm check:swift`, but only after a merge to `main` or when someone starts it, not on pull requests. So the checks that you run yourself are the only ones before a merge.

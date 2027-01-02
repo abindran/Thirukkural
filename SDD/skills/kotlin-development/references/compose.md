@@ -5,6 +5,8 @@ Every rule here follows the official Compose documentation. `sharedUI/` shows th
 ## Composables
 
 - Give a composable one purpose, and split it when it gains a second.
+- A composable that shows something takes `modifier: Modifier = Modifier` and passes it to its outermost element.
+- Put `@Preview` on a separate `private` composable, never on one that the app uses.
 - NEVER add `Boolean` parameters that switch a composable between modes. Write one for each variant, and share their parts.
 - Pass only the values that a composable shows, and functions for its events. NEVER pass a `ViewModel` down to another composable.
 - Accept content as a `@Composable` function parameter when the caller decides what to show.
