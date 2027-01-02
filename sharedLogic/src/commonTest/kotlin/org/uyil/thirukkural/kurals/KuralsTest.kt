@@ -18,8 +18,8 @@ class KuralsTest {
     @Test
     fun kural1KnowsNumberAndChapter() {
         assertEquals((1..KURALS).toList(), kurals.map { it.number })
-        assertEquals(Kural(number = 1, chapter = "கடவுள் வாழ்த்து", firstLine = "அகர முதல எழுத்தெல்லாம் ஆதி", secondLine = "பகவன் முதற்றே உலகு"), kurals.first())
-        assertEquals(Kural(number = KURALS, chapter = "ஊடலுவகை", firstLine = "ஊடுதல் காமத்திற்கு இன்பம் அதற்கின்பம்", secondLine = "கூடி முயங்கப் பெறின்"), kurals.last())
+        assertEquals(Kural(number = 1, part = "அறத்துப்பால்", section = "பாயிரவியல்", chapter = "கடவுள் வாழ்த்து", firstLine = "அகர முதல எழுத்தெல்லாம் ஆதி", secondLine = "பகவன் முதற்றே உலகு"), kurals.first())
+        assertEquals(Kural(number = KURALS, part = "இன்பத்துப்பால்", section = "கற்பியல்", chapter = "ஊடலுவகை", firstLine = "ஊடுதல் காமத்திற்கு இன்பம் அதற்கின்பம்", secondLine = "கூடி முயங்கப் பெறின்"), kurals.last())
     }
 
     @Test
@@ -30,9 +30,31 @@ class KuralsTest {
     }
 
     @Test
+    fun kural1CountsInTheChapter() {
+        assertEquals(List(KURALS) { it % KURALS_IN_CHAPTER + 1 }, kurals.map { it.numberInChapter })
+    }
+
+    @Test
+    fun kural22GroupsTheChapters() {
+        val sections = listOf(
+            Triple("அறத்துப்பால்", "பாயிரவியல்", 1..4),
+            Triple("அறத்துப்பால்", "இல்லறவியல்", 5..24),
+            Triple("அறத்துப்பால்", "துறவறவியல்", 25..37),
+            Triple("அறத்துப்பால்", "ஊழியல்", 38..38),
+            Triple("பொருட்பால்", "அரசியல்", 39..63),
+            Triple("பொருட்பால்", "அங்கவியல்", 64..95),
+            Triple("பொருட்பால்", "ஒழிபியல்", 96..108),
+            Triple("இன்பத்துப்பால்", "களவியல்", 109..115),
+            Triple("இன்பத்துப்பால்", "கற்பியல்", 116..133),
+        )
+
+        assertEquals(sections.flatMap { (part, section, chapters) -> List(chapters.count() * KURALS_IN_CHAPTER) { part to section } }, kurals.map { it.part to it.section })
+    }
+
+    @Test
     fun hasNoDamagedLetters() {
         kurals.forEach { kural ->
-            listOf(kural.chapter, kural.firstLine, kural.secondLine).forEach { text -> assertFalse(brokenTamil.containsMatchIn(text), "${kural.number}: $text") }
+            listOf(kural.part, kural.section, kural.chapter, kural.firstLine, kural.secondLine).forEach { text -> assertFalse(brokenTamil.containsMatchIn(text), "${kural.number}: $text") }
         }
     }
 

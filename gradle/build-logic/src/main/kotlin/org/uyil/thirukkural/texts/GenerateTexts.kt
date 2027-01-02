@@ -18,7 +18,7 @@ private const val KURALS_IN_CHAPTER = 10
 /** Turns each JSON file with the couplets or texts about them into a Kotlin list, so that the apps read no files. */
 @CacheableTask
 abstract class GenerateTexts : DefaultTask() {
-    /** The JSON files. `couplets.json` has the chapters, and every other file has one text, or two lines, for each couplet. */
+    /** The JSON files. `couplets.json` has the parts with their sections and chapters, and every other file has one text, or two lines, for each couplet. */
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.NAME_ONLY)
     abstract val texts: ConfigurableFileCollection
@@ -49,14 +49,15 @@ abstract class GenerateTexts : DefaultTask() {
         }
     }
 
-    private fun readChapters(name: String, chapters: List<*>): List<String> {
+    private fun readChapters(name: String, parts: List<*>): List<String> {
+        val chapters = parts.maps().flatMap { part -> part["sections"].maps().flatMap { section -> section["chapters"].maps().map { chapter -> part + section + chapter } } }
         val count = KURALS / KURALS_IN_CHAPTER
         val lines = List(count) { index ->
-            val chapter = chapters.getOrNull(index) as? Map<*, *>
+            val chapter = chapters.getOrNull(index)
             val first = index * KURALS_IN_CHAPTER + 1
             val couplets = readTexts(name, chapter?.get("couplets"), first until first + KURALS_IN_CHAPTER)
 
-            listOf("${chapter?.get("chapter")}") + couplets.flatMapIndexed { place, couplet -> readLines(name, couplet, first + place) }
+            listOf("part", "section", "chapter").map { key -> checkNotNull(chapter?.get(key)?.toString()) { "$name has no $key for couplet $first." } } + couplets.flatMapIndexed { place, couplet -> readLines(name, couplet, first + place) }
         }
 
         check(chapters.size == count) { "$name has a text for a couplet that does not exist." }
@@ -81,3 +82,5 @@ abstract class GenerateTexts : DefaultTask() {
         return list
     }
 }
+
+private fun Any?.maps(): List<Map<*, *>> = (this as? List<*>).orEmpty().filterIsInstance<Map<*, *>>()

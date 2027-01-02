@@ -6,11 +6,13 @@
   "greetingFromReact": "React: {greeting}",
   "kuralNext": "Next",
   "kuralPrevious": "Previous",
-  "kuralMenu": "Couplet",
-  "kuralNumber": "Couplet {number} of {count}",
-  "kuralOfTheDayButton": "Read today's couplet",
+  "kuralMenu": "குறள்",
+  "kuralNumber": "குறள் {number} / {count}",
+  "kuralNumberInChapter": "அதிகாரத்தில் {number} / {count}",
+  "kuralOfTheDayButton": "இன்றைய குறள்",
   "kuralOfTheDayBack": "Go back to reading",
-  "kuralOfTheDayTitle": "Couplet of the day, {day} {month}",
+  "kuralOfTheDayTitle": "இன்றைய குறள், {month} {day}",
+  "meaningsTitle": "உரை",
   "meaningName": {
     "DrewAndLazarus": "English",
     "Karunanidhi": "Mu. Karunanidhi",
@@ -24,17 +26,17 @@
     "Varadarajan": "Mu. Varadarajan"
   },
   "month": {
-    "1": "January",
-    "2": "February",
-    "3": "March",
-    "4": "April",
-    "5": "May",
-    "6": "June",
-    "7": "July",
-    "8": "August",
-    "9": "September",
-    "10": "October",
-    "11": "November",
-    "12": "December"
+    "1": "ஜனவரி",
+    "2": "பிப்ரவரி",
+    "3": "மார்ச்",
+    "4": "ஏப்ரல்",
+    "5": "மே",
+    "6": "ஜூன்",
+    "7": "ஜூலை",
+    "8": "ஆகஸ்ட்",
+    "9": "செப்டம்பர்",
+    "10": "அக்டோபர்",
+    "11": "நவம்பர்",
+    "12": "டிசம்பர்"
   }
 }

@@ -65,11 +65,11 @@ class KuralAppTest {
     }
 
     @Test
-    fun kural1ShowsNumberAndChapter() = runComposeUiTest {
+    fun kural1ShowsBothNumbers() = runComposeUiTest {
         openApp(storageAt(11))
 
-        onNodeWithText("Couplet 11 of 1330").assertIsDisplayed()
-        onNodeWithText("வான்சிறப்பு").assertIsDisplayed()
+        onNodeWithText("குறள் 11 / 1330").assertIsDisplayed()
+        onNodeWithText("அதிகாரத்தில் 1 / 10").performScrollTo().assertIsDisplayed()
         assertShows(find(11))
     }
 
@@ -183,7 +183,7 @@ class KuralAppTest {
         openApp()
 
         click(dictionary.kuralOfTheDayButton)
-        onNodeWithText("Couplet of the day, 2 January").assertIsDisplayed()
+        onNodeWithText("இன்றைய குறள், ஜனவரி 2").assertIsDisplayed()
         assertShows(getKuralOfTheDay(TODAY))
         onNodeWithText(dictionary.kuralNext).assertDoesNotExist()
         onNodeWithText(dictionary.kuralPrevious).assertDoesNotExist()
@@ -296,6 +296,27 @@ class KuralAppTest {
         onNodeWithText("Karka kasadarak karpavai katrabin\nNirka adharkuth thaga").assertIsDisplayed()
     }
 
+    @Test
+    fun kural22ShowsWhereItBelongs() = runComposeUiTest {
+        openApp()
+
+        val group = onNodeWithText("அறத்துப்பால் › பாயிரவியல்").assertIsDisplayed().getUnclippedBoundsInRoot()
+        val chapter = onNodeWithText("கடவுள் வாழ்த்து").assertIsDisplayed().getUnclippedBoundsInRoot()
+
+        assertTrue(chapter.top >= group.bottom)
+    }
+
+    @Test
+    fun kural23FollowsTheCouplet() = runComposeUiTest {
+        openApp(storageAt(380))
+
+        assertBelongs("அறத்துப்பால் › ஊழியல்", "ஊழ்", "குறள் 380 / 1330", "அதிகாரத்தில் 10 / 10")
+        click(dictionary.kuralNext)
+        assertBelongs("பொருட்பால் › அரசியல்", "இறைமாட்சி", "குறள் 381 / 1330", "அதிகாரத்தில் 1 / 10")
+        click(dictionary.kuralOfTheDayButton)
+        getKuralOfTheDay(TODAY).let { assertBelongs("${it.part} › ${it.section}", it.chapter, dictionary.kuralNumber(it.number), dictionary.kuralNumberInChapter(it.numberInChapter)) }
+    }
+
     private fun find(number: Int): Kural = checkNotNull(getKural(number))
 
     private fun storageAt(number: Int): Storage = FakeStorage().also { Bookmark(it).kural = find(number) }
@@ -327,6 +348,10 @@ class KuralAppTest {
 
     private fun ComposeUiTest.assertShows(kural: Kural) {
         onNodeWithText("${kural.firstLine}\n${kural.secondLine}").performScrollTo().assertIsDisplayed()
+    }
+
+    private fun ComposeUiTest.assertBelongs(vararg texts: String) {
+        texts.forEach { onNodeWithText(it).performScrollTo().assertIsDisplayed() }
     }
 
     private fun ComposeUiTest.assertExplains(kural: Kural, meaning: Meaning) {

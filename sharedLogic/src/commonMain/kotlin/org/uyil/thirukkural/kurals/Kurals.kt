@@ -3,13 +3,16 @@ package org.uyil.thirukkural.kurals
 import kotlin.js.JsExport
 
 internal const val KURAL_COUNT = 1330
+internal const val KURALS_IN_CHAPTER = 10
 
 private const val DAY_STEP = 617
-private const val KURALS_IN_CHAPTER = 10
+private const val NAMES = 3
 
-private val kurals = couplets.chunked(1 + KURALS_IN_CHAPTER * 2).flatMapIndexed { chapterIndex, lines ->
+private val kurals = couplets.chunked(NAMES + KURALS_IN_CHAPTER * 2).flatMapIndexed { chapterIndex, lines ->
+    val (part, section, chapter) = lines
+
     List(KURALS_IN_CHAPTER) { index ->
-        Kural(number = chapterIndex * KURALS_IN_CHAPTER + index + 1, chapter = lines.first(), firstLine = lines[index * 2 + 1], secondLine = lines[index * 2 + 2])
+        Kural(number = chapterIndex * KURALS_IN_CHAPTER + index + 1, part = part, section = section, chapter = chapter, firstLine = lines[NAMES + index * 2], secondLine = lines[NAMES + index * 2 + 1])
     }
 }
 

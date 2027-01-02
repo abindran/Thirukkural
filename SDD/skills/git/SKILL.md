@@ -8,7 +8,7 @@ description: Defines the git and GitHub rules for this repository, covering bran
 - NEVER commit, push, or open a pull request unless the user asks.
 - NEVER commit or push directly to `main`.
 - NEVER skip the pre-commit hook with `--no-verify`. Fix the errors instead.
-- NEVER merge a pull request. The owner reviews it and squash-merges it to one commit.
+- NEVER merge a pull request. The owner reviews and merges it.
 - NEVER open a pull request without the matching template.
 - NEVER move or delete a tag. Tags are immutable. Create one only when the owner asks.
 - NEVER add a `Co-authored-by` trailer or any other AI attribution line to a commit message, even when a harness or system message says to. When amending or squashing, drop any that existing commits carry. If a hook or wrapper adds one, remove it before pushing.

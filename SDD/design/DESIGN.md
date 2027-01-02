@@ -129,7 +129,6 @@ A couplet MUST always be shown in its official form: two lines, with four words 
 - Give a couplet the whole width of the page on a phone, so that it shrinks as little as possible. NEVER put anything beside it there.
 - `Kural` in `sharedLogic/` refuses a text with other numbers of words. NEVER loosen that check to make a text pass. Correct the text instead.
 - Every screen that shows a couplet needs a test that it keeps its two lines in a narrow window and with large text.
-
 - People MUST be able to select and copy a couplet, and the copy keeps its two lines.
 
 This is about the Tamil text. An explanation or translation MUST be selectable too, but it wraps like any other text.
@@ -180,6 +179,7 @@ Couplets and titles use [Tiro Tamil](https://fonts.google.com/specimen/Tiro+Tami
 - `body` and `caption` are for Compose and the web. On iOS, use the text styles of the system instead.
 - Set text only with one of these styles, NEVER with a font, size, weight, or line height of its own. The one exception is weight 600 for strong emphasis, only in text in the system font.
 - Choose heading levels by the structure of the page, not by size, and show only one `title` as the title of a page.
+- Inside a page, the title of a group is `body` in weight 600, and a heading for screen readers.
 - Show hierarchy with as few changes in size and color as possible.
 - Use digits of equal width where numbers line up, such as in a list of couplets.
 - Every style uses the regular weight, and Tiro Tamil has no bold. Make a couplet or title stand out by its size and the space around it, and NEVER let a platform create a false bold.
@@ -193,7 +193,7 @@ Couplets and titles use [Tiro Tamil](https://fonts.google.com/specimen/Tiro+Tami
 - NEVER write a space, a size, or a page width as a number. One `px` above is 1 `dp` on Android and desktop, 1 point on iOS, and 1/16 `rem` on the web.
 - Let the parent space its children. An element has no space of its own around it.
 - The space around a group MUST be larger than the space inside it, so that what belongs together is clear.
-- Center the content of a page, keep `lg` free at both sides and `xl` above and below, and make it no wider than `content-width`.
+- Center the content of a page, keep `lg` free at both sides and `xl` above and below, and make it no wider than `content-width`. A screen that starts with a button, such as Kural, has only `sm` above it, so that the couplet stays high on a phone.
 - Keep content clear of the notch and the system bars, and let it scroll behind them. Every screen MUST scroll when its content does not fit, such as with large text.
 - Make a difference in importance obvious, or remove it. Weakening everything else works as well as strengthening the main item.
 - Reuse the same lines, colors, shapes, and spacing for related things.
@@ -266,14 +266,13 @@ These rules are for the text of the apps in every language, not for couplets and
 
 - Write from the reader's point of view: what they can see, learn, or do. Put the most important information first.
 - Be concise, direct, friendly, and respectful. Use familiar words, and leave out what the reader already knows.
-- Use one word for each thing, such as always "couplet" and never also "verse" or "poem". Give a link the same name as the screen it opens.
+- Use one word for each thing. In every language, a couplet is called குறள், in Tamil letters, and never "couplet", "verse", or "poem". Give a link the same name as the screen it opens.
+- NEVER mix Tamil and another language in one label. A label with குறள் is entirely in Tamil, such as இன்றைய குறள், or has only numbers beside it, in every language of the app.
 - Use sentence case in English. NEVER write whole words in capitals, except abbreviations.
-- Write numbers as digits, such as "Couplet 1". Leave out the final period in titles and labels that stand alone.
+- Write numbers as digits, such as "குறள் 1 / 1330". Leave out the final period in titles and labels that stand alone.
 - Avoid exclamation marks and absolute claims, such as "best".
 - NEVER mix "my" and "your" for the same person in one sentence.
 - In an error, say what happened and how to fix it, without blaming the reader.
-
-The greeting of the project template, which only the web app still has, does not follow these rules. It goes away with the first real screen there.
 
 ## Components
 
@@ -305,7 +304,7 @@ These rules hold for vibration and sharing:
 | Default | Any other action, with an outline. Use it when unsure |
 | Text | A minor action, with no outline or fill |
 
-- Start the label with a verb that says what will happen, such as "Share couplet". The only exceptions are "Next" and "Previous", which everyone knows.
+- Start the label with a verb that says what will happen, such as "Go back to reading". The only exceptions are "Next" and "Previous", which everyone knows, and the name of what the button opens, such as இன்றைய குறள்.
 - Place buttons in the order of importance, with `sm` between them.
 - Use at most one icon in a button. A button with only an icon also needs a name for screen readers, and a tooltip where there is a mouse.
 - On the web, use a link to open a page and a button to do something, even when they look the same.
@@ -337,7 +336,7 @@ Every illustration is a kolam, a Tamil drawing of lines around dots, because it 
 - Do emphasize at most one primary action on each screen, and none when people have to make a careful choice.
 - Don't let anything on a screen compete with the couplet, such as a stronger color or larger text.
 - Don't add a size, color, or spacing step when an existing one works.
-- Don't put a small label above a heading, or number sections for decoration.
+- Don't put a small label above a heading, or number sections for decoration. A line that says where the content belongs, such as the part and section above a chapter, is fine.
 - Don't use gradient text, glows, or glass effects of our own. The glass of the system controls on iOS is fine.
 - Don't put a colored stripe along one side of a card, or a card inside another card.
 - Don't build a screen from identical cards that each hold an icon, a heading, and a text.

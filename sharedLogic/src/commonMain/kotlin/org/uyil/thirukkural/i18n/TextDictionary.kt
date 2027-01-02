@@ -1,5 +1,6 @@
 package org.uyil.thirukkural.i18n
 
+import org.uyil.thirukkural.kurals.KURALS_IN_CHAPTER
 import org.uyil.thirukkural.kurals.KURAL_COUNT
 import org.uyil.thirukkural.kurals.Meaning
 import kotlin.time.Duration.Companion.days
@@ -14,12 +15,15 @@ internal class TextDictionary(private val texts: Map<String, String>) : Dictiona
     override val kuralMenu: String by texts
     override val kuralOfTheDayButton: String by texts
     override val kuralOfTheDayBack: String by texts
+    override val meaningsTitle: String by texts
 
     override fun greetingHello(name: String): String = fill("greetingHello", "name" to name) // No I18N
 
     override fun greetingFromReact(greeting: String): String = fill("greetingFromReact", "greeting" to greeting) // No I18N
 
     override fun kuralNumber(number: Int): String = fill("kuralNumber", "number" to number, "count" to KURAL_COUNT) // No I18N
+
+    override fun kuralNumberInChapter(number: Int): String = fill("kuralNumberInChapter", "number" to number, "count" to KURALS_IN_CHAPTER) // No I18N
 
     override fun kuralOfTheDayTitle(epochDay: Int): String {
         val (_, month, day) = Instant.fromEpochSeconds(epochDay.days.inWholeSeconds).toString().substringBefore('T').split('-').map { it.toInt() }

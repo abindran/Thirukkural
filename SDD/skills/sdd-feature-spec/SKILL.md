@@ -58,7 +58,7 @@ When a criterion that is already built changes, save the new text together with 
    | `sharedUI/` | The same | Android and desktop |
    | `webApp/tests/` | `test('KURAL-1: finds a couplet', …)` | Web |
 
-   The iOS app has no test folder yet. The first SwiftUI screen adds it, here and in the script.
+   Tests in other places, such as `sharedViewModels/`, do not count for a criterion. The iOS app has no test folder yet. The first SwiftUI screen adds it, here and in the script.
 
 4. Write the code until the tests pass. NEVER skip a test, or change it only to make it pass. If a criterion turns out to be wrong, stop and ask the user.
 

@@ -21,12 +21,25 @@ useCases:
     criteria:
       - id: KURAL-1
         planned: [ios, web]
-        then: the app shall show a couplet with its number and the name of its chapter
+        then: the app shall show each couplet with its number among all 1330 and its number among the 10 of its chapter
       - id: KURAL-2
         apps: [android, desktop, ios]
         planned: [ios]
         if: there is no internet connection
         then: the app shall still show every couplet, its English letters, and its meanings
+  - title: Know where a couplet belongs
+    story:
+      asA: reader
+      iWant: to see which part and section of the Thirukkural a couplet belongs to
+      soThat: I understand its theme and its place in the whole work
+    criteria:
+      - id: KURAL-22
+        planned: [ios, web]
+        then: the app shall show the part, the section, and the chapter of each couplet in Tamil, from the widest to the narrowest
+      - id: KURAL-23
+        planned: [ios, web]
+        when: a reader goes to another couplet or opens the couplet of the day
+        then: the app shall show the names and both numbers that belong to that couplet
   - title: Understand a couplet
     story:
       asA: student

@@ -30,6 +30,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -48,6 +49,7 @@ import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.Font
 import org.uyil.thirukkural.colors.ColorRole
 import org.uyil.thirukkural.colors.getColor
+import org.uyil.thirukkural.i18n.getDictionary
 import org.uyil.thirukkural.kurals.Meaning
 import org.uyil.thirukkural.kurals.getFirstKural
 import org.uyil.thirukkural.kurals.getMeaning
@@ -78,7 +80,7 @@ class KuralScreenTest {
     fun marksTheLanguageOfTamil() = runComposeUiTest {
         setContent { ThirukkuralTheme { Screen() } }
 
-        mapOf(kural.chapter to "ta", couplet to "ta", letters to "ta-Latn", explanation to "ta").forEach { (text, language) ->
+        mapOf("${kural.part} › ${kural.section}" to "ta", kural.chapter to "ta", getDictionary().kuralNumber(1) to "ta", getDictionary().kuralNumberInChapter(1) to "ta", "உரை" to "ta", couplet to "ta", letters to "ta-Latn", explanation to "ta").forEach { (text, language) ->
             val languages = onNodeWithText(text).fetchSemanticsNode().config[SemanticsProperties.Text].flatMap { it.spanStyles }.map { it.item.localeList }
 
             assertEquals(listOf<LocaleList?>(LocaleList(language)), languages)
@@ -145,10 +147,32 @@ class KuralScreenTest {
 
     @Test
     fun scrollsInAShortWindow() = runComposeUiTest {
-        setContent { ThirukkuralTheme { Screen(modifier = Modifier.height(100.dp)) } }
+        setContent { ThirukkuralTheme { Screen(modifier = Modifier.height(200.dp)) } }
 
         onNodeWithText(explanation).assertIsNotDisplayed()
         onNodeWithText(explanation).performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun keepsTheTopActionsInPlace() = runComposeUiTest {
+        setContent { ThirukkuralTheme { Screen(modifier = Modifier.height(300.dp)) } }
+
+        val top = onNodeWithText("Top").assertIsDisplayed().getUnclippedBoundsInRoot()
+
+        onNodeWithText(explanation).performScrollTo().assertIsDisplayed()
+        onNodeWithText(kural.chapter).assertIsNotDisplayed()
+        assertEquals(top, onNodeWithText("Top").assertIsDisplayed().getUnclippedBoundsInRoot())
+    }
+
+    @Test
+    fun namesTheGroups() = runComposeUiTest {
+        setContent { ThirukkuralTheme { Screen() } }
+
+        val (chapter, title) = onAllNodes(isHeading()).fetchSemanticsNodes().map { node -> node.config[SemanticsProperties.Text].single().text }
+        val (numberBottom, coupletTop, lettersTop, coupletBottom) = listOf(onNodeWithText(getDictionary().kuralNumber(1)).getUnclippedBoundsInRoot().bottom, onNodeWithText(couplet).getUnclippedBoundsInRoot().top, onNodeWithText(letters).getUnclippedBoundsInRoot().top, onNodeWithText(couplet).getUnclippedBoundsInRoot().bottom)
+
+        assertEquals(listOf(kural.chapter, "உரை"), listOf(chapter, title))
+        assertTrue(coupletTop - numberBottom > lettersTop - coupletBottom, "The couplet is not apart from its chapter")
     }
 
     @Test

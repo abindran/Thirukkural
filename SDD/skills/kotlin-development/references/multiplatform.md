@@ -29,7 +29,7 @@ The apps share their logic and design values, not every screen:
 Take the first of these that works:
 
 1. A multiplatform library that is already a dependency.
-2. An interface in `commonMain`, with an `expect` function that returns it, as in `Platform.kt`. Tests can then use a fake.
+2. An interface in `commonMain`, with an `expect` function that returns it, as in `Platform.kt`. Tests can then use a fake. If one platform needs something to create it, such as the `Context` of Android, write a plain function in each platform source set instead, as `createStorage` does, and call it where the app starts.
 3. An `expect` function or property, for a single simple value.
 
 NEVER use an `expect` class where an interface is enough. They are still in beta, and the compiler warns about them, which fails the build here.
@@ -56,7 +56,7 @@ NEVER use an `expect` class where an interface is enough. They are still in beta
 
 ## Tests
 
-- Test shared logic in `commonTest`, with `kotlin.test` only. Those tests run on every target.
+- Test shared logic, and each `ViewModel`, in the `commonTest` of its module, with `kotlin.test` only. Those tests run on every target of the module.
 - Start the name of a test that proves an acceptance criterion with its id, as in `kural1FindsACouplet`, and keep it within the 30 characters that detekt allows.
 - Test screens as [Compose tests](compose.md#tests) says.
 - Test an `actual` declaration in the test source set of its platform.
