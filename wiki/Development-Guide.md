@@ -44,6 +44,16 @@ The name under the app icon is the exception. Android, iOS, and the browser tab 
 
 Write SCSS only, in a file beside the component, such as `webApp/src/components/Greeting/Greeting.scss`. Styles for the whole page go in `webApp/src/styles/global.scss`. Use `rem` or `em` for font sizes, hex values for colors, and kebab-case for classes and animations. `pnpm lint` reports the rest.
 
+## Change the iOS app
+
+Screens belong in `sharedUI/`. Write Swift in `iosApp/iosApp/` only to start the app, or to use something that only iOS has.
+
+1. Run `pnpm lint:fix`. It formats the Swift code and fixes what it can, then reports the rest.
+2. Run `pnpm check:swift`. It builds the app and finds unused code, which `pnpm lint` cannot do.
+3. Fix the code that they report. Do not turn off a rule in `.swift-format` or `.swiftlint.yml`.
+
+The pre-commit hook does not run `pnpm check:swift`, so run it yourself. Do the same after you rename something in `sharedUI/` that the Swift code uses. [Architecture](Architecture#swift-checks) shows how these checks work.
+
 ## Add a dependency
 
 For Kotlin and Android:

@@ -124,4 +124,6 @@ flowchart TD
 
 - `pnpm lint:swift` runs `swift format lint` with every rule in `.swift-format`, then `swiftlint lint`. `pnpm lint:fix` first runs `swift format format` and `swiftlint lint --fix`. On other systems those checks are skipped.
 - `pnpm check:swift` builds the iOS app, then runs `swiftlint analyze` with the compiler log. Analyze uses the `analyzer_rules` in `.swiftlint.yml` to find unused code.
+- You do not install SwiftLint. `scripts/swiftlint.ts` downloads a fixed version the first time it is needed, and verifies its checksum. `swift format` comes with Xcode.
+- The compiler uses the Swift 6 mode. That and the other strict settings are in `iosApp/Configuration/Config.xcconfig`. Settings in the Xcode project would override them, so `pnpm test:scripts` fails if it sets one of them too.
 - The pre-commit hook runs `pnpm lint`. CI on macOS runs `pnpm lint:swift` and `pnpm check:swift`.

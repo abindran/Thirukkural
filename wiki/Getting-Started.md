@@ -65,6 +65,7 @@ To run the iOS app on a real device, set `TEAM_ID` in `iosApp/Configuration/Conf
 | `pnpm build:shared` | Builds only the shared Kotlin code for the web                                                     |
 | `pnpm lint`         | Checks formatting, code, styles, Android resources, hardcoded text, the agent rules, and this wiki |
 | `pnpm lint:fix`     | Fixes what it can, then reports the rest                                                           |
+| `pnpm lint:swift`   | Checks only the format and style of the Swift code. Needs Xcode                                    |
 | `pnpm check:types`  | Checks the TypeScript types, and compiles the Kotlin code of every app with warnings as errors     |
 | `pnpm check:swift`  | Builds the iOS app with warnings as errors, and finds unused Swift code. Needs Xcode               |
 | `pnpm check:sdd`    | Checks only the agent rules, the skills, and this wiki                                             |
@@ -76,7 +77,7 @@ The [Development Guide](Development-Guide#run-the-tests) lists the commands that
 
 ## Set up your editor
 
-For the web app and the scripts, install the **ESLint**, **Prettier**, and **Stylelint** extensions or plugins to see problems as you type. For Kotlin, Android Studio shows compiler and Android Lint problems by itself.
+For the web app and the scripts, install the **ESLint**, **Prettier**, and **Stylelint** extensions or plugins to see problems as you type. For Kotlin, Android Studio shows compiler and Android Lint problems by itself. For Swift, Xcode shows compiler problems, but not those of SwiftLint, so run `pnpm lint:swift` to see them.
 
 ## Common problems
 
