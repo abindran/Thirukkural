@@ -1,60 +1,24 @@
-This is a Kotlin Multiplatform project targeting Android, iOS, Web, Desktop (JVM).
+# Thirukkural
 
-- [/iosApp](./iosApp/iosApp) contains an iOS application. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+The source code of the Thirukkural app for Android, iOS, desktop, and the web. It is built with [Kotlin Multiplatform](https://kotlinlang.org/multiplatform/), Compose Multiplatform, and React.
 
-- [/sharedLogic](./sharedLogic/src) is for the code that will be shared between app targets in the project.
-  The most important subfolder is [commonMain](./sharedLogic/src/commonMain/kotlin). If preferred, you
-  can add code to the platform-specific folders here too.
+## Quick start
 
-- [/sharedUI](./sharedUI/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./sharedUI/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./sharedUI/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./sharedUI/src/jvmMain/kotlin)
-    folder is the appropriate location.
+With the Node.js version in `.node-version`, [pnpm](https://pnpm.io), a JDK, and the Android SDK installed:
 
-- [/webApp](./webApp) contains a React web application. It uses the Kotlin/JS library produced
-  by the [sharedLogic](./sharedLogic) module.
+```sh
+pnpm install
+pnpm start
+```
 
-### Documentation
+Then open <http://localhost:8080> for the web app. To set up a new machine or run the other apps, follow [Getting Started](https://github.com/abindran/Thirukkural/wiki/Getting-Started).
 
-The [project wiki](https://github.com/abindran/Thirukkural/wiki) has the developer guides:
+## Documentation
+
+The [project wiki](https://github.com/abindran/Thirukkural/wiki) has the developer guides and the application architecture:
 
 - [Getting Started](https://github.com/abindran/Thirukkural/wiki/Getting-Started): install the tools and run each app
 - [Architecture](https://github.com/abindran/Thirukkural/wiki/Architecture): how the modules, apps, and checks fit together
 - [Development Guide](https://github.com/abindran/Thirukkural/wiki/Development-Guide): add shared code, screens, and dependencies, and run the tests
 - [Contributing](https://github.com/abindran/Thirukkural/wiki/Contributing): branches, commits, and pull requests
 - [AI Agents](https://github.com/abindran/Thirukkural/wiki/AI-Agents): the rules AI coding agents follow
-
-### Running the apps
-
-Use the run configurations provided by the run widget in your IDE's toolbar. You can also use these commands and options:
-
-- Android app: `./gradlew :androidApp:assembleDebug`
-- Desktop app:
-  - Hot reload: `./gradlew :desktopApp:hotRun --auto`
-  - Standard run: `./gradlew :desktopApp:run`
-- Web app:
-  1. Install [Node.js](https://nodejs.org/en/download) and [pnpm](https://pnpm.io/installation)
-  2. Build and run the web application:
-     ```shell
-     pnpm install
-     pnpm start
-     ```
-- iOS app: open the [/iosApp](./iosApp) directory in Xcode and run it from there.
-
-### Running tests
-
-Use the run button in your IDE's editor gutter, or run tests using Gradle tasks:
-
-- Android tests: `./gradlew :sharedUI:testAndroidHostTest :sharedLogic:testAndroidHostTest`
-- Desktop tests: `./gradlew :sharedUI:jvmTest :sharedLogic:jvmTest`
-- Web tests: `./gradlew :sharedLogic:jsTest`
-- iOS tests: `./gradlew :sharedUI:iosSimulatorArm64Test :sharedLogic:iosSimulatorArm64Test`
-
----
-
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
