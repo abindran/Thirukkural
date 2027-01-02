@@ -6,8 +6,8 @@ description: Defines how to write TypeScript, React, and SCSS that stay simple a
 ## Workflow
 
 1. Make the change.
-2. Run `pnpm lint:fix`, which formats and lints, then `pnpm check:types`, then `pnpm build`. Fix what they report and rerun until all pass.
-3. For a visible change, check the page on the dev server. `pnpm start` runs it at port 8080. Run it in the background, and stop it when the task is done, but only if you started it.
+2. Run `pnpm lint:fix`, which formats and lints, then `pnpm check:types`. After changing `webApp/`, also run `pnpm build`, and after changing scripts, `pnpm test:scripts`. Fix what they report and rerun until all pass.
+3. For a visible change, check the page on the dev server, which `pnpm start` runs at port 8080. Run it in the background, and stop it when the task is done, but only if you started it.
 
 ## TypeScript
 
@@ -34,7 +34,7 @@ The types of `sharedLogic` exist only after Gradle generates them, so `pnpm lint
 
 - Put the styles of a component in an `.scss` file beside it, and import that file in the component. Global styles go in `webApp/src/styles/global.scss`, which `webApp/index.html` loads, so that they apply before the scripts run.
 - Load shared variables and mixins with `@use`, never `@import`.
-- Use `rem` or `em` for font sizes, kebab-case for classes and animations, and numbers for font weights. Write colors as hex values, never names.
+- Use `rem`, `em`, or `%` for font sizes, no unit for line heights, kebab-case for classes and animations, and numbers for font weights. Write colors as hex values, never names.
 - Write class names in full instead of `&-suffix`, and nest at most 3 levels.
 - An animation name that TypeScript compares, such as `fade-out` in `webApp/src/components/Greeting/Greeting.tsx`, must match the SCSS file. No check catches a difference, so change both together.
 

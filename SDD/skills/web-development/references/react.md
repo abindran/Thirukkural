@@ -2,16 +2,10 @@
 
 The app runs only in the browser, built with Vite. NEVER use patterns for Next.js, server rendering, or server components. Before using an API, check that the React version in `webApp/package.json` has it.
 
-## Keep it simple
-
-- Before writing a component, hook, or helper, look for one in `webApp/src/` that already does it, and use or extend that. NEVER leave two that do the same.
-- NEVER add an abstraction, prop, option, or wrapper for a need that does not exist yet. Extract shared code once a second place uses it.
-- Put logic that other apps need too in `sharedLogic/`, not in React.
-- NEVER add a dependency for something that React, the browser, or a few lines of code can do. Ask the user before adding one.
-- Delete code that your change leaves unused.
-
 ## Components
 
+- Put logic that other apps need too in `sharedLogic/`, not in React.
+- Extract a shared component, hook, or helper once a second place uses it.
 - Give a component one purpose, and split it when it gains a second.
 - NEVER add boolean props that switch a component between modes, such as `isEditing` and `isCompact`. Write a component for each variant, and share their parts.
 - Pass content as `children`, not through `renderHeader`-style props. Use a function only when the parent must give data to the content.
