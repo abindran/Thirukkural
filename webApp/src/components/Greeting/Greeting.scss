@@ -13,45 +13,36 @@
   background-color: var(--color-primary);
   border: none;
   border-radius: var(--rounded-md);
-  transition: filter 0.3s;
+  transition: filter var(--motion-state-change);
 
   &:hover {
     filter: brightness(0.92);
+  }
+
+  &:active {
+    filter: brightness(0.84);
   }
 }
 
 .greeting-content {
   display: grid;
+  visibility: hidden;
   gap: var(--spacing-md);
   justify-items: center;
-  pointer-events: none;
-  animation: fade-in-from-top 0.5s forwards;
+  opacity: 0;
+  transform: scale(0.95);
+  transition:
+    opacity var(--motion-exit),
+    transform var(--motion-exit),
+    visibility var(--motion-exit);
 
-  &.fade-out {
-    animation: fade-out 0.5s forwards;
-  }
-}
-
-@keyframes fade-in-from-top {
-  from {
-    opacity: 0;
-    transform: translateY(-100%);
-  }
-
-  to {
+  &.shown {
+    visibility: visible;
     opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fade-out {
-  from {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  to {
-    opacity: 0;
-    transform: translateY(-100%);
+    transform: none;
+    transition:
+      opacity var(--motion-enter),
+      transform var(--motion-enter),
+      visibility var(--motion-enter);
   }
 }

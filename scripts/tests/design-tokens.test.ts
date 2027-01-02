@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { compareTokens, readAndroidColors, readTextStyles } from '../design-tokens.ts';
+import { checkDesignFormat, compareTokens, readAndroidColors, readTokenGroups } from '../design-tokens.ts';
 
 const actual = { background: '#fbf7f0', primary: '#874d00' };
 
@@ -26,6 +26,17 @@ test('reads the colors of an Android file', () => {
 });
 
 test('reads the text styles of the design file', () => {
-  assert.deepEqual(readTextStyles({ title: { fontFamily: 'Tiro Tamil', fontSize: '24px', lineHeight: 1.5 }, body: { fontSize: '16px' } }), { 'title fontFamily': 'Tiro Tamil', 'title fontSize': '24px', 'title lineHeight': '1.5', 'body fontSize': '16px' });
-  assert.deepEqual(readTextStyles(undefined), {});
+  assert.deepEqual(readTokenGroups({ title: { fontFamily: 'Tiro Tamil', fontSize: '24px', lineHeight: 1.5 }, body: { fontSize: '16px' } }), { 'title fontFamily': 'Tiro Tamil', 'title fontSize': '24px', 'title lineHeight': '1.5', 'body fontSize': '16px' });
+  assert.deepEqual(readTokenGroups(undefined), {});
+});
+
+const designFile = (color: string, sections: string[]): string => `---\nname: Example\ncolors:\n  primary: '${color}'\ntypography:\n  body:\n    fontFamily: Tiro Tamil\n    fontSize: 16px\nspacing:\n  md: 16px\n---\n\n${sections.map((section) => `## ${section}\n\nText.\n`).join('\n')}`;
+
+test('accepts a design file in the format of Google', () => {
+  assert.deepEqual(checkDesignFormat(designFile('#874d00', ['Overview', 'Colors', 'Typography'])), []);
+});
+
+test('reports a design file that breaks the format', () => {
+  assert.notDeepEqual(checkDesignFormat(designFile('#874d00', ['Typography', 'Colors', 'Overview'])), []);
+  assert.notDeepEqual(checkDesignFormat(designFile('brownish', ['Overview', 'Colors', 'Typography'])), []);
 });

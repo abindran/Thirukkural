@@ -19,6 +19,6 @@ class SpaceTest {
 
     @Test
     fun namesTokensAfterTheirUse() {
-        assertEquals(listOf("xs", "sm", "md", "lg", "xl", "xxl", "control", "wide-window", "content-width"), Space.entries.map { it.tokenName })
+        assertEquals(listOf("xs", "sm", "md", "lg", "xl", "xxl", "control", "wide-window", "content-width", "focus-outline"), Space.entries.map { it.tokenName })
     }
 }

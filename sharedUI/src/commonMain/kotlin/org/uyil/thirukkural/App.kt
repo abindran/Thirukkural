@@ -32,6 +32,8 @@ import org.uyil.thirukkural.theme.ThirukkuralTheme
 import org.uyil.thirukkural.theme.couplet
 import org.uyil.thirukkural.theme.coupletLarge
 import org.uyil.thirukkural.theme.dp
+import org.uyil.thirukkural.theme.enterTransition
+import org.uyil.thirukkural.theme.exitTransition
 import thirukkural.sharedui.generated.resources.Res
 import thirukkural.sharedui.generated.resources.compose_multiplatform
 
@@ -75,7 +77,7 @@ private fun GreetingButton(modifier: Modifier = Modifier) {
         Button(onClick = { isGreetingShown = !isGreetingShown }) {
             Text(dictionary.greetingButton)
         }
-        AnimatedVisibility(isGreetingShown) {
+        AnimatedVisibility(isGreetingShown, enter = enterTransition, exit = exitTransition) {
             val greeting = remember { Greeting().greet() }
             Column(
                 modifier = Modifier.padding(top = Space.Lg.dp),

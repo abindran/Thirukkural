@@ -34,7 +34,7 @@ test('breaks a title that is wider than the phone', async ({ homePage, page }) =
   await homePage.chapter.evaluate((title) => {
     title.replaceChildren('எழுத்தெல்லாம்'.repeat(6));
   });
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await expect.poll(async () => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });
 
 for (const { rootSize, width } of [

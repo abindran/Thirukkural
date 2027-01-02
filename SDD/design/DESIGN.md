@@ -82,19 +82,37 @@ spacing:
   control: 48px
   wide-window: 840px
   content-width: 896px
+  focus-outline: 3px
 rounded:
   sm: 4px
   md: 6px
   lg: 8px
+motion:
+  state-change:
+    duration: 200ms
+    timingFunction: cubic-bezier(0.645, 0.045, 0.355, 1)
+  enter:
+    duration: 300ms
+    timingFunction: cubic-bezier(0.08, 0.82, 0.17, 1)
+  exit:
+    duration: 200ms
+    timingFunction: cubic-bezier(0.78, 0.14, 0.15, 0.86)
 ---
 
 # Design
 
-This file owns every design decision for the apps, in the [DESIGN.md format](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md). When a task needs a decision that is missing here, ask the user, then record it here before using it.
+This file owns every design decision for the apps, in the [DESIGN.md format](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md), which `pnpm check:sdd` checks with the checker of Google. When a task needs a decision that is missing here, ask the user, then record it here before using it.
 
 ## Overview
 
 The couplet is the most important thing on every screen. Build most of a screen from the page and text colors, and keep other colors for actions and messages. The apps look like one family, but each keeps the components and behavior that its platform is known for.
+
+Judge every design choice against the four values of [Ant Design](https://ant.design/docs/spec/values):
+
+- **Natural:** it behaves the way people expect and takes little effort to understand.
+- **Certain:** the same thing looks and works the same everywhere, with the fewest elements that do the job.
+- **Meaningful:** every element helps the reader, and attention stays on the couplet.
+- **Growing:** new content and screens fit without a redesign.
 
 ## The couplet
 
@@ -113,7 +131,7 @@ This is about the Tamil text. An explanation or translation wraps like any other
 `sharedLogic/src/commonMain/kotlin/org/uyil/thirukkural/colors/` makes every color, and every app reads them from there. The values above are those of the default theme, Gold. `pnpm check:sdd` fails if they differ from the code.
 
 - NEVER write a color value anywhere else, except the original colors of a logo or illustration, and the page color that Android shows before the app starts, in the two `colors.xml` files of `androidApp/`. `pnpm check:sdd` checks that one too. [Compose](../skills/kotlin-development/references/compose.md) and the [web app](../skills/web-development/SKILL.md) each say how to use a token.
-- Every screen MUST work in light and dark, and with every theme. The mode follows the setting of the device.
+- Every screen MUST work in light and dark, and with every theme, with the same content and hierarchy in each. The mode follows the setting of the device.
 - NEVER use pure white or pure black for a page or for text, except for a label on a filled color.
 - NEVER show a state by color alone. Every status message also has an icon and text, because a theme can look like a status: the green theme looks like success.
 
@@ -153,6 +171,8 @@ Couplets and titles use [Tiro Tamil](https://fonts.google.com/specimen/Tiro+Tami
 - One `px` above is 1 `sp` on Android and desktop, 1 point on iOS, and 1/16 `rem` on the web. Every style MUST grow with the text size that the user set, also where the font is our own. Only a couplet stops growing when its lines fill the width, as [The couplet](#the-couplet) says.
 - `body` and `caption` are for Compose and the web. On iOS, use the text styles of the system instead.
 - Set text only with one of these styles, NEVER with a font, size, weight, or line height of its own. The one exception is weight 600 for strong emphasis, only in text in the system font.
+- Choose heading levels by the structure of the page, not by size, and show only one `title` as the title of a page.
+- Show hierarchy with as few changes in size and color as possible.
 - Use digits of equal width where numbers line up, such as in a list of couplets.
 - Every style uses the regular weight, and Tiro Tamil has no bold. Make a couplet or title stand out by its size and the space around it, and NEVER let a platform create a false bold.
 - NEVER make the line height of Tamil text lower than 1.4, because its letters reach far above and below the line.
@@ -167,6 +187,10 @@ Couplets and titles use [Tiro Tamil](https://fonts.google.com/specimen/Tiro+Tami
 - The space around a group MUST be larger than the space inside it, so that what belongs together is clear.
 - Center the content of a page, keep `lg` free at both sides and `xl` above and below, and make it no wider than `content-width`.
 - Keep content clear of the notch and the system bars, and let it scroll behind them. Every screen MUST scroll when its content does not fit, such as with large text.
+- Make a difference in importance obvious, or remove it. Weakening everything else works as well as strengthening the main item.
+- Reuse the same lines, colors, shapes, and spacing for related things.
+- Show at most two cards side by side in a wide window, and one in a narrow one.
+- Align numbers that people compare to the end of the line.
 - Line up elements and text on shared edges. The lines of a couplet start at the same edge as the name of its chapter, and only the group is centered.
 
 | Token | Use |
@@ -180,9 +204,17 @@ Couplets and titles use [Tiro Tamil](https://fonts.google.com/specimen/Tiro+Tami
 | `control` | The least height of anything that the user taps, and the least width if it has only an icon |
 | `wide-window` | The window width from which a layout uses its wide form, on every device |
 | `content-width` | The widest that the content of a page may be |
+| `focus-outline` | The thickness of the outline around the element that has the keyboard focus, and its distance from it |
 
 - Set `control` as a minimum, so that the element can grow with its text.
 - Choose a layout by the width of the window, NEVER by the kind of device.
+- Everything that works by touch or mouse MUST also work with a keyboard, and show where the focus is. The web app draws the outline in `primary` around every element. Android and desktop keep the one of Material, and iOS its own. NEVER remove it.
+
+## Elevation & Depth
+
+- Use a shadow only to show that an element sits above another, such as a dialog or a menu. Content on the page, such as a card, has a `border` outline instead.
+- Android and desktop use the shadows of Material for those elements, and iOS those of its system. The web app has no shadow yet. Ask the user for its values when the first element needs one, and share them like the other values.
+- In the dark mode a shadow barely shows, so give such an element the `surface` background, which is lighter than the page.
 
 ## Shapes
 
@@ -198,3 +230,84 @@ Couplets and titles use [Tiro Tamil](https://fonts.google.com/specimen/Tiro+Tami
 | `sm` | Small elements, such as a tag |
 | `md` | Controls, such as a button or a field |
 | `lg` | Containers, such as a card or a dialog |
+
+## Motion
+
+`Motion` in `sharedLogic/src/commonMain/kotlin/org/uyil/thirukkural/motion/` holds the `motion` values above, which `pnpm check:sdd` checks too. They come from Ant Design. NEVER write a duration or an easing by hand. On iOS, keep the animations of the system for what it animates itself.
+
+- Animate only to keep context, explain a change, or give feedback. Nothing moves on its own or loops, except a sign of progress. NEVER animate the text of a couplet while someone reads it.
+- NEVER animate an action that people repeat constantly, such as going to the next couplet with the keyboard. Show its result at once.
+- Animate only opacity, scale, position, and colors, and on the web also `filter`, `box-shadow`, and `visibility`. Other properties can make a screen stutter.
+- NEVER grow an element from nothing. Start it at 95% of its size and fade it in.
+- An animation MUST be able to turn around before it ends, without starting over, when people change their mind.
+- When several elements leave, they leave together.
+- Open a popup, such as a menu, from the control that opened it, and close it back toward that control.
+- Give feedback to a mouse on hover, but NEVER move an element then, because a tap on a touch screen also triggers it.
+- Follow the setting of people who prefer less motion. The web app and Android turn these animations off by themselves, and iOS screens MUST check the setting. A desktop app cannot read it yet. Everything MUST still work and make sense without motion.
+
+| Token | Use |
+| --- | --- |
+| `state-change` | An element that changes in place, such as a button that is pressed |
+| `enter` | An element that appears |
+| `exit` | The same element when it leaves, which is faster |
+
+## Voice & Content Strategy
+
+These rules are for the text of the apps in every language, not for couplets and their explanations.
+
+- Write from the reader's point of view: what they can see, learn, or do. Put the most important information first.
+- Be concise, direct, friendly, and respectful. Use familiar words, and leave out what the reader already knows.
+- Use one word for each thing, such as always "couplet" and never also "verse" or "poem". Give a link the same name as the screen it opens.
+- Use sentence case in English. NEVER write whole words in capitals, except abbreviations.
+- Write numbers as digits, such as "Couplet 1". Leave out the final period in titles and labels that stand alone.
+- Avoid exclamation marks and absolute claims, such as "best".
+- NEVER mix "my" and "your" for the same person in one sentence.
+- In an error, say what happened and how to fix it, without blaming the reader.
+
+The greeting of the project template does not follow these rules. It goes away with the first real screen.
+
+## Components
+
+Every component follows these principles:
+
+- **Make it direct:** let people act on the thing itself, where it is.
+- **Stay on the screen:** show small details in place instead of on a new screen or in a dialog. Content worth sharing still gets its own screen.
+- **Keep it lightweight:** keep actions close to what they affect, and make the area that reacts to a tap larger than a small target looks.
+- **Provide an invitation:** show what reacts to a tap and what will happen. NEVER reveal an action on hover only, because touch and keyboard users cannot find it.
+- **Show the change:** when the screen changes, show what was added, removed, or moved.
+- **React immediately:** respond visibly to every action, and show progress when the result takes time.
+
+### Navigation
+
+- Use the kind of navigation that each platform is known for, with the same destinations, names, and order in every app. Ask the user which destinations there are before building it.
+- Mark the current destination with a visible sign besides color, and tell screen readers too.
+- Make every screen show what it is and where it belongs, because people can arrive from a search or a shared link.
+
+### Buttons
+
+| Level | Use |
+| --- | --- |
+| Primary | The main action, filled with `primary` |
+| Default | Any other action, with an outline. Use it when unsure |
+| Text | A minor action, with no outline or fill |
+
+- Start the label with a verb that says what will happen, such as "Share couplet".
+- Place buttons in the order of importance, with `sm` between them.
+- Use at most one icon in a button. A button with only an icon also needs a name for screen readers, and a tooltip where there is a mouse.
+- On the web, use a link to open a page and a button to do something, even when they look the same.
+
+### Icons
+
+- NEVER let an icon carry a meaning alone. Put text beside it, or give its button a name for screen readers.
+- Take all icons of an app from one set, in one style, so that line thickness, corners, and detail match. Ask the user which set before adding the first icon.
+
+## Do's and Don'ts
+
+- Do emphasize at most one primary action on each screen, and none when people have to make a careful choice.
+- Don't let anything on a screen compete with the couplet, such as a stronger color or larger text.
+- Don't add a size, color, or spacing step when an existing one works.
+- Don't put a small label above a heading, or number sections for decoration.
+- Don't use gradient text, glows, or glass effects of our own. The glass of the system controls on iOS is fine.
+- Don't put a colored stripe along one side of a card, or a card inside another card.
+- Don't build a screen from identical cards that each hold an icon, a heading, and a text.
+- Don't make an app look like an admin dashboard. Ant Design was made for those, but these apps were not.

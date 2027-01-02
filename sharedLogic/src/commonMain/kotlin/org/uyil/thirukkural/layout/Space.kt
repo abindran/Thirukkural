@@ -15,6 +15,7 @@ public enum class Space(public val size: Int) {
     Control(size = 48),
     WideWindow(size = 840),
     ContentWidth(size = 896),
+    FocusOutline(size = 3),
     ;
 
     /** The name in the design file and in CSS, such as `content-width`. */
