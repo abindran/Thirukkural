@@ -9,5 +9,7 @@ public class Greeting {
     private val platform = getPlatform()
 
     /** Returns the greeting in the language of the app. */
-    public fun greet(): String = getDictionary().greetingHello(platform.name)
+    public fun greet(): String = createGreeting(platform)
 }
+
+internal fun createGreeting(platform: Platform): String = getDictionary().greetingHello(platform.name)

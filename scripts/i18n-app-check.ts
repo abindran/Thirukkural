@@ -1,4 +1,4 @@
-import { exclusionText, findExcludedLine, hasLetter, type CommentRange } from './i18n-text.ts';
+import { exclusionText, findExcludedLine, hasLetter, isHexColor, type CommentRange } from './i18n-text.ts';
 
 /** A language that the apps are written in, other than TypeScript. */
 export type AppLanguage = 'kotlin' | 'swift';
@@ -119,7 +119,7 @@ class Scanner {
 
     this.#index += quote.length;
 
-    if (hasLetter(text)) {
+    if (hasLetter(text) && !isHexColor(text)) {
       this.findings.push({
         line: this.#positionOf(start).line,
         text: this.#code
@@ -164,7 +164,7 @@ class Scanner {
   }
 }
 
-/** Finds every string with a letter in Kotlin or Swift code, because it may be visible text. A `No I18N` comment on the same line, or alone on the line above, excludes a line, and is a problem itself if it excludes nothing. */
+/** Finds every string with a letter in Kotlin or Swift code, except hex colors, because it may be visible text. A `No I18N` comment on the same line, or alone on the line above, excludes a line, and is a problem itself if it excludes nothing. */
 export const checkI18nApp = (code: string, language: AppLanguage): TextProblem[] => {
   const scanner = new Scanner(code, language);
 

@@ -11,7 +11,7 @@ Every app takes its text from `sharedLogic/src/commonMain/kotlin/org/uyil/thiruk
 - `Dictionary.kt` declares every text, and `getDictionary()` returns the texts of a language.
 - Each language has one object that implements `Dictionary`, such as `EnglishDictionary.kt`. A missing translation does not compile.
 
-Only text that the system reads before the app's code runs stays in platform files. That is the app name in `androidApp/src/main/res/values/strings.xml`, in `iosApp/Configuration/Config.xcconfig`, and in the title in `webApp/index.html`. Keep those equal to `appName`. NEVER put other text in Android string resources, Compose string resources, or a TypeScript dictionary.
+Only text that the system reads before the app's code runs stays in platform files. That is only the app name: in `androidApp/src/main/res/values/strings.xml`, in `iosApp/Configuration/Config.xcconfig`, and as the title in `webApp/index.html`. Keep all three equal to `appName`. NEVER put other text in Android string resources, Compose string resources, or a TypeScript dictionary.
 
 The kurals and their explanations are content, not interface text. NEVER put them in `Dictionary`.
 
@@ -33,7 +33,7 @@ The kurals and their explanations are content, not interface text. NEVER put the
 
 `pnpm lint` runs both checks for hardcoded text:
 
-- **Kotlin and Swift:** the `i18n-app-check` in `scripts/i18n-app-check.ts`, which `pnpm check:i18n-app` runs alone. It reports every string that has a letter, even one that users never see, such as an error message or a property name. It skips only tests and the dictionaries.
+- **Kotlin and Swift:** the `i18n-app-check` in `scripts/i18n-app-check.ts`, which `pnpm check:i18n-app` runs alone. It reports every string that has a letter, except a hex color such as `#874d00`, even one that users never see, such as an error message or a property name. It skips only tests and the dictionaries.
 - **Web:** the `i18n-check` ESLint rule in `scripts/i18n-check.ts` covers `webApp/src/`. It ignores `Error` messages, and can miss a single lowercase word in plain code.
 
 Neither reads XML, `.plist`, or HTML files.

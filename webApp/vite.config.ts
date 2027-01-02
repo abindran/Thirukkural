@@ -8,6 +8,7 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     emptyOutDir: true,
+    target: ['chrome87', 'edge88', 'firefox78', 'safari14'],
   },
   server: { port: 8080 },
 });

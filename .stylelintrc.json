@@ -10,6 +10,7 @@
     "declaration-property-unit-allowed-list": [{ "font-size": ["rem", "em", "%"], "line-height": [] }, { "ignore": ["inside-function"] }],
     "declaration-property-value-disallowed-list": { "/^outline/": ["none", "0"], "/^transition/": ["/\\ball\\b/"] },
     "font-weight-notation": "numeric",
+    "function-disallowed-list": ["color-mix", "light-dark"],
     "function-url-no-scheme-relative": true,
     "function-url-scheme-allowed-list": ["https", "data"],
     "max-nesting-depth": 3,

@@ -2,19 +2,26 @@
 
 Every rule here follows the official Kotlin documentation. `sharedLogic/` runs on Android, iOS, the JVM, and JavaScript, and `sharedUI/` on the first three.
 
-## Keep it simple
-
-- Before writing a class or function, look for one in `sharedLogic/` and `sharedUI/` that already does it, and use or extend that. NEVER leave two that do the same.
-- NEVER add a layer, interface, or wrapper for a need that does not exist yet, such as a use case class that only calls a repository.
-- NEVER add a dependency for something that the standard library or a few lines of code can do. Ask the user before adding one.
-- Delete code that your change leaves unused.
-
 ## Where code goes
 
-- Put logic in `sharedLogic/`, screens in `sharedUI/`, and only what starts an app or needs its platform in `androidApp/`, `desktopApp/`, and `iosApp/`. The web app has its own screens, so it can use only what is in `sharedLogic/`.
+The apps share their logic and design values, not every screen:
+
+| App | Screens | Shared Kotlin it uses |
+| --- | --- | --- |
+| Android | Compose with Material 3, in `sharedUI/` | Logic and `ViewModel` classes |
+| Desktop | The same components, with layouts for large windows | Logic and `ViewModel` classes |
+| iOS | SwiftUI, in `iosApp/` | Logic and `ViewModel` classes |
+| Web | React, in `webApp/` | Logic only |
+
+- Put logic in `sharedLogic/`, and only what starts an app or needs its platform in `androidApp/` and `desktopApp/`.
+- Put every rule about the content or the user's data in `sharedLogic/`, such as how search or favorites work. A `ViewModel` only turns it into the state of a screen. The web app has no `ViewModel`, so a rule in one would have to be written again in React.
+- NEVER put a `ViewModel` in `sharedLogic/` or `sharedUI/`. Create the module `sharedViewModels` with the first one, for Android, iOS, and the JVM, so that SwiftUI screens do not depend on Compose screens.
+- Share design values that several apps need, such as colors, from `sharedLogic/`. Each app builds its own components from them.
+- ALWAYS ask the user before showing a Compose screen in the iOS app. It is an exception for a screen that is costly to build twice. The `App` screen from the project template is still one: replace it with the first SwiftUI screen, and add no others like it.
 - Write code in `commonMain` first. Move to a platform source set only the smallest part that needs a platform API.
 - NEVER import `java.*`, `javax.*`, `android.*`, or `platform.*` in `commonMain`.
 - When two targets need the same platform code, use the source set that they already share, such as `iosMain`, instead of copying it.
+- NEVER add a class that only passes calls on, such as a use case that only calls a repository.
 
 ## Platform APIs
 
@@ -42,11 +49,13 @@ NEVER use an `expect` class where an interface is enough. They are still in beta
 ## Code that Swift and JavaScript call
 
 - Keep the public API small, with simple types. Everything `public` in `sharedUI/` becomes part of the iOS framework.
+- Swift reads a `ViewModel` through [Swift export](https://kotlinlang.org/docs/native-swift-export.html), connected directly to Xcode, not as a Swift package. Set it up with the first SwiftUI screen, in place of the `SharedUI` framework, because one app cannot use both. It is in beta, so if it fails there, tell the user before choosing anything else.
 - Add `@Throws` to a function that Swift calls and that can fail. Without it, an exception in a function that is not `suspend` crashes the iOS app.
 - Add `@JsExport` to what the web app needs, and nothing else. Then run `pnpm build:shared` and check the generated types.
 
 ## Tests
 
 - Test shared logic in `commonTest`, with `kotlin.test` only. Those tests run on every target.
+- Test screens as [Compose tests](compose.md#tests) says.
 - Test an `actual` declaration in the test source set of its platform.
 - Test with a fake of the interface, not with the real platform.
