@@ -41,7 +41,7 @@ Show drafts to the user as sentences, not as YAML: the user story on three lines
 After approval, save them as `SDD/specs/<feature>.yml`, with only what was approved. Keep the first line of the template, which connects the schema to the editor. Leave out `outOfScope` if nothing is. Two lists of apps say why a criterion has no test there:
 
 - `planned`: approved, but not built there yet. Remove an app in the change that adds its test and code, and the field with the last one.
-- `manual`: built, but it cannot be tested automatically there. Check it by hand whenever the feature changes. Use it for a SwiftUI screen, because the iOS app has no screen tests yet.
+- `manual`: built, but it cannot be tested automatically there. Check it by hand whenever the feature changes. NEVER use it because tests are not set up yet, such as for the first SwiftUI screen. Set them up instead, as the [Swift rules](../swift-development/SKILL.md#tests) say.
 
 When a criterion that is already built changes, save the new text together with its new test and code, not before.
 
@@ -57,6 +57,8 @@ When a criterion that is already built changes, save the new text together with 
    | Another test folder of `sharedLogic/` | The same | The app of that platform |
    | `sharedUI/` | The same | Android and desktop |
    | `webApp/tests/` | `test('KURAL-1: finds a couplet', …)` | Web |
+
+   The iOS app has no test folder yet. The first SwiftUI screen adds it, here and in the script.
 
 4. Write the code until the tests pass. NEVER skip a test, or change it only to make it pass. If a criterion turns out to be wrong, stop and ask the user.
 

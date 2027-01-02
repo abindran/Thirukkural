@@ -28,3 +28,14 @@ These commands need macOS with Xcode. On other systems, `pnpm lint` says that it
 - NEVER force unwrap, and NEVER use `try!`.
 - `swiftui-pro` assumes the newest iOS, Xcode, and Swift. Before using an API it suggests, check that the deployment target of the app and the installed Xcode have it.
 - Call Kotlin through the `SharedUI` framework. A top-level Kotlin function is in a class named after its file, such as `MainViewControllerKt`.
+
+## Tests
+
+`iosApp/` has no tests yet, because it has no SwiftUI screen. ALWAYS set them up in the same change as the first one, before writing the screen, as the [feature flow](../../AI_ROOT.md#feature-flow) requires:
+
+1. Look up in Apple's documentation for the installed Xcode how to test a SwiftUI screen, and add a test target to `iosApp/` with what comes with Xcode.
+2. Add a command that runs the tests in the iOS Simulator to `package.json`, to `pnpm test`, and to CI, and list it under Verify in `SDD/AI_ROOT.md`.
+3. Add the test folder, and the form of its test names, to `scripts/spec-check.ts` and its tests, so that a criterion on iOS counts as tested there. Then add it to the table in the `sdd-feature-spec` skill.
+4. Replace this list with the rules for writing these tests.
+
+Shared logic is already tested on iOS by the Kotlin tests. Test only what a screen shows and does.
