@@ -13,7 +13,7 @@ These commands need macOS with Xcode. On other systems, `pnpm lint` says that it
 
 ## What checks what
 
-- **Compiler:** Swift 6 mode, every warning is an error, and the upcoming language features are on. The settings are in `iosApp/Configuration/Config.xcconfig`. NEVER set them in the Xcode project too, because it overrides that file.
+- **Compiler:** Swift 6 mode, every warning is an error, and the upcoming language features are on. The settings are in `iosApp/Configuration/Config.xcconfig`. NEVER set them in the Xcode project too, because it overrides that file. `pnpm lint:swift` fails if the project sets one of them. Android Studio can bring old ones back when it rewrites the project file, so remove them again.
 - **swift format:** every rule is on, in `.swift-format`. It comes with Xcode.
 - **SwiftLint:** every rule is on, except those that `.swiftlint.yml` turns off because they contradict another rule, `swift format`, or the usual Swift style, or force line breaks. `explicit_self` is left out of its `analyzer_rules` for the same reason.
 - **Unused code:** `pnpm check:swift` builds the app, then runs the SwiftLint rules that need a build, such as `unused_import`.
