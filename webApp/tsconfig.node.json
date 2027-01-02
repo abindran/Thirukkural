@@ -8,5 +8,5 @@
     "lib": ["ESNext"],
     "types": ["node"]
   },
-  "include": ["*.config.ts"]
+  "include": ["*.config.ts", "src/styles/sharedTokens.ts"]
 }

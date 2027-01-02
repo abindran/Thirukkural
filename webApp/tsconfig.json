@@ -6,6 +6,7 @@
     "jsx": "react-jsx"
   },
   "include": ["src"],
+  "exclude": ["src/styles/sharedTokens.ts"],
   "references": [
     {
       "path": "./tsconfig.node.json"

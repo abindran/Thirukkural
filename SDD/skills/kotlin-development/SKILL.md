@@ -21,7 +21,7 @@ description: Defines how to write Kotlin and Compose code and Android resources 
 The `strict-kotlin` plugin in `gradle/build-logic/` sets up every module. A new module must apply it.
 
 - **Compiler:** every warning is an error, for every target. Extra warnings and the check for unused return values are on. `pnpm check:types` compiles all targets.
-- **detekt:** every rule is on, including ktlint for formatting and compose-rules for Compose. `config/detekt/detekt.yml` holds the only exceptions. Rules that need types run only for Android and desktop code, so review code in `iosMain` and `jsMain` more closely. The compiler errors that it mentions for `sharedLogic` come from `expect` and `actual` declarations, which it reads as one module. They are harmless.
+- **detekt:** every rule is on, including ktlint for formatting and compose-rules for Compose. `config/detekt/detekt.yml` holds the only exceptions. Rules that need types run only for Android and desktop code, so review code in `iosMain` and `jsMain` more closely. The compiler errors that it mentions for `sharedLogic` and `sharedUI` come from `expect` and `actual` declarations, which it reads as one module. They are harmless.
 - **Android Lint:** every check is on for the manifest, the resources, and the code of `androidApp/` and its modules, except those in the `lint` block of `androidApp/build.gradle.kts`. Three of those only report new versions, so they would fail without any change. `Registered` reports activities that are registered.
 
 ## Kotlin

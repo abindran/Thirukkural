@@ -7,16 +7,26 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.text.font.FontFamily
+import org.jetbrains.compose.resources.Font
 import org.uyil.thirukkural.colors.ColorRole
 import org.uyil.thirukkural.colors.ColorTheme
 import org.uyil.thirukkural.colors.getColor
+import thirukkural.sharedui.generated.resources.Res
+import thirukkural.sharedui.generated.resources.tiro_tamil_regular
 
 private const val DARK_LUMINANCE = 0.5f
 
-/** Shows [content] in the colors of [theme], light or dark as the device is set. */
+/** Shows [content] in the text styles of the apps and the colors of [theme], light or dark as the device is set. */
 @Composable
 public fun ThirukkuralTheme(theme: ColorTheme = ColorTheme.Gold, isDark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = remember(theme, isDark) { createColorScheme(theme, isDark) }, content = content)
+    val tiroTamil = FontFamily(Font(Res.font.tiro_tamil_regular))
+
+    MaterialTheme(
+        colorScheme = remember(theme, isDark) { createColorScheme(theme, isDark) },
+        typography = remember(tiroTamil) { createTypography(tiroTamil, hasTamilSystemFont()) },
+        content = content,
+    )
 }
 
 /** Returns the color for a status [role] that Material does not have, such as [ColorRole.Success]. */

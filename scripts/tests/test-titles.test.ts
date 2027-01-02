@@ -14,7 +14,7 @@ const lint = (lines: string[], file: string, rule: string): string[] => {
   return results.flatMap(({ messages }) => messages.filter(({ ruleId }) => ruleId?.startsWith(rule) === true).map(({ line, ruleId }) => `${lines[line - 1] ?? ''} ${ruleId ?? ''}`));
 };
 
-const unitTest = 'webApp/tests/unit/apply-colors.test.ts';
+const unitTest = 'webApp/tests/unit/shared-tokens.test.ts';
 const browserTest = 'webApp/tests/browser/colors.test.ts';
 
 test('accepts titles of web tests that start with a verb', () => {
