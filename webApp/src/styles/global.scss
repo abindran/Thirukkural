@@ -1,4 +1,5 @@
 @use '@fontsource/tiro-tamil/400.css' as tiro-tamil;
+@use 'page';
 @use 'reset';
 @use 'tokens';
 @include tokens.variables;
@@ -8,17 +9,17 @@
 }
 
 body {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  height: 100vh;
-  padding: 50px 0 0;
   font: var(--font-body);
   color: var(--color-text);
   background-color: var(--color-background);
 }
 
 .app {
-  max-width: 100%;
+  @include page.width;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-xl);
+  justify-items: center;
+  padding: var(--spacing-xl) 0;
 }

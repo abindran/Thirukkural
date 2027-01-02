@@ -66,6 +66,11 @@ The font, size, and line height of every text style are in `sharedLogic/src/comm
 
 The font file of Tiro Tamil is in `sharedUI/src/commonMain/composeResources/font/` for the Compose apps. The web app gets it from the `@fontsource/tiro-tamil` package.
 
+## Change a space or corner
+
+1. Change it in `Space.kt` or `Corner.kt`, in `sharedLogic/src/commonMain/kotlin/org/uyil/thirukkural/layout/`, and copy it to `SDD/design/DESIGN.md`. `pnpm check:sdd` lists the differences.
+2. Run `pnpm test:kotlin:jvm-js`, and look at the apps in a narrow and a wide window.
+
 ## Change the iOS app
 
 Build new iOS screens in SwiftUI, in `iosApp/iosApp/`. Keep logic in `sharedLogic/`, so that every app behaves the same. The app still shows the Compose screen from the project template, until the first SwiftUI screen replaces it.

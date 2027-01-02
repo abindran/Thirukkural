@@ -1,15 +1,18 @@
 .greeting-container {
-  padding: 20px 0;
+  display: grid;
+  gap: var(--spacing-lg);
+  justify-items: center;
   text-align: center;
 }
 
 .greeting-button {
-  padding: 10px 20px;
+  min-height: var(--spacing-control);
+  padding: var(--spacing-sm) var(--spacing-lg);
   color: var(--color-on-primary);
   cursor: pointer;
   background-color: var(--color-primary);
   border: none;
-  border-radius: 8px;
+  border-radius: var(--rounded-md);
   transition: filter 0.3s;
 
   &:hover {
@@ -18,7 +21,9 @@
 }
 
 .greeting-content {
-  margin-top: 20px;
+  display: grid;
+  gap: var(--spacing-md);
+  justify-items: center;
   pointer-events: none;
   animation: fade-in-from-top 0.5s forwards;
 

@@ -37,17 +37,19 @@ The types of `sharedLogic` exist only after Gradle generates them, so `pnpm lint
 ## SCSS
 
 - Put the styles of a component in an `.scss` file beside it, and import that file in the component. Global styles go in `webApp/src/styles/global.scss`, which `webApp/index.html` loads, so that they apply before the scripts run.
-- Write every style in SCSS. NEVER set a style or a CSS variable from TypeScript, such as with `setProperty` or a `style` attribute, unless its value is known only while the app runs.
-- `webApp/src/styles/_tokens.scss` writes the CSS variables of all colors and text styles, and `webApp/src/styles/global.scss` includes it once. NEVER include its `variables` mixin anywhere else. The values come from `sharedLogic` when the app is built: `webApp/src/styles/sharedTokens.ts` passes them to SCSS as `shared:tokens`, through `webApp/vite.config.ts`. After changing them in Kotlin, run `pnpm build:shared` and restart the dev server.
+- Write every style in SCSS. NEVER set a style or a CSS variable from TypeScript, such as with `setProperty` or a `style` attribute, unless its value is known only while the app runs, as for the scale in `webApp/src/components/Couplet/Couplet.tsx`.
+- ALWAYS show a couplet with that component. It keeps the [two lines](../../design/DESIGN.md#the-couplet) that every couplet must have.
+- `webApp/src/styles/_tokens.scss` writes the CSS variables of all colors, text styles, spaces, and corners, and `webApp/src/styles/global.scss` includes it once. NEVER include its `variables` mixin anywhere else. The values come from `sharedLogic` when the app is built: `webApp/src/styles/sharedTokens.ts` passes them to SCSS as `shared:tokens`, through `webApp/vite.config.ts`. After changing them in Kotlin, run `pnpm build:shared` and restart the dev server.
 - `webApp/src/styles/_reset.scss` evens out browser defaults, such as margins and the font of buttons and fields, and `webApp/src/styles/global.scss` loads it before every other rule of the app. Keep only resets there, never the look of the app, and do not repeat them in components.
 - Load shared variables and mixins with `@use`, never `@import`.
-- Set text with `font: var(--font-body)` or another style from `SDD/design/DESIGN.md`. Elsewhere, such as in a logo, use `rem`, `em`, or `%` for font sizes, no unit for line heights, kebab-case for classes and animations, and numbers for font weights. Take every color from a CSS variable such as `var(--color-primary)`, whose name ends with the token in `SDD/design/DESIGN.md`.
+- Set text with `font: var(--font-body)` or another style from `SDD/design/DESIGN.md`. Elsewhere, such as in a logo, use `rem`, `em`, or `%` for font sizes, no unit for line heights, kebab-case for classes and animations, and numbers for font weights. Take every color from a CSS variable such as `var(--color-primary)`, whose name ends with the token in `SDD/design/DESIGN.md`, and every space, size, and radius from one such as `var(--spacing-md)` or `var(--rounded-md)`.
+- `webApp/src/styles/_page.scss` has the width of a page and `wide-window`, for styles of a wide window. A media query cannot read a CSS variable, so NEVER write one for the width of the window by hand.
 - Write class names in full instead of `&-suffix`, and nest at most 3 levels.
 - An animation name that TypeScript compares, such as `fade-out` in `webApp/src/components/Greeting/Greeting.tsx`, must match the SCSS file. Only a browser test catches a difference, so write one for each such animation, as `webApp/tests/browser/greeting.test.ts` does.
 
 ## Older browsers
 
-The app supports the browsers in `build.target` in `webApp/vite.config.ts`, from late 2020 on. Vite converts newer syntax for them and adds the vendor prefixes they need, so write none yourself, but it does not replace newer functions or CSS. Before using one, check that every browser there has it. `.stylelintrc.json` forbids the CSS color functions that they lack. Ask the user before raising the versions.
+The app supports the browsers in `build.target` in `webApp/vite.config.ts`, from late 2020 on. Vite converts newer syntax for them and adds the vendor prefixes they need, so write none yourself, but it does not replace newer functions or CSS. Before using one, check that every browser there has it. `.stylelintrc.json` forbids the CSS color functions that they lack. Safari 14 has `gap` only in a grid, not in a flex layout, and lacks shorthands such as `margin-inline` and `padding-block`, which no check catches. Ask the user before raising the versions.
 
 ## Dependencies
 

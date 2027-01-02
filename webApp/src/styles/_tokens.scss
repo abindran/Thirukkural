@@ -4,6 +4,10 @@
 
 $system-fonts: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, 'Nirmala UI', 'Noto Sans Tamil', 'Tamil Sangam MN', 'Tiro Tamil', sans-serif";
 
+@function rem($pixels) {
+  @return math.div($pixels, 16) * 1rem;
+}
+
 @mixin declare-colors($colors) {
   @each $name, $color in $colors {
     --color-#{$name}: #{$color};
@@ -15,10 +19,18 @@ $system-fonts: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica
     @include declare-colors(shared.$light);
 
     @each $name, $style in shared.$typography {
-      $size: math.div(list.nth($style, 1), 16) * 1rem;
+      $size: rem(list.nth($style, 1));
       $font: list.nth($style, 3);
 
       --font-#{$name}: #{$size} / #{list.nth($style, 2)} #{if(sass($font): '#{$font}, '; else: '')}#{$system-fonts};
+    }
+
+    @each $name, $pixels in shared.$spacing {
+      --spacing-#{$name}: #{rem($pixels)};
+    }
+
+    @each $name, $pixels in shared.$rounded {
+      --rounded-#{$name}: #{$pixels * 1px};
     }
   }
 
