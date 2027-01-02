@@ -56,6 +56,7 @@ NEVER use an `expect` class where an interface is enough. They are still in beta
 ## Tests
 
 - Test shared logic in `commonTest`, with `kotlin.test` only. Those tests run on every target.
+- Start the name of a test that proves an acceptance criterion with its id, as in `kural1FindsACouplet`, and keep it within the 30 characters that detekt allows.
 - Test screens as [Compose tests](compose.md#tests) says.
 - Test an `actual` declaration in the test source set of its platform.
 - Test with a fake of the interface, not with the real platform.

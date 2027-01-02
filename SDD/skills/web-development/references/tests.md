@@ -10,6 +10,7 @@ Logic in `sharedLogic/` has its own Kotlin tests. Here, test only that the app u
 ## Titles
 
 - Start a title with a verb in the present tense, and say the result and, if it matters, the situation, as in `uses the light colors on a light device`. NEVER use "should", or vague words such as "correctly".
+- Start the title of a test that proves an acceptance criterion with its id, as in `KURAL-1: finds a couplet`.
 - Test one behavior per title. Use `describe` only to group several tests or to give them the same settings, at most two levels deep.
 
 ## Browser tests

@@ -4,6 +4,7 @@ import { parse } from 'yaml';
 import { checkSkillLinks } from '../SDD/scripts/skill-links.ts';
 import { ColorRole, Corner, getColor, Motion, Space, TextRole } from '../sharedLogic/build/dist/js/developmentLibrary/sharedLogic.mjs';
 import { checkDesignFormat, compareTokens, readAndroidColors, readTokenGroups } from './design-tokens.ts';
+import { checkSpecs } from './spec-check.ts';
 
 const rootDocument = 'SDD/AI_ROOT.md';
 const designDocument = 'SDD/design/DESIGN.md';
@@ -142,6 +143,8 @@ const checkFiles = (pattern: string, scripts: Set<string>, rootText: string): st
       return [...referenceProblems, ...skillProblems].map((problem) => `${file}: ${problem}`);
     });
 
+const readFiles = (patterns: string[]): Map<string, string> => new Map(globSync(patterns).map((file) => [file.replaceAll('\\', '/'), readFileSync(file, 'utf8')]));
+
 const report = (title: string, problems: string[]): void => {
   if (problems.length > 0) {
     process.stderr.write(`${title}\n${problems.map((problem) => `  ${problem}`).join('\n')}\n`);
@@ -151,7 +154,7 @@ const report = (title: string, problems: string[]): void => {
 const run = (): void => {
   const scripts = readScripts();
   const rootText = readFileSync(rootDocument, 'utf8');
-  const errors = [...checkFiles('SDD/**/*.md', scripts, rootText), ...checkSkillFolders(), ...checkSkillLinks('.'), ...checkDesignFormat(readFileSync(designDocument, 'utf8')).map((problem) => `${designDocument}: ${problem}`), ...checkDesignColors(), ...checkTextStyles(), ...checkSizes(), ...checkMotions(), ...checkLaunchColors()];
+  const errors = [...checkFiles('SDD/**/*.md', scripts, rootText), ...checkSkillFolders(), ...checkSkillLinks('.'), ...checkDesignFormat(readFileSync(designDocument, 'utf8')).map((problem) => `${designDocument}: ${problem}`), ...checkDesignColors(), ...checkTextStyles(), ...checkSizes(), ...checkMotions(), ...checkLaunchColors(), ...checkSpecs(readFiles(['SDD/specs/**/*.*']), readFiles(['shared*/src/*Test/**/*.kt', 'webApp/tests/**/*.test.ts']))];
   const warnings = [...checkFiles('wiki/*.md', scripts, rootText), ...checkSidebar()];
 
   report('Warning: the wiki is out of date:', warnings);

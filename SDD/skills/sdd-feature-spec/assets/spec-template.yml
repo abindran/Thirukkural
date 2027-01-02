@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../skills/sdd-feature-spec/assets/spec.schema.json
+feature: <feature>
+description: <one or two sentences that say what the feature is>.
+outOfScope:
+  - <what someone could expect, but the feature does not do>
+useCases:
+  - title: <use case, such as Find a couplet>
+    story:
+      asA: <role>
+      iWant: <action>
+      soThat: <outcome>
+    criteria:
+      - id: FEATURE-1
+        planned: [android, desktop, ios, web]
+        when: <trigger>
+        then: the app shall <result>
+      - id: FEATURE-2
+        planned: [android, desktop, ios, web]
+        if: <mistake or failure>
+        then: the app shall <result>
+      - id: FEATURE-3
+        apps: [android, ios]
+        planned: [android, ios]
+        then: the app shall <result that always applies, only in these apps>

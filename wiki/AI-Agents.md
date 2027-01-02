@@ -15,12 +15,34 @@ The same applies when you change the code yourself: update `SDD/` in the same pu
 
 Agents do not write code comments, apart from documentation comments such as KDoc, and they leave existing comments alone. You can add comments yourself wherever they help.
 
+## Plan a feature
+
+A new feature goes through four stages. The agent waits for your approval after each of the first two, before it writes any code.
+
+```mermaid
+flowchart LR
+  spec["Use cases and acceptance criteria"] -- you approve --> layout["Wireframes"]
+  layout -- you approve --> tests["Failing tests"]
+  tests --> code["Code"]
+```
+
+To start one yourself, type `/sdd-feature-spec <feature>`. A change without a new layout skips the wireframes, and a bug fix starts with a failing test.
+
+| File                             | Holds                                                     |
+| -------------------------------- | --------------------------------------------------------- |
+| `SDD/specs/<feature>.yml`        | The use cases, and numbered criteria for how it must work |
+| `SDD/design/screens/<screen>.md` | The approved wireframes of a screen                       |
+
+A use case is a user story: "As a student, I want to find a couplet by a word, so that I can quote it." Each criterion below it covers all four apps, and lists those where it is still `planned`, or where it must be checked by hand (`manual`). Every other app needs a test that starts with the number of the criterion, such as `KURAL-1`. `pnpm check:sdd` names the apps that have none.
+
 ## Skills
 
 A skill is a set of instructions that an agent loads only for the tasks that need it. Skills use the [Agent Skills format](https://agentskills.io/specification).
 
 | Skill                                     | Use                                                                                                                             |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `sdd-feature-spec`                        | Type `/sdd-feature-spec <feature>` to plan a feature, from use cases to acceptance criteria                                     |
+| `sdd-screen-design`                       | Type `/sdd-screen-design <screen>` to draw the wireframes of a screen                                                           |
 | `web-development`                         | Loads by itself when the agent works on the web app or the scripts                                                              |
 | `kotlin-development`                      | Loads by itself when the agent works on Kotlin code, the Android app, or the Gradle build                                       |
 | `swift-development`                       | Loads by itself when the agent works on the iOS app                                                                             |
